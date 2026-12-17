@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIM 러닝</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{--bg:#F2F4EE;--fg:#14211A;--mut:#5E6B62;--card:#fff;--line:#D3D9CF;--ac:#3F7A12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1412;--fg:#EAF1E6;--mut:#93A196;--card:#18201B;--line:#2A362E;--ac:#C8F031}}
+:root[data-theme="dark"]{--bg:#0F1412;--fg:#EAF1E6;--mut:#93A196;--card:#18201B;--line:#2A362E;--ac:#C8F031}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 "IBM Plex Sans KR",system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+h1{font:600 16px "IBM Plex Sans KR",sans-serif;color:var(--mut);margin:0}
+h2{font:600 14px "IBM Plex Sans KR",sans-serif;color:var(--mut);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+button,input{font:inherit;color:var(--fg)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 14px}
+.big{width:100%;height:52px;font-weight:600;font-size:17px;background:var(--fg);color:var(--bg);border:0;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats span{display:block;font-size:13px;color:var(--mut)}
+.stats b{font:700 48px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+.stats i{font-style:normal;font-size:12px;color:var(--mut)}
+.tm{text-align:center;font:700 28px "Barlow Condensed",sans-serif;color:var(--mut);margin-top:4px}
+.sw{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}
+.sw input{width:22px;height:22px;accent-color:var(--ac)}
+.hint{font-size:12px;color:var(--mut);margin:8px 0 0}
+.bpm{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.bpm b{font:700 84px/1 "Barlow Condensed",sans-serif}
+.adj{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}
+.adj button{height:44px;padding:0;font-size:20px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.chips{display:flex;gap:8px;margin:8px 0}
+.chips button{padding:4px 12px;font-size:14px}
+.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.col{text-align:center;font-size:13px;color:var(--mut)}
+.pad{position:relative;width:100%;height:110px;padding:0;overflow:hidden;margin:4px 0}
+.pad i{position:absolute;left:0;right:0;bottom:0;min-height:4px;background:var(--ac);transition:height .12s}
+.pad.on{outline:3px solid var(--fg);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#shuffleBtn.active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ttl{font-weight:600;margin:0 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file{position:relative;display:inline-flex;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin:0 6px 8px 0;min-height:24px;overflow:hidden}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.file:active{background:var(--bg)}
+#ru{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:8px}
+.ml{max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin:8px 0}.ml button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 12px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ml button.cur{font-weight:600;color:var(--ac)}#sf{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:4px}.row2{display:flex;gap:8px;margin-bottom:8px}.row2 input,.row2 select{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.fim-home{position:fixed;left:10px;top:calc(6px + env(safe-area-inset-top,0px));z-index:50;font:600 12px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--mut);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;opacity:.92}
+.fim-home:hover{opacity:1}
+main{padding-top:34px}
+</style>
+
+<style>
+:root{--bg:#080D0B;--fg:#F3F7F1;--mut:#9BA99E;--card:#111A15;--line:#26362C;--ac:#C8F238;--lime:#C8F238;--soft:#1A281D}
+body{background:radial-gradient(ellipse at 85% -10%,#263D25 0%,transparent 38%),var(--bg);color:var(--fg);font-family:Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.02em}
+main{max-width:520px;padding:20px 17px 54px;gap:16px}
+.app-head{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 12px}
+.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;background:var(--lime);color:#10170D;border-radius:13px;font:900 25px/1 Inter,sans-serif;transform:skew(-7deg)}
+.brand strong{display:block;font:900 19px/1 Inter,sans-serif;letter-spacing:.09em}.brand small{display:block;color:var(--mut);font-size:9px;font-weight:700;letter-spacing:.2em;margin-top:4px}
+.live-pill{font:800 10px Inter,sans-serif;letter-spacing:.12em;color:var(--lime);border:1px solid #465A2B;border-radius:99px;padding:7px 11px;display:flex;align-items:center;gap:7px}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.live-pill[data-state="RUNNING"]{color:#D8F77A;border-color:#7B9A40;background:#C8F23814}
+.live-pill[data-state="PAUSED"]{color:#F2CE6A;border-color:#6E5C2C;background:#F2CE6A12}
+.live-pill[data-state="PAUSED"] i{background:#F2CE6A;box-shadow:0 0 10px #F2CE6A}
+.card{background:linear-gradient(145deg,#17231B,#101712 72%);border:1px solid #29392E;border-radius:23px;padding:19px;box-shadow:0 12px 35px #0005;position:relative;overflow:hidden}
+.card h2{font-size:11px;color:#A8B6AA;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin:0 0 17px}
+section.card:first-of-type{background:linear-gradient(145deg,#263C24 0%,#142018 58%,#101712 100%);border-color:#4A6030;padding:22px 19px 19px}
+section.card:first-of-type:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #D4F36A22;border-radius:50%;right:-80px;top:-75px;box-shadow:0 0 0 22px #D4F36A0B,0 0 0 44px #D4F36A08;pointer-events:none}
+.stats{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;text-align:left;position:relative;z-index:1}
+.stats>div{background:#09110C66;border:1px solid #D8F2C31C;border-radius:15px;padding:13px 10px 11px;min-width:0}
+.stats span{display:block;font-size:10px;color:#B6C4B6;font-weight:700;letter-spacing:.08em;margin-bottom:8px}
+.stats b{display:block;font:800 clamp(30px,8vw,43px)/.95 Inter,"Arial",sans-serif;letter-spacing:-.07em;color:#F7FAF4;white-space:nowrap}
+.stats i{display:block;font-style:normal;font-size:10px;color:#A8B6AA;margin-top:7px}
+.tm{text-align:center;font:800 34px/1 Inter,sans-serif;color:#EAF3E7;letter-spacing:.06em;margin:21px 0 15px;font-variant-numeric:tabular-nums}
+.big{height:58px;border-radius:16px;background:var(--lime);color:#11180D;font-size:15px;font-weight:900;letter-spacing:.02em;margin:0;box-shadow:0 7px 22px #C8F23822}
+.big:active{transform:scale(.985);filter:brightness(.93)}
+#gpsStatus{font-size:12px;font-weight:800;color:var(--lime);margin-top:13px}
+#ms{font-size:11px;line-height:1.55;color:#9DAD9F}
+.bpm{justify-content:flex-start;gap:10px;margin:4px 0 17px}.bpm b{font:900 78px/.9 Inter,sans-serif;letter-spacing:-.08em;color:var(--lime)}.bpm span{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.12em}
+button,input,select{font-family:inherit}
+button{border:1px solid #314137;background:#1A281F;color:var(--fg);border-radius:12px;padding:10px 13px;font-weight:700;transition:transform .12s,border-color .12s,background .12s}
+button:active{transform:scale(.97)}
+.adj{grid-template-columns:46px 1fr 46px;gap:12px}.adj button{height:46px;font-size:22px;border-radius:14px;color:var(--lime);font-weight:500}
+input[type=range]{accent-color:var(--lime)}
+.chips button{border-radius:99px;background:#1B2A20;padding:6px 15px;font-size:12px}
+.beats{gap:7px}.pad{height:90px;border-radius:12px;background:#0A110D;border:1px solid #2A3A2E}.pad i{background:linear-gradient(0deg,#A4D52A,var(--lime));border-radius:0 0 10px 10px}.pad.on{outline:2px solid var(--lime);outline-offset:2px}
+#mg{background:#263B22;color:var(--lime);border-color:#526B31;margin-top:12px}
+.ttl{font-size:16px;font-weight:800}.hint{color:#91A094}.file{background:#1A281F;border-color:#34483A;border-radius:12px;font-weight:700;font-size:12px}
+#ru,#sf,.row2 input,.row2 select{background:#0B120E;border:1px solid #304035;border-radius:12px;color:var(--fg);padding:12px}
+.ml{border:1px solid #2A3A2F;border-radius:14px;background:#0B120E}.ml button{background:transparent;border-bottom:1px solid #25342A;border-radius:0;padding:13px}.ml button.cur{color:var(--lime)}
+.row{gap:9px}.row button{flex:1}.row2 button{border-radius:12px}
+.sw{padding:12px 13px;background:#0B120E;border:1px solid #2A3A2F;border-radius:13px}
+.sw input{accent-color:var(--lime)}
+#shuffleBtn.active{background:var(--lime);color:#10170D;border-color:var(--lime)}
+#clearRuns{width:100%;margin-top:8px;color:#D6A6A0;border-color:#583A36;background:#241715}
+#exportRuns{font-size:11px;color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media(max-width:370px){main{padding:14px 12px 40px}.card{padding:16px}.stats{gap:5px}.stats>div{padding:11px 7px}.stats b{font-size:29px}}
+</style>
+
+
+<style>
+/* FIM RUN v2 visual refinement */
+.run-kicker,.run-substats{display:flex;justify-content:space-between;align-items:center;font:800 9px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;color:#B7C5B7;margin:0 1px 15px}
+.run-dot{color:#D1F36C;letter-spacing:.1em}.run-dot:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#C8F238;margin:0 6px 1px 0;box-shadow:0 0 9px #C8F238}
+.run-substats{margin:19px 2px 0;color:#8FA092;letter-spacing:.08em;text-transform:uppercase}
+.tm{font-size:clamp(42px,12vw,56px)!important;letter-spacing:.08em!important;margin:8px 0 17px!important;color:#F4F8F0!important;font-variant-numeric:tabular-nums}
+.stats>div{position:relative}.stats>div:first-child{background:#C8F23818;border-color:#C8F23845}.stats>div:first-child b{color:#D5F77C}
+.stats span{font-size:9px!important;letter-spacing:.13em!important;text-transform:uppercase}
+.stats i{font-size:9px!important;letter-spacing:.12em}
+.player-hero{display:flex;align-items:center;gap:14px;padding:13px;background:linear-gradient(120deg,#1B2A20,#101812);border:1px solid #2B4030;border-radius:17px;margin-bottom:14px;min-width:0}
+.album-art{width:76px;height:76px;flex:0 0 76px;border-radius:13px;background:radial-gradient(circle at 30% 25%,#D5F77C,#567A27 35%,#17261A 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 25px #07100988}
+.album-art b{font:900 14px Inter,sans-serif;letter-spacing:.2em;color:#F2F8E9;margin-top:5px}
+.eq{height:24px;display:flex;align-items:center;gap:3px}.eq i{display:block;width:3px;height:9px;border-radius:4px;background:#F2F8E9;animation:eq 850ms ease-in-out infinite alternate}.eq i:nth-child(2){height:18px;animation-delay:-.5s}.eq i:nth-child(3){height:13px;animation-delay:-.2s}.eq i:nth-child(4){height:22px;animation-delay:-.7s}.eq i:nth-child(5){height:7px;animation-delay:-.35s}
+@keyframes eq{to{transform:scaleY(.35);opacity:.65}}
+.player-meta{min-width:0;flex:1}.player-label{font:800 9px Inter,sans-serif;letter-spacing:.18em;color:#C8F238}
+.player-meta .ttl{font-size:14px;margin:6px 0 2px}.player-meta .hint{font-size:10px;margin:0;overflow-wrap:anywhere}
+.player-controls{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:9px;margin:12px 0}
+.player-controls button{height:48px;border-radius:14px;font-weight:900}.player-controls .player-play{background:#C8F238;color:#10170D;border:0;font-size:14px}
+.radio-banner{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid #314535;border-radius:15px;background:linear-gradient(110deg,#1B2B20,#111A14);margin-bottom:13px}
+.radio-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#C8F238;color:#11180D;font-size:21px}
+.radio-banner b,.radio-banner small{display:block}.radio-banner b{font:900 10px Inter,sans-serif;letter-spacing:.16em;color:#EAF5E3}.radio-banner small{font-size:9px;color:#9AAA9C;margin-top:3px}.radio-wave{margin-left:auto;color:#C8F238;font-size:25px}
+.history-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.history-summary>div{padding:12px 9px;border-radius:14px;background:#0B130E;border:1px solid #2A3A2F;min-width:0}
+.history-summary small{display:block;font-size:9px;color:#9EAD9F;font-weight:800;letter-spacing:.08em}
+.history-summary b{font:800 25px/1.15 Inter,sans-serif;color:#EAF4E5;display:inline-block;margin-top:7px;letter-spacing:-.05em}
+.history-summary em{font-style:normal;font-size:9px;color:#A5B4A6;margin-left:4px}
+#runHistory button{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center}
+#runHistory button span{font-size:10px;color:#A6B5A8}#runHistory button b{font:800 13px Inter,sans-serif;color:#D6F77E}#runHistory button small{grid-column:1/-1;font-size:10px;color:#8FA092}
+#exportRuns{border-color:#465D2D;background:#1A281C;color:#D6F77E}
+#clearRuns{font-size:11px}
+@media(max-width:370px){.album-art{width:64px;height:64px;flex-basis:64px}.history-summary{gap:5px}.history-summary>div{padding:10px 6px}.history-summary b{font-size:21px}}
+</style>
+
+
+<style>
+.service-launchers{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 7px}
+.service-launch{flex:1 1 calc(33.333% - 5px);min-width:94px;min-height:48px;background:#263B20!important;border-color:#78943A!important;color:#EAF1E6!important;font-weight:800}
+.music-card .service-launchers .service-launch{font-size:12.5px;line-height:1.25;padding:10px 5px;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:normal}
+@media(max-width:400px){.service-launchers{gap:6px}.music-card .service-launchers .service-launch{font-size:11.5px;padding:9px 3px;line-height:1.22}}
+.service-hint{margin:0 0 12px!important;text-align:center;font-size:11px!important}
+/* Music panel: consistent mobile typography and controls */
+.music-card h2{font-size:14px!important;letter-spacing:.08em!important;margin-bottom:14px!important;color:#D6E1D5!important}
+.music-card .player-hero{gap:13px;padding:15px;margin-bottom:16px;border:1px solid #78943A;background:linear-gradient(115deg,#263B20,#111A14);box-shadow:inset 0 0 0 1px #C8F23818}
+.music-card .album-art{width:68px;height:68px;flex-basis:68px}
+.music-card .player-label{display:inline-block;font-size:11px;letter-spacing:.14em;color:#C8F238;background:#263B20;border:1px solid #526B31;border-radius:99px;padding:4px 9px}
+.music-card .player-meta .ttl{font-size:18px!important;line-height:1.35;margin:8px 0 4px;color:#F5F9F0!important;white-space:normal;overflow-wrap:anywhere}
+.music-card .player-meta .hint{font-size:12px!important;line-height:1.5}
+.music-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 13px}
+.music-card .music-action{box-sizing:border-box;width:100%;min-width:0;min-height:48px;height:auto;margin:0;padding:11px 10px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;font:700 14px/1.35 Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.025em;border:1px solid #34483A;border-radius:13px;background:#1A281F;color:#EAF1E6}
+.music-card label.music-action{position:relative;cursor:pointer}
+.music-card .music-action input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.music-card .primary-action{background:#C8F238;color:#10170D;border-color:#C8F238;font-weight:800}
+.music-card .wide-action{grid-column:1/-1}
+.music-notes{padding:11px 13px;border:1px solid #2A3A2F;border-radius:12px;background:#0B120E;margin:0 0 13px}
+.music-notes .hint{font-size:12px!important;line-height:1.65;margin:0;color:#A7B5A8}
+.music-notes .hint+.hint{margin-top:7px;padding-top:7px;border-top:1px solid #26362C}
+.music-card #sf{font-size:14px;min-height:46px;margin:0 0 9px}
+.music-card .ml{margin:0 0 12px;max-height:230px}
+.music-card .ml button{font-size:14px!important;line-height:1.4;padding:13px}
+.music-card .ml button.cur{background:#263B20!important;color:#D8F77A!important;border-left:4px solid #C8F238;font-weight:900!important}
+.music-card .player-controls{grid-template-columns:1fr 1.4fr 1fr;gap:9px;margin:12px 0 10px}
+.music-card .player-controls button{height:49px;font-size:14px;line-height:1.2}
+.music-card .player-controls .player-play{font-size:15px;font-weight:800}
+.music-card .row{align-items:center;gap:10px}
+.music-card #shuffleBtn{min-height:46px;font-size:13px;line-height:1.3;padding:10px 12px;flex:1.15}
+.music-card #shuffleStatus{font-size:11px!important;line-height:1.4;flex:1;text-align:right}
+@media(max-width:370px){.music-actions{gap:7px}.music-card .music-action{font-size:13px;padding:10px 7px;min-height:46px}.music-card .album-art{width:60px;height:60px;flex-basis:60px}.music-card .player-meta .ttl{font-size:15px!important}}
+.playlist-tools{display:grid;grid-template-columns: minmax(112px,.8fr) minmax(0,1.4fr);gap:8px;margin:0 0 9px}.music-card #playlistSort{min-width:0;min-height:46px;padding:10px;border:1px solid #304035;border-radius:12px;background:#0B120E;color:var(--fg);font:700 13px Inter,"IBM Plex Sans KR",system-ui,sans-serif}.music-card #sf{margin:0;min-width:0}.music-card .ml button{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;text-align:left}.music-card .track-artist{font-size:11px;color:#A8B7A9;font-weight:600}.music-card .track-title{font-size:14px;color:#F0F5EC;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.music-card .ml button.cur .track-artist{color:#D6E9A0}.music-card .ml button.cur .track-title{color:#D8F77A}@media(max-width:370px){.playlist-tools{grid-template-columns:1fr}.music-card #playlistSort,.music-card #sf{min-height:44px}}
+.modesw{display:flex;gap:8px;margin:12px 0 4px}.modesw button{flex:1;min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:inherit;font:800 15px Inter,sans-serif;cursor:pointer}.modesw button.on{background:var(--lime);color:#06100b;border-color:var(--lime)}.modesw button:disabled{opacity:.55}
+#rch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#rch button{flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:inherit;font:700 14px Inter,sans-serif;cursor:pointer}#rch button.cur{background:var(--lime);color:#06100b;border-color:var(--lime)}
+/* FIM RUN 7차: 일시정지·1km 구간·목표 알림·평균 페이스 */
+.action-row{display:flex;gap:9px;align-items:stretch}
+.action-row .big{flex:1;min-width:0}
+.big.pause{background:#22331F;color:var(--lime);border:1px solid #526B31}
+.big.pause:active{background:#2C4227}
+.run-substats b{font-weight:800;color:#D5F77C;letter-spacing:.04em}
+.goal-box{display:flex;align-items:center;gap:6px;margin:0 0 7px;flex-wrap:wrap;row-gap:7px}
+.goal-lbl{font:800 10px Inter,sans-serif;letter-spacing:.1em;color:#9FAF9F;flex:0 0 auto}
+.goal-box select,.goal-box input{min-height:38px;padding:7px 8px;border:1px solid #304035;border-radius:10px;background:#0B120E;color:var(--fg);font:700 12.5px Inter,sans-serif;min-width:0;box-sizing:border-box}
+.goal-box select{flex:1 1 88px;min-width:86px;text-overflow:ellipsis}
+#goalCustom{width:82px;flex:0 0 82px;min-width:58px;text-align:center}
+.goal-val-wrap{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0}
+.goal-box select:disabled,.goal-box input:disabled{opacity:.5}
+.goal-box [hidden]{display:none}
+.goal-unit{font:800 11px Inter,sans-serif;color:#9FAF9F;flex:0 0 auto;min-width:14px}
+.goal-status{font:800 11px Inter,sans-serif;letter-spacing:.02em;color:#9DAD9F;margin:0 0 8px!important}
+.goal-status:empty{display:none}
+.goal-status.hit{color:#D5F77C;animation:goalFlash 1s ease-in-out 3}
+@keyframes goalFlash{0%,100%{opacity:1}50%{opacity:.35}}
+.lap-list{margin-top:12px;border:1px solid #2A3A2F;border-radius:13px;background:#0B120E;padding:10px 12px}
+.lap-list[hidden]{display:none}
+.lap-list h3{font:800 10px Inter,sans-serif;letter-spacing:.12em;color:#9FAF9F;margin:0 0 6px;text-transform:uppercase}
+.lap-list .lap,.run-detail .lap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:12.5px;border-top:1px solid #223127}
+.lap-list .lap:first-of-type{border-top:0}
+.lap-list .lap b,.run-detail .lap b{font:800 12.5px Inter,sans-serif;color:#D6F77E}
+.lap-list .lap span,.run-detail .lap span{color:#A6B5A8;font-size:11px;font-weight:700}
+.run-detail{margin-top:10px;padding:11px 13px;border:1px solid #2A3A2F;border-radius:12px;background:#0B120E;font-size:12px;color:#C8D4C8;line-height:1.5}
+.run-detail[hidden]{display:none}
+.run-detail .rd-head b{color:#D6F77E}
+.run-detail .rd-laps{margin-top:7px}
+</style>
+
+<style>
+/* FIM RUN 8차: 3열 지표(거리·페이스·평균 페이스) 숫자 겹침/넘침 방지 */
+.stats{gap:8px;align-items:stretch}
+.stats>div{min-width:0;overflow:hidden;padding:12px 9px 11px;display:flex;flex-direction:column}
+.stats b{font:800 clamp(20px,5.4vw,27px)/1.02 Inter,"Arial Narrow",Arial,system-ui,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats i{margin-top:7px}
+@media(max-width:370px){
+ .stats{gap:5px}
+ .stats>div{padding:11px 7px 10px}
+ .stats b{font-size:clamp(18px,5.5vw,22px)}
+}
+@media(max-width:330px){.stats b{font-size:17px}}
+</style>
+
+</head>
+<body>
+<a class="fim-home" href="/">← fim.kr</a>
+<main>
+<header class="app-head">
+  <div class="brand"><span class="brand-mark">F</span><div><strong>FIM RUN</strong><small>RUN YOUR RHYTHM</small></div></div>
+  <span class="live-pill"><i></i> READY</span>
+</header>
+
+<section class="card">
+<div class="run-kicker"><span>LIVE SESSION</span><span class="run-dot" id="gpsBadge">● GPS 대기 중</span></div>
+<div class="modesw" id="modeSw"><button type="button" data-mode="run">🏃 달리기</button><button type="button" data-mode="walk">🚶 걷기</button></div>
+<div class="stats"><div><span>거리</span><b id="sd">0.00</b><i>km</i></div><div><span id="spL">페이스</span><b id="sp">-</b><i id="spU">/km</i></div><div><span>평균 페이스</span><b id="sa">-</b><i>/km</i></div></div>
+<div class="run-substats"><span>운동 시간</span><span id="cadSub">케이던스 <b id="cadV">170</b> BPM</span></div>
+<div class="tm" id="st">00:00</div>
+<div class="goal-box" id="goalBox">
+ <label class="goal-lbl" for="goalType">목표</label>
+ <select id="goalType" aria-label="목표 종류"><option value="none">없음</option><option value="dist">거리</option><option value="time">시간</option></select>
+ <select id="goalVal" aria-label="목표 값"></select>
+ <span class="goal-val-wrap"><input id="goalCustom" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="직접 입력" aria-label="목표 직접 입력" hidden><span class="goal-unit" id="goalUnit">km</span></span>
+</div>
+<p class="hint goal-status" id="goalStatus" aria-live="polite"></p>
+<div class="action-row" id="runActions"><button class="big pause" id="pause" type="button" hidden>일시정지</button><button class="big" id="go">러닝 시작</button></div>
+<label class="sw"><span>음성 안내 (500m마다)</span><input type="checkbox" id="vo"></label>
+<div id="lapList" class="lap-list" hidden></div>
+<p class="hint" id="gpsStatus" aria-live="polite">GPS 대기 중 · 러닝 시작을 누르면 위치 수신을 확인합니다.</p>
+<p class="hint" id="ms">거리·페이스·평균 페이스는 휴대폰 GPS로 측정합니다. 1km마다 구간 기록과 평균 페이스를 보여 주고, 러닝 중 일시정지·재개할 수 있습니다.</p>
+</section>
+
+<section class="card">
+<h2>메트로놈(케이던스)</h2>
+<div class="bpm"><b id="bv">170</b><span>BPM</span></div>
+<div class="adj"><button id="m" aria-label="BPM 1 감소">−</button><input type="range" id="bs" min="40" max="240" aria-label="BPM"><button id="p" aria-label="BPM 1 증가">+</button></div>
+<div class="chips" id="pr"></div>
+<div class="beats" id="bt"></div>
+<label class="sw"><span>메트로놈 볼륨 <b id="volv"></b></span></label>
+<input type="range" id="vol" min="0" max="300" step="5" aria-label="메트로놈 볼륨">
+<label class="sw"><span>엇박 (박과 박 사이 소리)</span><input type="checkbox" id="off"></label>
+<button class="big" id="mg">메트로놈 시작</button>
+</section>
+
+<section class="card music-card" id="musicCard">
+<h2>음악 <span id="mc"></span></h2>
+<div class="player-controls"><button id="pv" aria-label="이전 곡">Ⅱ◀</button><button id="pl" class="player-play">재생</button><button id="nx" aria-label="다음 곡">▶Ⅱ</button></div>
+<div class="player-hero">
+ <div class="album-art" aria-hidden="true"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><b>FIM</b></div>
+ <div class="player-meta"><span class="player-label">NOW PLAYING</span><p class="ttl" id="tt">파일을 선택하세요</p><p class="hint" id="mm">음악을 선택하면 여기에 표시됩니다.</p></div>
+</div>
+<div class="service-launchers" aria-label="외부 음악 서비스">
+ <button type="button" class="music-action service-launch" data-package="com.ktmusic.geniemusic" data-store="https://play.google.com/store/apps/details?id=com.ktmusic.geniemusic">지니뮤직 앱 열기</button>
+ <button type="button" class="music-action service-launch" data-package="com.iloen.melon" data-store="https://play.google.com/store/apps/details?id=com.iloen.melon">멜론 앱 열기</button>
+ <button type="button" class="music-action service-launch" data-package="com.kakao.music" data-store="https://play.google.com/store/apps/details?id=com.kakao.music">카카오뮤직 앱 열기</button>
+ <button type="button" class="music-action service-launch" data-package="com.spotify.music" data-store="https://play.google.com/store/apps/details?id=com.spotify.music">스포티파이 앱 열기</button>
+ <button type="button" class="music-action service-launch" data-package="com.google.android.apps.youtube.music" data-store="https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music">유튜브 뮤직 앱 열기</button>
+</div>
+<p class="hint service-hint">설치된 음악 앱을 실행합니다. 앱이 없으면 Play 스토어에서 설치할 수 있습니다.</p>
+<div class="music-actions">
+ <button type="button" id="pickMusicFolder" class="music-action primary-action wide-action">① 음악 폴더 선택 · 지정/변경</button>
+ <button type="button" id="restoreMusicFolder" class="music-action wide-action">저장된 음악 폴더 다시 불러오기</button>
+ <label class="file music-action">② 여러 곡 선곡<input type="file" id="fi" accept="audio/*,.mp3,.m4a,.aac,.flac,.wav,.ogg" multiple></label>
+ <label class="file music-action">폴더 선택(호환용)<input type="file" id="folderFi" accept="audio/*,.mp3,.m4a,.aac,.flac,.wav,.ogg" webkitdirectory directory multiple></label>
+ <button id="mx" class="music-action wide-action">목록 비우기</button>
+</div>
+<div class="music-notes">
+ <p class="hint" id="folderStatus">Chrome에서 폴더를 한 번 지정하면 폴더 권한 정보를 저장합니다. 다음 실행 때 권한이 유지되면 자동으로 음악을 불러옵니다.</p>
+ <p class="hint">여러 곡 선택은 파일 선택 화면에서 여러 항목을 체크하세요. 추가 선택은 기존 목록에 이어서 담깁니다.</p>
+</div>
+<div class="playlist-tools"><select id="playlistSort" aria-label="플레이리스트 정렬"><option value="artist">가수별 정렬</option><option value="title">제목별 정렬</option></select><input id="sf" type="search" placeholder="가수 또는 제목 검색" aria-label="가수 또는 제목 검색"></div><div id="ml" class="ml" role="list"></div>
+<div class="row" style="margin-top:8px"><button type="button" id="shuffleBtn" aria-pressed="false">🔀 랜덤 재생 끔</button><span class="hint" id="shuffleStatus">목록 순서대로 재생</span></div>
+</section>
+
+<section class="card">
+<h2>인터넷 라디오</h2>
+<div class="radio-banner"><span class="radio-icon">◉</span><div><b>LIVE RADIO</b><small>방송사에서 허용한 스트림 주소 사용</small></div><span class="radio-wave">〰</span></div>
+<input id="ru" type="url" placeholder="https://스트림 주소 (방송사가 허용한 주소)" aria-label="라디오 스트림 주소">
+<div class="row2"><input id="rn" placeholder="이름 (예: CBS 음악FM)" aria-label="저장할 이름"><button id="rsv">저장</button></div>
+<div class="chips" id="rch" aria-label="저장된 방송국 바로 선택"></div>
+<div class="row2"><select id="rl" aria-label="저장된 라디오"></select><button id="rdl">삭제</button></div>
+<label class="sw"><span>라디오 켜기</span><input type="checkbox" id="ro"></label>
+<p class="hint" id="rs">켜면 음악이 잠시 멈추고, 끄면 음악이 이어집니다.</p>
+</section>
+
+<section class="card">
+<h2>러닝 기록</h2>
+<div class="history-summary">
+ <div><small>총 러닝</small><b id="sumRuns">0</b><em>회</em></div>
+ <div><small>총 거리</small><b id="sumDistance">0.0</b><em>km</em></div>
+ <div><small>이번 주</small><b id="weekDistance">0.0</b><em>km</em></div>
+</div>
+<div class="row" style="margin:12px 0 8px"><span class="hint" id="historyCount">저장된 기록 0회</span><button id="exportRuns" type="button">CSV 내보내기</button></div>
+<div id="runHistory" class="ml" role="list"><p class="hint" style="padding:10px">아직 저장된 러닝 기록이 없습니다.</p></div>
+<div id="runDetail" class="run-detail" hidden></div>
+<button id="clearRuns" type="button">기록 전체 삭제</button>
+<p class="hint">기록은 이 휴대폰 브라우저에 저장됩니다. 브라우저 데이터 삭제 또는 다른 기기에서는 유지되지 않습니다.</p>
+</section>
+</main>
+<audio id="au"></audio><audio id="rd"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),pad2=n=>String(Math.floor(n)).padStart(2,'0');
+let S={bpm:170,pat:[3,1,2,1],url:'',st:[]};
+try{const saved=JSON.parse(localStorage.getItem('rn')||'{}');if(saved&&typeof saved==='object')Object.assign(S,saved)}catch(e){}
+S.bpm=Number.isFinite(+S.bpm)?Math.max(40,Math.min(240,Math.round(+S.bpm))):170;
+S.pat=Array.isArray(S.pat)&&S.pat.length===4?S.pat.map(v=>Math.max(0,Math.min(3,Math.round(+v)||0))):[3,1,2,1];
+S.st=Array.isArray(S.st)?S.st.filter(v=>v&&typeof v.u==='string'&&typeof v.n==='string'):[];
+S.url=typeof S.url==='string'?S.url:'';
+S.shuffle=!!S.shuffle;
+S.vol=Number.isFinite(+S.vol)?Math.max(0,Math.min(300,+S.vol)):100;
+S.off=!!S.off;
+S.mode=S.mode==='walk'?'walk':'run';
+S.voice=S.voice!==false;
+S.goalType=(S.goalType==='dist'||S.goalType==='time')?S.goalType:'none';
+S.goalValue=Number.isFinite(+S.goalValue)&&+S.goalValue>0?+S.goalValue:(S.goalType==='dist'?3:30);
+if(S.goalType==='none')S.goalValue=0;
+const save=()=>{try{localStorage.setItem('rn',JSON.stringify(S))}catch(e){$('ms').textContent='저장 공간을 사용할 수 없습니다. 설정은 이번 실행에서만 유지됩니다.'}};
+
+/* ---------- 러닝 기록 ---------- */
+let running=false,paused=false,t0=0,el=0,dist=0,last=null,spd=0,wid=null,tick=null,lock=null;
+let runStartedAt=null,runRecords=[],gpsFix=false,nextAnn=500,gpsN=0,anchor=null;
+let laps=[],nextLapM=1000,lastLapEl=0,goalHit=false;
+function duck(on){try{au.volume=on?.25:1;rd.volume=on?.25:1}catch(e){}}
+function speak(t){
+ if(!S.voice)return;
+ duck(true);clearTimeout(window.__dk);window.__dk=setTimeout(()=>duck(false),9000);
+ if(window.AndroidApp&&typeof AndroidApp.speak==='function'){AndroidApp.speak(t);return}
+ if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.onend=u.onerror=()=>duck(false);speechSynthesis.cancel();speechSynthesis.speak(u)}else duck(false);
+}
+window.__ttsDone=()=>duck(false);
+function distWords(m){const km=Math.floor(m/1000),r=m%1000;return km&&r?km+'킬로 '+r+'미터':km?km+'킬로미터':r+'미터'}
+function timeWords(sec){sec=Math.round(sec);const m=Math.floor(sec/60);return (m?m+'분 ':'')+(sec%60)+'초'}
+const activeEl=()=>paused?el:(running?(Date.now()-t0)/1000:el);
+function fmtClock(sec){sec=Math.max(0,Math.round(sec));return pad2(sec/60)+':'+pad2(sec%60)}
+function fmtPaceNum(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+pad2(sec%60)}
+const GOAL_DIST=[1,3,5,10],GOAL_TIME=[15,30,45,60];
+function goalSpec(){
+ if(S.goalType==='dist'&&S.goalValue>0)return {type:'dist',value:+S.goalValue};
+ if(S.goalType==='time'&&S.goalValue>0)return {type:'time',value:+S.goalValue};
+ return null;
+}
+function checkGoal(){
+ const box=$('goalStatus'),g=goalSpec();
+ if(!box)return;
+ if(!g){box.textContent='';box.classList.remove('hit');return}
+ const cur=g.type==='dist'?dist/1000:activeEl()/60;
+ const ratio=cur/g.value;
+ if(!goalHit&&running&&!paused&&ratio>=1){
+  goalHit=true;
+  if(g.type==='dist')speak('목표 거리 '+String(g.value).replace('.',' 점 ')+'킬로미터를 달성했습니다');
+  else speak('목표 시간 '+g.value+'분을 달성했습니다');
+ }
+ if(goalHit){
+  box.classList.add('hit');
+  box.textContent=g.type==='dist'?('🎯 목표 거리 '+(+g.value).toFixed(2)+'km 달성!'):('🎯 목표 시간 '+g.value+'분 달성!');
+ }else{
+  box.classList.remove('hit');
+  const pct=Math.max(0,Math.min(100,Math.floor(ratio*100)));
+  box.textContent=g.type==='dist'?('목표 '+(+g.value).toFixed(2)+'km 중 '+pct+'%'):('목표 '+g.value+'분 중 '+pct+'%');
+ }
+}
+function paintGoal(){
+ const type=$('goalType'),sel=$('goalVal'),custom=$('goalCustom'),unit=$('goalUnit');
+ if(!type||!sel||!custom)return;
+ type.value=S.goalType;type.disabled=!!running;
+ const presets=S.goalType==='dist'?GOAL_DIST:S.goalType==='time'?GOAL_TIME:[];
+ if(S.goalType==='none'){
+  sel.innerHTML='<option value="">-</option>';sel.disabled=true;sel.value='';
+  custom.hidden=true;custom.disabled=true;unit.textContent='';
+ }else{
+  const u=S.goalType==='dist'?'km':'분';
+  const match=presets.includes(+S.goalValue);
+  sel.innerHTML=presets.map(v=>'<option value="'+v+'">'+v+u+'</option>').join('')+'<option value="custom">직접 입력</option>';
+  sel.value=match?String(S.goalValue):'custom';
+  sel.disabled=!!running;
+  custom.hidden=match;custom.step=S.goalType==='dist'?'0.1':'1';custom.min=S.goalType==='dist'?'0.1':'1';
+  custom.placeholder=S.goalType==='dist'?'km 직접':'분 직접';
+  if(!match)custom.value=S.goalValue||'';
+  custom.disabled=!!running||match;
+  unit.textContent=u;
+ }
+}
+function recordLaps(prevDist,newDist,prevEl,nowEl){
+ if(newDist<nextLapM)return false;
+ while(newDist>=nextLapM){
+  const span=newDist-prevDist;
+  const frac=span>0?Math.min(1,Math.max(0,(nextLapM-prevDist)/span)):1;
+  const crossEl=prevEl+(nowEl-prevEl)*frac;
+  const splitSec=Math.max(0,crossEl-lastLapEl);
+  const km=Math.round(nextLapM/1000);
+  laps.push({km,split:fmtClock(splitSec),pace:fmtPaceNum(splitSec),splitSeconds:+splitSec.toFixed(1),paceSeconds:Math.round(splitSec),elapsedSeconds:+crossEl.toFixed(1)});
+  lastLapEl=crossEl;nextLapM+=1000;
+ }
+ if(laps.length){
+  const l=laps[laps.length-1],ps=Math.round(l.splitSeconds);
+  speak(l.km+'킬로미터 통과, 구간 페이스 '+Math.floor(ps/60)+'분 '+pad2(ps%60)+'초');
+ }
+ return true;
+}
+function paintLaps(){
+ const box=$('lapList');if(!box)return;
+ if(!running){box.hidden=true;box.innerHTML='';return}
+ box.hidden=false;
+ box.innerHTML='<h3>1km 구간 기록</h3>'+(laps.length?laps.map(l=>'<div class="lap"><b>'+l.km+' km</b><span>'+l.split+' · '+l.pace+'/km</span></div>').join(''):'<div class="lap"><span>첫 1km를 지나면 구간 페이스가 기록됩니다</span></div>');
+}
+function togglePause(){
+ if(!running)return;
+ if(!paused){
+  el=activeEl();paused=true;spd=0;last=null;anchor=null;
+  $('pause').textContent='재개';
+  releaseWakeLock();
+ }else{
+  paused=false;t0=Date.now()-el*1000;last=null;anchor=null;spd=0;
+  $('pause').textContent='일시정지';
+  requestWakeLock();
+ }
+ paintRun();
+ speak(paused?'일시정지합니다':'운동을 재개합니다');
+}
+function announce(m){
+ let t=distWords(m)+'. 운동 시간 '+timeWords(activeEl())+'. ';
+ if(S.mode==='walk'){if(spd>0.2)t+='현재 속도 시속 '+(spd*3.6).toFixed(1).replace('.',' 점 ')+'킬로미터.'}
+ else if(spd>0.5){const p=Math.round(1000/spd);t+='현재 페이스 '+Math.floor(p/60)+'분 '+(p%60)+'초.'}
+ speak(t);
+}
+function speakSummary(){if(dist>=100)speak('운동을 종료합니다. 총 거리 '+(dist/1000).toFixed(2).replace('.',' 점 ')+'킬로미터. 운동 시간 '+timeWords(el)+'.')}
+try{const rr=JSON.parse(localStorage.getItem('fimRunRecords')||'[]');if(Array.isArray(rr))runRecords=rr.slice(0,500)}catch(e){}
+const hav=(a,b)=>{const R=6371000,r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r,x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(Math.min(1,x)))};
+/* 3열 지표 숫자(12:26 · 10:31 · 99.99 등)는 카드 폭보다 길어지면
+   카드 밖으로 넘쳐 옆 카드를 침범합니다. 기기마다 글자 폭이 달라서
+   (안드로이드 기본 글꼴·글자 크기 설정) 실제 글자 폭을 재어, 세 칸이
+   같은 크기로 카드 안에 꼭 들어가도록 폰트 크기를 조절합니다. */
+let statSig='';
+function fitStats(force){
+ const bs=Array.prototype.slice.call(document.querySelectorAll('.stats b'));
+ if(bs.length!==3)return;
+ const sig=bs.map(b=>b.textContent).join('|')+'|'+Math.round(innerWidth);
+ if(!force&&sig===statSig)return;
+ statSig=sig;
+ bs.forEach(b=>{b.style.fontSize=''});
+ const base=parseFloat(getComputedStyle(bs[0]).fontSize)||20;
+ const textW=b=>{try{const r=document.createRange();r.selectNodeContents(b);const w=r.getBoundingClientRect().width;return w||b.scrollWidth}catch(e){return b.scrollWidth}};
+ let k=Infinity;
+ bs.forEach(b=>{const inner=b.clientWidth,w=textW(b);if(inner>0&&w>0)k=Math.min(k,inner/w)});
+ if(!Number.isFinite(k))return;
+ const apply=s=>bs.forEach(b=>{b.style.fontSize=s.toFixed(2)+'px'});
+ let size=Math.max(13,Math.min(32,base*k*0.98));
+ apply(size);
+ // 글꼴에 따라 1~2px 남는 넘침이 생기면 한 번 더 맞춥니다.
+ let k2=1;
+ bs.forEach(b=>{const i=b.clientWidth;if(i>0&&b.scrollWidth>i+0.5)k2=Math.min(k2,i/b.scrollWidth)});
+ if(k2<1)apply(Math.max(13,size*k2*0.98));
+}
+window.addEventListener('resize',()=>fitStats(true));
+window.addEventListener('orientationchange',()=>setTimeout(()=>fitStats(true),150));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitStats(true)).catch(()=>{});
+function paintRun(){
+ if(running&&!paused)el=(Date.now()-t0)/1000;
+ $('sd').textContent=(dist/1000).toFixed(2);
+ const sec=1000/spd;$('sp').textContent=S.mode==='walk'?(spd>0.2?(spd*3.6).toFixed(1):'-'):(spd>0.5?Math.floor(sec/60)+':'+pad2(sec%60):'-');
+ $('sa').textContent=dist>=30&&el>0?fmtPaceNum(el/(dist/1000)):'-';
+ document.querySelectorAll('#modeSw button').forEach(b=>b.disabled=running);
+ $('st').textContent=pad2(el/60)+':'+pad2(el%60);
+ $('cadV').textContent=S.bpm;
+ $('pause').hidden=!running;
+ $('pause').textContent=paused?'재개':'일시정지';
+ $('go').textContent=goLabel(running);
+ checkGoal();
+ paintLaps();
+ fitStats();
+ const pill=document.querySelector('.live-pill');
+ if(pill){const st=paused?'PAUSED':running?'RUNNING':'READY';if(pill.dataset.state!==st){pill.dataset.state=st;pill.innerHTML='<i></i> '+st}}
+}
+function onPos(p){
+ const c=p.coords;
+ if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||!Number.isFinite(c.accuracy)){
+  $('gpsStatus').textContent='GPS 위치 정보를 받지 못했습니다.';return;
+ }
+  const accuracy=Math.round(c.accuracy);
+ gpsN++;
+ const dvShow=Number.isFinite(c.speed)&&c.speed>=0?c.speed.toFixed(1)+'m/s':'속도없음';
+ gpsFix=true; $('gpsBadge').textContent='● GPS 연결됨'; $('gpsStatus').textContent=(accuracy<=20
+  ? `GPS 연결됨 · 정확도 ±${accuracy}m (양호)`
+  : accuracy<=80
+   ? `GPS 연결됨 · 정확도 ±${accuracy}m (보통)`
+   : `GPS 수신 중 · 정확도 ±${accuracy}m (야외로 이동하세요)`)+` · 수신 ${gpsN}회 · ${dvShow}`;
+ if(c.accuracy>80)return;
+ if(paused){last=null;anchor=null;return}
+ const n={lat:c.latitude,lon:c.longitude,t:p.timestamp,accuracy:c.accuracy};
+ const walk=S.mode==='walk',vMax=walk?4:8,minV=walk?.4:.7;
+ const dv=Number.isFinite(c.speed)&&c.speed>=0&&c.speed<=vMax?c.speed:null;
+ const setSpd=v=>{spd=v<=0?0:(spd?spd*.6+v*.4:v)};
+ if(!last){last=n;anchor=n;paintRun();return}
+ const dt=(n.t-last.t)/1000;
+ if(dt<=0)return;
+ last=n;
+ const prevDist=dist,nowEl=activeEl(),prevEl=Math.max(0,nowEl-dt);
+ if(dv!==null&&dv>=minV&&dt<=12){
+  // 폰 GPS가 알려 주는 속도(도플러)를 우선 사용: 느린 걸음에서도 정확합니다.
+  dist+=dv*dt;
+  setSpd(dv);anchor=n;
+ }else{
+  // 속도 정보가 없거나 정지로 보고되면 위치 변화로 보조 판정합니다.
+  if(!anchor)anchor=n;
+  const d=hav(anchor,n),adt=(n.t-anchor.t)/1000;
+  const floor=Math.max(walk?3:2.5,Math.min(12,(anchor.accuracy+n.accuracy)*0.15));
+  const straight=adt>0&&d>=floor&&d/adt<=vMax;
+  // 12초 이상 끈긴 구간(화면 꺼짐·백그라운드)을 직선거리만으로 메우면
+  // 굽은 길에서 실제 달린 거리보다 짧게 남습니다(거리 손실).
+  // 끈기기 직전의 속도로 그 구간을 되살리고, vMax로 상한을 둡니다.
+  const gapBridged=adt>12&&spd>=minV&&(dv===null||dv>=minV);
+  if(gapBridged){
+   const move=Math.max(d,Math.min(spd*adt,vMax*adt));
+   dist+=move;setSpd(move/adt);anchor=n;
+  }else if(straight&&(!(dt<=12&&dv!==null)||d/adt>=minV)){dist+=d;setSpd(d/adt);anchor=n}
+  else if(dv!==null||adt>=6)setSpd(0);
+ }
+ const lapCrossed=recordLaps(prevDist,dist,prevEl,nowEl);
+ if(dist>=nextAnn){const m=Math.floor(dist/500)*500;nextAnn=m+500;if(!lapCrossed)announce(m)}
+ paintRun();
+}
+async function startRun(){
+ if(!navigator.geolocation){$('ms').textContent='이 환경에서는 GPS를 쓸 수 없습니다. 위치 권한과 HTTPS 연결을 확인하세요.';return}
+ if(!window.isSecureContext){$('ms').textContent='GPS 사용을 위해 HTTPS 또는 localhost 환경에서 열어 주세요.';return}
+ running=true;paused=false;dist=0;last=null;anchor=null;gpsN=0;spd=0;el=0;nextAnn=500;gpsFix=false;laps=[];nextLapM=1000;lastLapEl=0;goalHit=false;t0=Date.now();runStartedAt=new Date().toISOString();$('go').textContent=goLabel(true);$('pause').textContent='일시정지';$('pause').hidden=false;paintGoal();paintLaps();$('gpsBadge').textContent='● GPS 수신 중';
+ $('gpsStatus').textContent='GPS 위치 확인 중…';
+ $('ms').textContent='실내에서는 GPS 정확도가 낮을 수 있습니다. 창가나 야외에서 확인해 주세요.';
+ wid=navigator.geolocation.watchPosition(onPos,e=>{
+  const msg=e.code===1?'위치 권한이 거부되었습니다. 크롬 위치 권한을 허용해 주세요.':e.code===2?'현재 위치를 확인할 수 없습니다. 위치 기능을 켜고 창가나 야외에서 다시 시도해 주세요.':'GPS 응답 시간이 초과됐습니다. 잠시 더 기다려 주세요.';
+  $('gpsBadge').textContent='● GPS 연결 실패'; $('gpsStatus').textContent='GPS 연결 실패 · '+msg;
+  $('ms').textContent=msg;
+ },{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+ tick=setInterval(paintRun,1000);speak((S.mode==='walk'?'걷기를':'러닝을')+' 시작합니다.');
+ await requestWakeLock();
+ paintGoal();paintLaps();paintRun();
+}
+async function requestWakeLock(){
+ if(!('wakeLock' in navigator)||!running||paused)return;
+ try{
+  if(lock&&!lock.released)return;
+  lock=await navigator.wakeLock.request('screen');
+  lock.addEventListener('release',()=>{lock=null;if(running&&!paused&&document.visibilityState==='visible')setTimeout(requestWakeLock,120)});
+ }catch(e){lock=null}
+}
+function releaseWakeLock(){try{if(lock&&!lock.released)lock.release()}catch(e){}lock=null;}
+// 화면이 꺼졌다 돌아온 즉시 시간·거리를 다시 맞춥니다.
+function resyncAfterReturn(){
+ paintRun();
+ if(!running||paused||!navigator.geolocation)return;
+ try{navigator.geolocation.getCurrentPosition(p=>{if(running&&!paused)onPos(p)},()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:15000})}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState!=='visible')return;
+ if(running&&!paused)requestWakeLock();
+ resyncAfterReturn();
+ // 메트로놈은 오디오 시계(ac.currentTime)로 다시 맞춰 밀린 박을 건너뜁니다.
+ if(mOn){try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}q=q.filter(v=>v[0]>=ac.currentTime);loop()}
+ fitStats(true);
+});
+function renderRunHistory(){
+ $('historyCount').textContent='저장된 기록 '+runRecords.length+'회';
+ const total=runRecords.reduce((a,r)=>a+(Number(r.distanceKm)||0),0);
+ const now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));
+ const weekly=runRecords.filter(r=>new Date(r.startedAt)>=monday).reduce((a,r)=>a+(Number(r.distanceKm)||0),0);
+ $('sumRuns').textContent=runRecords.length;
+ $('sumDistance').textContent=total.toFixed(1);
+ $('weekDistance').textContent=weekly.toFixed(1);
+ $('runHistory').innerHTML=runRecords.length?runRecords.map((r,i)=>`<button type="button" data-run="${i}"><span>${r.mode==='walk'?'🚶':'🏃'} ${esc(new Date(r.startedAt).toLocaleString('ko-KR'))}</span><b>${Number(r.distanceKm).toFixed(2)} km</b><small>${r.duration||'00:00'} · ${r.pace||'-'}/km</small></button>`).join(''):'<p class="hint" style="padding:10px">아직 저장된 러닝 기록이 없습니다.</p>';
+}
+function saveRunRecord(){
+ const duration=Math.max(0,Math.round(el));
+ const pace=dist>0?fmtPaceNum(duration/(dist/1000)):'-';
+ const record={id:Date.now(),startedAt:runStartedAt||new Date().toISOString(),endedAt:new Date().toISOString(),distanceKm:+(dist/1000).toFixed(3),durationSeconds:duration,duration:pad2(duration/60)+':'+pad2(duration%60),pace,source:'phone-gps',mode:S.mode,laps:laps.map(l=>({km:l.km,split:l.split,pace:l.pace,splitSeconds:l.splitSeconds,paceSeconds:l.paceSeconds,elapsedSeconds:l.elapsedSeconds}))};
+ if(!gpsFix || record.distanceKm<0.05){$('ms').textContent='GPS 거리 기록이 확인되지 않아 이번 세션은 러닝 기록에 저장하지 않았습니다. 위치 권한과 GPS 수신 상태를 확인해 주세요.';return;}
+ runRecords.unshift(record);runRecords=runRecords.slice(0,500);
+ try{localStorage.setItem('fimRunRecords',JSON.stringify(runRecords))}catch(e){$('ms').textContent='기록 저장 공간이 부족합니다.'}
+ renderRunHistory();
+}
+function stopRun(){
+ el=activeEl();
+ running=false;paused=false;if(wid!==null)navigator.geolocation.clearWatch(wid);wid=null;clearInterval(tick);tick=null;
+ releaseWakeLock();
+ saveRunRecord();speakSummary();
+ $('go').textContent=goLabel(false);$('pause').hidden=true;$('pause').textContent='일시정지';$('gpsBadge').textContent='● GPS 대기 중';$('gpsStatus').textContent='GPS 측정 종료';$('ms').textContent=(S.mode==='walk'?'걷기가':'러닝이')+' 종료되었습니다. GPS 거리와 시간이 이 휴대폰에 저장되었습니다.';paintGoal();paintRun();
+}
+$('go').onclick=()=>running?stopRun():startRun();
+$('pause').onclick=togglePause;
+$('runHistory').onclick=e=>{
+ const b=e.target.closest('button[data-run]');if(!b)return;
+ const r=runRecords[+b.dataset.run];if(!r)return;
+ const box=$('runDetail');const hasLaps=Array.isArray(r.laps)&&r.laps.length>0;
+ box.hidden=false;
+ box.innerHTML=`<div class="rd-head"><b>${esc(new Date(r.startedAt).toLocaleString('ko-KR'))}</b> · ${Number(r.distanceKm).toFixed(2)}km · ${esc(r.duration||'00:00')} · 평균 페이스 ${esc(r.pace||'-')}/km</div>`+(hasLaps?r.laps.map(l=>`<div class="lap"><b>${esc(l.km)} km</b><span>${esc(l.split||'')} · ${esc(l.pace||'')}/km</span></div>`).join(''):'<div class="hint" style="margin-top:6px">1km 구간 기록이 없는 이전 기록입니다.</div>');
+};
+$('clearRuns').onclick=()=>{if(!confirm('저장된 러닝 기록을 모두 삭제할까요?'))return;runRecords=[];localStorage.removeItem('fimRunRecords');renderRunHistory();};
+$('exportRuns').onclick=()=>{
+ if(!runRecords.length){$('ms').textContent='내보낼 러닝 기록이 없습니다.';return;}
+ const rows=[['시작시각','거리(km)','시간','초','평균페이스','데이터출처','종류','1km 구간기록'],...runRecords.map(r=>[new Date(r.startedAt).toLocaleString('ko-KR'),r.distanceKm,r.duration,r.durationSeconds,r.pace,r.source,r.mode==='walk'?'걷기':'달리기',(Array.isArray(r.laps)?r.laps:[]).map(l=>`${l.km}km ${l.split} (${l.pace}/km)`).join(' | ')])];
+ const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='FIM_러닝기록.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+/* ---------- 메트로놈 ---------- */
+const LEVEL_GAIN=[0,.45,.93,1.5],FR=[0,1000,1000,1000],NM=['끔','약','중','강'];
+// 화면의 1~4박 순서와 동일한 인덱스로 강약을 읽습니다. 0=끔, 1=약, 2=중, 3=강.
+let ac,mOn=false,beat=0,next=0,timer,q=[],out=null,limiter=null;
+$('bt').innerHTML=[0,1,2,3].map(i=>`<div class="col">${i+1}<button class="pad" data-i="${i}"><i></i></button><span></span></div>`).join('');
+paintPresets();
+const pads=[...document.querySelectorAll('.pad')];
+function paintM(){
+ $('bv').textContent=S.bpm;$('bs').value=S.bpm;$('cadV').textContent=S.bpm;
+ $('vol').value=S.vol;$('volv').textContent=S.vol+'%';$('off').checked=S.off;
+ pads.forEach((b,i)=>{b.firstChild.style.height=S.pat[i]/3*100+'%';b.setAttribute('aria-label',`${i+1}박 ${NM[S.pat[i]]}`);b.parentNode.lastChild.textContent=NM[S.pat[i]]});save();
+}
+const setBpm=v=>{S.bpm=Math.max(40,Math.min(240,Math.round(v)));paintM()};
+const ctx=async()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error('이 브라우저는 오디오 기능을 지원하지 않습니다.');ac=ac||new C();if(ac.state==='suspended')await ac.resume();return ac};
+// 볼륨 조절용 출력단. 100%를 넘겨도 소리가 깨지지 않게 리미터를 거칩니다.
+function newOut(){
+ if(!limiter){limiter=ac.createDynamicsCompressor();limiter.threshold.value=-3;limiter.knee.value=0;limiter.ratio.value=20;limiter.attack.value=.001;limiter.release.value=.05;limiter.connect(ac.destination)}
+ out=ac.createGain();out.gain.value=S.vol/100*2;out.connect(limiter);
+}
+function click(t,level,freq){if(!out)newOut();const o=ac.createOscillator(),g=ac.createGain();
+ const idx=Math.max(0,Math.min(3,Number(level)||0));
+ o.frequency.value=freq||FR[idx];
+ // 화면 막대가 높을수록 실제 음량도 반드시 커지도록 같은 레벨표를 직접 사용합니다.
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(LEVEL_GAIN[idx],t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
+ o.connect(g);g.connect(out);o.start(t);o.stop(t+.09)}
+const mark=i=>pads.forEach((b,j)=>b.classList.toggle('on',j===i));
+function sched(){
+  const step=60/S.bpm;
+  // 화면이 꺼지면 타이머가 느려지므로 더 멀리 미리 예약합니다.
+  const ahead=document.hidden?1.5:.12;
+  // 늦어진 박은 몰아서 내지 않고 건너뛰어 박자 위치를 유지합니다.
+  if(next<ac.currentTime){const miss=Math.ceil((ac.currentTime-next)/step);next+=miss*step;beat=(beat+miss)%4;}
+  while(next<ac.currentTime+ahead){
+  // 오디오와 화면 표시 모두 현재 박자 번호(beat)를 그대로 사용합니다. 역순 인덱싱 금지.
+  const level=S.pat[beat];if(level>0)click(next,level);if(S.off)click(next+step/2,1,1600);q.push([next,beat]);
+  next+=step;beat=(beat+1)%4;
+ }}
+const loop=()=>{clearTimeout(timer);sched();timer=setTimeout(loop,25)};
+// 블루투스 이어폰 등의 출력 지연만큼 화면 표시를 늦춥니다.
+function ui(){while(q.length&&q[0][0]<=ac.currentTime-(ac.outputLatency||0))mark(q.shift()[1]);if(mOn)requestAnimationFrame(ui)}
+document.addEventListener('visibilitychange',()=>{if(mOn){if(!document.hidden)q=q.filter(v=>v[0]>=ac.currentTime);loop()}});
+$('vol').oninput=e=>{S.vol=+e.target.value;if(out)out.gain.value=S.vol/100*2;paintM()};
+$('off').onchange=e=>{S.off=e.target.checked;save()};
+$('mg').onclick=async()=>{
+ if(mOn){mOn=false;clearTimeout(timer);if(out){out.disconnect();out=null}q=[];mark(-1);$('mg').textContent='메트로놈 시작';return}
+ try{await ctx();if(out)out.disconnect();newOut();beat=0;next=ac.currentTime+.06;mOn=true;$('mg').textContent='메트로놈 정지';loop();ui()}catch(err){$('mg').textContent='메트로놈 시작';$('mm').textContent=err.message}
+};
+$('m').onclick=()=>setBpm(S.bpm-1);$('p').onclick=()=>setBpm(S.bpm+1);
+$('bs').oninput=e=>setBpm(+e.target.value);
+$('pr').onclick=e=>{const b=e.target.dataset.b;if(b)setBpm(+b)};
+function goLabel(on){return (S.mode==='walk'?'걷기':'러닝')+(on?' 종료':' 시작')}
+function paintPresets(){$('pr').innerHTML=(S.mode==='walk'?[100,110,120,130]:[160,170,180]).map(v=>`<button data-b="${v}">${v}</button>`).join('')}
+function paintMode(){
+ document.querySelectorAll('#modeSw button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
+ $('spL').textContent=S.mode==='walk'?'속도':'페이스';$('spU').textContent=S.mode==='walk'?'km/h':'/km';
+ $('go').textContent=goLabel(running);paintPresets();
+}
+$('vo').checked=S.voice;$('vo').onchange=e=>{S.voice=e.target.checked;save()};
+$('goalType').onchange=e=>{
+ if(running)return;
+ S.goalType=e.target.value==='dist'||e.target.value==='time'?e.target.value:'none';
+ if(S.goalType==='none')S.goalValue=0;
+ else if(S.goalType==='dist'&&!GOAL_DIST.includes(+S.goalValue))S.goalValue=3;
+ else if(S.goalType==='time'&&!GOAL_TIME.includes(+S.goalValue))S.goalValue=30;
+ goalHit=false;save();paintGoal();paintRun();
+};
+$('goalVal').onchange=e=>{
+ if(running)return;
+ if(e.target.value==='custom'){const c=$('goalCustom');c.hidden=false;c.disabled=false;c.value=S.goalValue||'';c.focus();return}
+ if(e.target.value!==''){S.goalValue=+e.target.value;goalHit=false;save();paintGoal();paintRun();}
+};
+$('goalCustom').oninput=e=>{
+ if(running)return;
+ const v=parseFloat(e.target.value);
+ if(Number.isFinite(v)&&v>0){S.goalValue=S.goalType==='dist'?Math.max(0.1,Math.round(v*10)/10):Math.max(1,Math.round(v));goalHit=false;save();checkGoal();}
+};
+$('modeSw').onclick=e=>{
+ const b=e.target.closest('button[data-mode]');if(!b||running||b.dataset.mode===S.mode)return;
+ S['bpm_'+S.mode]=S.bpm;S.mode=b.dataset.mode;
+ setBpm(S['bpm_'+S.mode]||(S.mode==='walk'?110:170));
+ save();paintMode();paintRun();
+};
+paintMode();
+$('bt').onclick=async e=>{const b=e.target.closest('.pad');if(!b)return;const i=+b.dataset.i;S.pat[i]=(S.pat[i]+3)%4;paintM();
+ if(!mOn&&S.pat[i]){try{await ctx();click(ac.currentTime+.01,S.pat[i])}catch(err){$('mm').textContent=err.message}}};
+
+/* ---------- 외부 음악 서비스 앱 연결 ---------- */
+// Android 휴대폰에서는 설치된 앱을 바로 실행하고, 미설치 시 Chrome이
+// browser_fallback_url(Play 스토어)로 이동하도록 처리합니다.
+// iPhone·PC에서는 Android 전용 스토어로 잘못 보내지 않고 안내합니다.
+document.querySelectorAll('.service-launch').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const pkg=btn.dataset.package,store=btn.dataset.store;
+  if(!pkg||!store)return;
+  if(!/Android/i.test(navigator.userAgent)){
+   $('mm').textContent='외부 음악 앱 바로 연결은 Android 휴대폰에서 이용해 주세요.';
+   return;
+  }
+  const fallbackUrl=encodeURIComponent(store);
+  const intent='intent://launch/#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+pkg+';S.browser_fallback_url='+fallbackUrl+';end';
+  // 브라우저 자체의 fallback을 우선 사용해 별도 타이머와 중복 이동하지 않습니다.
+  window.location.href=intent;
+ });
+});
+/* ---------- 음악 ---------- */
+const au=$('au'),rd=$('rd');let list=[],ix=0;
+let shuffleBag=[],shuffleHistory=[],shuffleForward=[],playOrder=[];
+function refillShuffleBag(){shuffleBag=Array.from({length:list.length},(_,i)=>i).filter(i=>i!==ix);for(let i=shuffleBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffleBag[i],shuffleBag[j]]=[shuffleBag[j],shuffleBag[i]];}}
+function resetShuffleTrail(){shuffleHistory=[];shuffleForward=[];refillShuffleBag();}
+function nextTrackIndex(){if(!list.length)return -1;if(shuffleForward.length)return shuffleForward.pop();if(!S.shuffle){const pos=playOrder.indexOf(ix);return playOrder[(pos+1+playOrder.length)%playOrder.length]??ix;}if(!shuffleBag.length)refillShuffleBag();return shuffleBag.length?shuffleBag.pop():ix;}
+function previousTrackIndex(){if(!list.length)return -1;if(S.shuffle&&shuffleHistory.length){shuffleForward.push(ix);return shuffleHistory.pop();}const pos=playOrder.indexOf(ix);return playOrder[(pos-1+playOrder.length)%playOrder.length]??ix;}
+function paintShuffle(){const b=$('shuffleBtn');b.classList.toggle('active',S.shuffle);b.setAttribute('aria-pressed',String(S.shuffle));b.textContent=S.shuffle?'🔀 랜덤 재생 켬':'🔀 랜덤 재생 끔';$('shuffleStatus').textContent=S.shuffle?'중복 없이 무작위로 한 바퀴 재생':'목록 순서대로 재생';}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+renderRunHistory();
+let cur=-1,objUrl=null;
+const base=n=>String(n).replace(/\.[^.]+$/,'');
+const displayName=f=>f.webkitRelativePath||f.name;
+// 파일명에 "가수 - 제목" 또는 "가수_제목" 형식이 있으면 자동 분리합니다.
+function trackMeta(file){
+ const raw=base(file.name||displayName(file).split('/').pop()).trim();
+ // 가수와 제목은 명확한 구분자("가수 - 제목", "가수_제목")가 있을 때만 분리합니다.
+ // AC-DC처럼 이름 자체에 하이픈이 들어간 경우를 잘못 나누지 않도록 합니다.
+ let parts=raw.split(/\s+[-–—]\s+/).map(v=>v.trim()).filter(Boolean);
+ if(parts.length<2 && raw.includes('_'))parts=raw.split(/_+/).map(v=>v.trim()).filter(Boolean);
+ if(parts.length>=2)return {artist:parts[0],title:parts.slice(1).join(' - ')};
+ return {artist:'가수 정보 없음',title:raw};
+}
+const isAudioFile=f=>{
+ const n=(f.name||'').toLowerCase();
+ return (f.type&&f.type.startsWith('audio/'))||/\.(mp3|m4a|aac|flac|wav|ogg|opus|wma|aif|aiff)$/i.test(n);
+};
+function buildPlayOrder(){
+ const mode=$('playlistSort')?.value||'artist';
+ playOrder=list.map((file,index)=>({index,meta:trackMeta(file)}));
+ playOrder.sort((a,b)=>mode==='artist'?(a.meta.artist.localeCompare(b.meta.artist,'ko',{numeric:true,sensitivity:'base'})||a.meta.title.localeCompare(b.meta.title,'ko',{numeric:true,sensitivity:'base'})):(a.meta.title.localeCompare(b.meta.title,'ko',{numeric:true,sensitivity:'base'})||a.meta.artist.localeCompare(b.meta.artist,'ko',{numeric:true,sensitivity:'base'})));
+ playOrder=playOrder.map(o=>o.index);
+}
+function renderList(){
+ const f=$('sf').value.trim().toLocaleLowerCase();
+ buildPlayOrder();
+ $('mc').textContent=list.length?'('+list.length+'곡)':'';
+ $('ml').innerHTML=playOrder.map(index=>({file:list[index],index,meta:trackMeta(list[index])})).filter(o=>(o.meta.artist+' '+o.meta.title+' '+displayName(o.file)).toLocaleLowerCase().includes(f)).map(o=>`<button type="button" role="listitem" data-i="${o.index}"${o.index===cur?" class='cur'":''}><span class="track-artist">${esc(o.meta.artist)}</span><span class="track-title">${esc(o.meta.title)}</span></button>`).join('');
+ if(!list.length)$('ml').innerHTML='<p class="hint" style="padding:10px">아직 불러온 음악이 없습니다.</p>';
+}
+
+function load(p,fromShuffle=false){
+ if(!list.length)return;
+ if(S.shuffle&&!fromShuffle&&cur>=0&&ix!==cur){shuffleHistory.push(cur);shuffleForward=[];shuffleBag=shuffleBag.filter(i=>i!==ix);}
+ au.pause();
+ const old=objUrl;objUrl=URL.createObjectURL(list[ix]);au.src=objUrl;au.load();
+ if(old)URL.revokeObjectURL(old);
+ const meta=trackMeta(list[ix]);$('tt').textContent=(meta.artist==='가수 정보 없음'||meta.artist.trim().toLocaleLowerCase()===meta.title.trim().toLocaleLowerCase())?meta.title:meta.artist+' · '+meta.title;cur=ix;
+ $('mm').textContent='현재 선곡 '+(ix+1)+' / '+list.length+'곡 · 재생 준비 완료';
+ if(p)au.play().catch(e=>{setTimeout(()=>{if(wantMusic&&au.paused)au.play().catch(()=>{})},600);$('mm').textContent='재생을 시작하지 못했습니다. 재생 버튼을 다시 눌러 주세요. ('+e.name+')'});
+ renderList();
+}
+function addMusicFiles(fileList,source){
+ const incoming=Array.from(fileList||[]);
+ if(!incoming.length){$('mm').textContent='파일 선택이 취소되었습니다.';return}
+ const currentFile=cur>=0?list[cur]:null;
+ const valid=incoming.filter(isAudioFile);
+ const seen=new Set(list.map(x=>[x.name,x.size,x.lastModified].join('|')));
+ let added=0;
+ for(const f of valid){const key=[f.name,f.size,f.lastModified].join('|');if(!seen.has(key)){list.push(f);seen.add(key);added++}}
+ list.sort((a,b)=>displayName(a).localeCompare(displayName(b),'ko'));
+ if(currentFile){ix=list.indexOf(currentFile);cur=ix;renderList()}
+ else if(list.length){ix=0;load(false)}
+ resetShuffleTrail();renderList();
+ $('mm').textContent=valid.length===0?'선택한 항목에서 재생 가능한 음악 파일을 찾지 못했습니다. MP3, M4A, AAC, FLAC, WAV, OGG 파일을 선택해 주세요.':`${added}곡 추가, 총 ${list.length}곡${added===0?' (이미 목록에 있는 곡입니다)':''}. 목록에서 곡을 누르거나 재생을 누르세요.`;
+}
+$('fi').addEventListener('change',e=>{addMusicFiles(e.target.files,'files');e.target.value=''});
+$('folderFi').addEventListener('change',e=>{addMusicFiles(e.target.files,'folder');e.target.value=''});
+
+/* ---------- 저장 폴더 기억(Chrome File System Access API) ---------- */
+const DIR_DB='runningMusicFolderDB',DIR_STORE='handles',DIR_KEY='musicFolder';
+let musicDirHandle=null;
+function openDirDB(){return new Promise((resolve,reject)=>{
+ const req=indexedDB.open(DIR_DB,1);
+ req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DIR_STORE))req.result.createObjectStore(DIR_STORE)};
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+});}
+async function saveDirHandle(handle){const db=await openDirDB();return new Promise((resolve,reject)=>{
+ const tx=db.transaction(DIR_STORE,'readwrite');tx.objectStore(DIR_STORE).put(handle,DIR_KEY);
+ tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};
+});}
+async function getDirHandle(){const db=await openDirDB();return new Promise((resolve,reject)=>{
+ const tx=db.transaction(DIR_STORE,'readonly'),req=tx.objectStore(DIR_STORE).get(DIR_KEY);
+ req.onsuccess=()=>{const v=req.result;db.close();resolve(v||null)};req.onerror=()=>{db.close();reject(req.error)};
+});}
+async function clearDirHandle(){const db=await openDirDB();return new Promise((resolve,reject)=>{
+ const tx=db.transaction(DIR_STORE,'readwrite');tx.objectStore(DIR_STORE).delete(DIR_KEY);
+ tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};
+});}
+async function folderPermission(handle,ask){
+ const opts={mode:'read'};
+ if(await handle.queryPermission(opts)==='granted')return true;
+ return ask && await handle.requestPermission(opts)==='granted';
+}
+async function collectAudioFiles(dir){
+ // 선택한 폴더의 바로 아래 파일만 검색합니다.
+ // 하위 폴더 전체를 재귀 검색하면 모바일 Chrome이 멈출 수 있습니다.
+ const found=[];
+ let checked=0;
+ for await(const entry of dir.values()){
+  if(entry.kind!=='file')continue;
+  if(isAudioFile({name:entry.name,type:''})){
+   try{found.push(await entry.getFile())}catch(e){}
+  }
+  checked++;
+  // 모바일 브라우저가 UI를 갱신할 시간을 줍니다.
+  if(checked%25===0)await new Promise(resolve=>setTimeout(resolve,0));
+  if(found.length>=1000)break;
+ }
+ return found;
+}
+async function loadFromMusicFolder(handle,askPermission){
+ const status=$('folderStatus');
+ if(!handle){status.textContent='저장된 폴더가 없습니다. 먼저 음악 폴더를 지정하세요.';return false;}
+ try{
+  if(!await folderPermission(handle,askPermission)){
+   status.textContent='폴더는 기억하고 있습니다. 아래 「저장된 폴더 다시 불러오기」를 눌러 접근 권한을 허용해 주세요.';return false;
+  }
+  status.textContent='선택한 폴더 바로 아래에서 음악 파일을 검색합니다…';
+  const files=await collectAudioFiles(handle);
+  if(!files.length){status.textContent='폴더에 지원되는 음악 파일이 없습니다. MP3 등의 파일이 있는 폴더인지 확인하세요.';return false;}
+  addMusicFiles(files,'saved-folder');
+  status.textContent='폴더 「'+handle.name+'」에서 '+files.length+'개 음악 파일을 확인했습니다. 하위 폴더는 검색하지 않습니다. 다음 실행 때도 폴더를 기억합니다.';
+  return true;
+ }catch(err){status.textContent='폴더를 불러오지 못했습니다: '+(err.message||err);return false;}
+}
+$('pickMusicFolder').addEventListener('click',async()=>{
+ const status=$('folderStatus');
+ if(!window.showDirectoryPicker){status.textContent='현재 Chrome 실행 환경에서 폴더 직접 연결 기능을 사용할 수 없습니다. 아래 「폴더 선택(호환용)」을 이용하세요.';return;}
+ try{
+  const handle=await window.showDirectoryPicker({id:'running-music-folder',mode:'read'});
+  musicDirHandle=handle;
+  await saveDirHandle(handle);
+  await loadFromMusicFolder(handle,true);
+ }catch(err){if(err.name!=='AbortError')status.textContent='폴더 지정 실패: '+(err.message||err);}
+});
+$('restoreMusicFolder').addEventListener('click',async()=>{
+ try{musicDirHandle=musicDirHandle||await getDirHandle();await loadFromMusicFolder(musicDirHandle,true);}
+ catch(err){$('folderStatus').textContent='저장된 폴더 정보를 읽지 못했습니다. 폴더를 다시 지정해 주세요.';}
+});
+(async()=>{
+ try{
+  musicDirHandle=await getDirHandle();
+  if(musicDirHandle){
+   // 시작 시 폴더를 자동 스캔하지 않아 Chrome 멈춤을 방지합니다.
+   $('folderStatus').textContent='저장된 폴더 「'+musicDirHandle.name+'」를 기억하고 있습니다. 음악을 불러오려면 「저장된 폴더 다시 불러오기」를 눌러 주세요.';
+  }
+ }catch(err){$('folderStatus').textContent='폴더 기억 정보를 읽지 못했습니다. 필요하면 폴더를 다시 지정해 주세요.';}
+})();
+$('ml').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){ix=Number(b.dataset.i);load(true)}};
+$('sf').oninput=renderList;
+$('playlistSort').onchange=()=>{resetShuffleTrail();renderList();};
+$('mx').onclick=()=>{wantMusic=false;au.pause();resetShuffleTrail();au.removeAttribute('src');au.load();if(objUrl)URL.revokeObjectURL(objUrl);objUrl=null;list=[];ix=0;cur=-1;$('tt').textContent='파일을 선택하세요';$('mm').textContent='음악 목록을 비웠습니다.';renderList()};
+$('pl').onclick=()=>{if(!list.length){$('mm').textContent='먼저 음악 파일 또는 폴더를 선택하세요.';return}if(!au.src)load(false);if(au.paused)au.play().catch(e=>{$('mm').textContent='재생 실패 ('+e.name+'). 파일 형식과 브라우저 지원 여부를 확인해 주세요.'});else{wantMusic=false;au.pause()}};
+$('pv').onclick=()=>{if(list.length){ix=previousTrackIndex();load(true,true)}};
+$('nx').onclick=()=>{if(list.length){const next=nextTrackIndex();if(S.shuffle&&ix!==next)shuffleHistory.push(ix);ix=next;load(true,true)}};
+$('shuffleBtn').onclick=()=>{S.shuffle=!S.shuffle;resetShuffleTrail();save();paintShuffle();};
+let wantMusic=false,advAt=0,errRun=0;
+function advance(){const now=Date.now();if(now-advAt<800||!list.length)return;advAt=now;const next=nextTrackIndex();if(S.shuffle&&ix!==next)shuffleHistory.push(ix);ix=next;load(true,true)}
+au.onended=advance;
+au.addEventListener('play',()=>{wantMusic=true});
+au.addEventListener('playing',()=>{errRun=0});
+au.addEventListener('error',()=>{if(wantMusic&&list.length>1&&++errRun<=list.length)setTimeout(advance,300)});
+setInterval(()=>{if(wantMusic&&list.length&&au.ended)advance()},1500);
+au.onplay=()=>$('pl').textContent='일시정지';au.onpause=()=>$('pl').textContent='재생';
+au.onerror=()=>{const c=au.error&&au.error.code;$('mm').textContent='재생 오류 (코드 '+c+'): '+(c===4?'지원하지 않는 오디오 형식이거나 브라우저가 해당 코덱을 지원하지 않습니다.':c===3?'파일을 해석하지 못했습니다.':c===2?'파일을 읽지 못했습니다.':'재생이 중단되었습니다.')};
+
+/* ---------- 라디오 ---------- */
+let resume=false,hls=null,hlsMsg='';$('ru').value=S.url||'';
+function stopHls(){if(hls){hls.destroy();hls=null}}
+function playRadio(u){
+ hlsMsg='';stopHls();rd.pause();rd.removeAttribute('src');rd.load();
+ if(/\.m3u8(\?|$)/i.test(u)&&!rd.canPlayType('application/vnd.apple.mpegurl')&&window.Hls&&Hls.isSupported()){
+  return new Promise((resolve,reject)=>{
+   hls=new Hls({enableWorker:true});
+   const instance=hls;
+   instance.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){hlsMsg='HLS 오류: '+d.details;stopHls();reject(new Error(hlsMsg))}});
+   instance.on(Hls.Events.MANIFEST_PARSED,async()=>{try{await rd.play();resolve()}catch(err){reject(err)}});
+   instance.loadSource(u);instance.attachMedia(rd);
+  });
+ }
+ rd.src=u;rd.load();return rd.play();
+}
+const normU=u=>{u=u.trim();if(u&&!/^https?:/i.test(u))u='https://'+u;return u.replace(/^(https?:)\/*/i,'$1//')};
+function paintSt(){$('rl').innerHTML="<option value=''>저장된 라디오 ("+S.st.length+")</option>"+S.st.map((s,i)=>`<option value='${i}'>${esc(s.n)}</option>`).join('');paintChips()}
+$('rsv').onclick=()=>{const u=normU($('ru').value);if(!u){$('rs').textContent='저장할 주소를 먼저 입력하세요.';return}
+ const n=$('rn').value.trim()||u.replace(/^https?:\/\//,'').slice(0,24);
+ const k=S.st.findIndex(s=>s.u===u);if(k>=0)S.st[k].n=n;else S.st.push({n,u});
+ $('ru').value=u;S.url=u;save();paintSt();$('rl').value=String(S.st.findIndex(s=>s.u===u));$('rs').textContent='저장했습니다: '+n};
+$('rl').onchange=e=>{const s=S.st[e.target.value];if(s){$('ru').value=s.u;$('rn').value=s.n;S.url=s.u;save()}};
+$('rdl').onclick=()=>{const i=$('rl').value;if(i===''){$('rs').textContent='삭제할 항목을 목록에서 고르세요.';return}S.st.splice(+i,1);save();paintSt();$('rn').value='';$('rs').textContent='삭제했습니다.'};
+function paintChips(){
+ $('rch').innerHTML=S.st.length?S.st.map((s,i)=>`<button type="button" data-ri="${i}"${$('ro').checked&&S.url===s.u?' class="cur"':''}>${esc(s.n)}</button>`).join(''):'<p class="hint">방송국 이름과 주소를 저장하면 여기에 바로 선택 버튼이 생깁니다.</p>';
+}
+$('rch').onclick=e=>{const b=e.target.closest('button[data-ri]');if(!b)return;const s=S.st[+b.dataset.ri];if(!s)return;
+ $('ru').value=s.u;$('rn').value=s.n;S.url=s.u;save();$('rl').value=b.dataset.ri;
+ $('ro').checked=true;$('ro').dispatchEvent(new Event('change'));setTimeout(paintChips,300)};
+$('ro').addEventListener('change',()=>setTimeout(paintChips,300));rd.addEventListener('error',()=>setTimeout(paintChips,300));
+paintSt();paintChips();
+$('ru').onchange=e=>{S.url=e.target.value.trim();save()};
+let radioAttempt=0,radioLive=false;
+$('ro').onchange=e=>{
+ const rs=$('rs');
+ if(e.target.checked){
+  let u=$('ru').value.trim();if(u&&!/^https?:/i.test(u))u='https://'+u;u=u.replace(/^(https?:)\/*/i,'$1//');$('ru').value=u;S.url=u;save();
+  if(!u){rs.textContent='스트림 주소를 먼저 입력하세요.';e.target.checked=false;return}
+  if(u.startsWith('http://')&&location.protocol==='https:'){rs.textContent='http 주소는 이 페이지에서 재생이 막힙니다. https 주소를 쓰세요.';e.target.checked=false;return}
+  if(!radioLive)resume=!au.paused;radioLive=true;au.pause();const attempt=++radioAttempt;
+  playRadio(u).then(()=>{if(attempt===radioAttempt&&$('ro').checked)rs.textContent='라디오 재생 중'}).catch(err=>{if(attempt!==radioAttempt)return;rs.textContent='재생 실패 ('+(err&&err.name||'오류')+'). 실제 오디오 스트림 주소인지, HTTPS인지 확인하세요. '+(hlsMsg||'방송사에서 외부 재생을 차단했을 수 있습니다.');e.target.checked=false;radioLive=false;stopHls();rd.pause();rd.removeAttribute('src');rd.load();if(resume)au.play().catch(()=>{})});
+ }else{
+  radioLive=false;radioAttempt++;stopHls();rd.pause();rd.removeAttribute('src');rd.load();rs.textContent='켜면 음악이 잠시 멈추고, 끄면 음악이 이어집니다.';if(resume)au.play().catch(()=>{});
+ }
+};
+rd.onerror=()=>{if($('ro').checked){radioAttempt++;$('rs').textContent='스트림을 불러오지 못했습니다. '+(hlsMsg||'주소가 실제 스트림인지 확인하세요.');$('ro').checked=false;radioLive=false;stopHls();rd.removeAttribute('src');rd.load();if(resume)au.play().catch(()=>{})}};
+paintM();paintGoal();paintRun();paintShuffle();renderRunHistory();
+</script>
+</body>
+</html>
