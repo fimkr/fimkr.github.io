@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FIM 러닝</title>
+<title>FIM 러닝 · FIM RUN</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
 <style>
 :root{--bg:#F2F4EE;--fg:#14211A;--mut:#5E6B62;--card:#fff;--line:#D3D9CF;--ac:#3F7A12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -47,6 +47,18 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 #ru{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:8px}
 .ml{max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin:8px 0}.ml button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 12px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ml button.cur{font-weight:600;color:var(--ac)}#sf{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:4px}.row2{display:flex;gap:8px;margin-bottom:8px}.row2 input,.row2 select{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+/* ---------- FIM 서비스 안내 카드 (FIM_RUN9차) ---------- */
+.fim-promo{border-color:rgba(200,255,46,.34);background:linear-gradient(165deg,rgba(200,255,46,.12),var(--card) 58%)}
+.fim-promo-brand{font:700 11px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.22em;color:#8fbf00;margin-bottom:6px}
+.fim-promo-brand span{font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--mut);margin-left:6px}
+.fim-promo h2{font:700 19px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--fg);margin:0 0 6px;line-height:1.4}
+.fim-promo-line{margin:0 0 12px;font-size:13.5px;line-height:1.6;color:var(--mut)}
+.fim-promo-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.fim-promo-links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;font-weight:600;text-align:center}
+.fim-promo-links a:hover{border-color:#c8ff2e}
+.fim-promo-links a.fim-promo-main{grid-column:1/-1;background:#c8ff2e;border-color:#c8ff2e;color:#14211A;font-weight:700}
+.fim-promo-fine{margin:10px 0 0}
 
 .fim-home{position:fixed;left:10px;top:calc(6px + env(safe-area-inset-top,0px));z-index:50;font:600 12px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--mut);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;opacity:.92}
 .fim-home:hover{opacity:1}
@@ -312,6 +324,19 @@ input[type=range]{accent-color:var(--lime)}
 <div id="runDetail" class="run-detail" hidden></div>
 <button id="clearRuns" type="button">기록 전체 삭제</button>
 <p class="hint">기록은 이 휴대폰 브라우저에 저장됩니다. 브라우저 데이터 삭제 또는 다른 기기에서는 유지되지 않습니다.</p>
+</section>
+<section class="card fim-promo" aria-labelledby="fimPromoTitle">
+<div class="fim-promo-brand">FIM<span>FORTUNE IMPROVEMENT METHOD</span></div>
+<h2 id="fimPromoTitle">FIM — 뛰는 것도 개운입니다</h2>
+<p class="fim-promo-line">원국을 넘어 운의 흐름까지. 사주·이름·궁합·택일을 같은 계산으로 봅니다. 무료 진단은 결제 없이 먼저 볼 수 있습니다.</p>
+<div class="fim-promo-links">
+<a class="fim-promo-main" href="https://fim.kr/">fim.kr 홈</a>
+<a href="https://fim.kr/saju/">사주 무료 진단</a>
+<a href="https://fim.kr/naming/">이름 진단</a>
+<a href="https://fim.kr/match/">궁합 맛보기</a>
+<a href="https://fim.kr/pick/">좋은 날 보기</a>
+</div>
+<p class="hint fim-promo-fine">노래·메트로놈·기록은 이 기기에서만 쓰는 무료 기능입니다.</p>
 </section>
 </main>
 <audio id="au"></audio><audio id="rd"></audio>
