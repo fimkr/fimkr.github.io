@@ -63,6 +63,36 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 .fim-home{position:fixed;left:10px;top:calc(6px + env(safe-area-inset-top,0px));z-index:50;font:600 12px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--mut);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;opacity:.92}
 .fim-home:hover{opacity:1}
 main{padding-top:34px}
+
+/* ---------- FIM 상단 슬림 배너 · 완주 요약 (FIM_RUN 10차) ---------- */
+.fim-topbar{display:flex;align-items:center;gap:8px;height:40px;min-width:0;padding:0 12px;margin:-6px 0 -4px;border:1px solid #465A2B;border-radius:13px;background:linear-gradient(100deg,#1E2C17,#111A14 62%);color:#EAF5E1;text-decoration:none;font:800 12.5px/1 Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.fim-topbar:hover,.fim-topbar:active{border-color:var(--lime);background:linear-gradient(100deg,#24351B,#131E16 62%)}
+.fim-topbar .ftb-bolt{flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;border-radius:8px;background:var(--lime);color:#10170D;font-size:12px;line-height:1}
+.fim-topbar .ftb-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fim-topbar .ftb-txt b{color:var(--lime);font-weight:900}
+.fim-topbar .ftb-go{flex:0 0 auto;color:var(--lime);font-weight:900}
+.fim-topbar .ftb-new{flex:0 0 auto;font:800 9px Inter,sans-serif;letter-spacing:.14em;color:#10170D;background:var(--lime);border-radius:99px;padding:4px 6px}
+.run-summary{margin-top:13px;padding:13px 12px 12px;border:1px solid #4A6030;border-radius:16px;background:linear-gradient(150deg,#22331B,#111A14 70%);min-width:0}
+.run-summary[hidden]{display:none}
+.rs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;min-width:0}
+.rs-head b{font:900 11px Inter,sans-serif;letter-spacing:.14em;color:var(--lime);white-space:nowrap}
+.rs-head .rs-when{font:700 10px Inter,"IBM Plex Sans KR",system-ui,sans-serif;color:#93A295;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 11px}
+.rs-grid>div{min-width:0;padding:9px 7px;border-radius:12px;background:#0B130E;border:1px solid #2A3A2F;text-align:center;overflow:hidden}
+.rs-grid small{display:block;font-size:9px;font-weight:800;letter-spacing:.1em;color:#9EAD9F}
+.rs-grid b{display:inline-block;margin-top:5px;font:800 17px/1.05 Inter,sans-serif;color:#EAF4E5;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rs-grid em{font-style:normal;font-size:9px;color:#A5B4A6;margin-left:3px}
+.rs-cta{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border-radius:13px;background:var(--lime);color:#10170D;text-decoration:none;font:900 13.5px Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.02em;text-align:center}
+.rs-cta:active{filter:brightness(.93)}
+.rs-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.rs-links a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 4px;border:1px solid #3A4E33;border-radius:11px;background:#16211A;color:#E4EDE0;text-decoration:none;font:800 11px/1.2 Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.03em;text-align:center;word-break:keep-all;overflow-wrap:normal;min-width:0}
+.rs-links a:active{border-color:var(--lime);color:#D8F77A}
+@media(max-width:370px){
+ .fim-topbar{height:38px;padding:0 10px;gap:7px;font-size:11.5px}
+ .run-summary{padding:12px 10px 11px}
+ .rs-links a{font-size:10.5px;padding:6px 3px;min-height:38px}
+ .rs-grid b{font-size:16px}
+}
 </style>
 
 <style>
@@ -239,6 +269,8 @@ input[type=range]{accent-color:var(--lime)}
   <span class="live-pill"><i></i> READY</span>
 </header>
 
+<a class="fim-topbar" href="https://fim.kr/saju/" aria-label="FIM 사주 무료로 보기"><span class="ftb-bolt" aria-hidden="true">⚡</span><span class="ftb-txt"><b>뛰는 것도 개운입니다</b> · 내 사주 무료로 보기</span><span class="ftb-go" aria-hidden="true">→</span></a>
+
 <section class="card">
 <div class="run-kicker"><span>LIVE SESSION</span><span class="run-dot" id="gpsBadge">● GPS 대기 중</span></div>
 <div class="modesw" id="modeSw"><button type="button" data-mode="run">🏃 달리기</button><button type="button" data-mode="walk">🚶 걷기</button></div>
@@ -253,6 +285,20 @@ input[type=range]{accent-color:var(--lime)}
 </div>
 <p class="hint goal-status" id="goalStatus" aria-live="polite"></p>
 <div class="action-row" id="runActions"><button class="big pause" id="pause" type="button" hidden>일시정지</button><button class="big" id="go">러닝 시작</button></div>
+<div class="run-summary" id="runSummary" hidden aria-live="polite">
+ <div class="rs-head"><b>완주 요약</b><span class="rs-when" id="rsWhen"></span></div>
+ <div class="rs-grid">
+  <div><small>거리</small><b id="rsDist">0.00</b><em>km</em></div>
+  <div><small>시간</small><b id="rsTime">00:00</b></div>
+  <div><small>평균 페이스</small><b id="rsPace">-</b><em>/km</em></div>
+ </div>
+ <a class="rs-cta" href="https://fim.kr/saju/">FIM 무료 진단 바로가기 →</a>
+ <div class="rs-links">
+  <a href="https://fim.kr/saju/">사주 무료 진단</a>
+  <a href="https://fim.kr/match/">이성·동업 궁합</a>
+  <a href="https://fim.kr/pick/">이사·사업·택일</a>
+ </div>
+</div>
 <label class="sw"><span>음성 안내 (500m마다)</span><input type="checkbox" id="vo"></label>
 <div id="lapList" class="lap-list" hidden></div>
 <p class="hint" id="gpsStatus" aria-live="polite">GPS 대기 중 · 러닝 시작을 누르면 위치 수신을 확인합니다.</p>
@@ -595,7 +641,7 @@ async function startRun(){
  const nat=!!androidBridge()&&(typeof androidBridge().hasLocation!=='function'||androidBridge().hasLocation());
  if(!nat&&!navigator.geolocation){$('ms').textContent='이 환경에서는 GPS를 쓸 수 없습니다. 위치 권한과 HTTPS 연결을 확인하세요.';return}
  if(!nat&&!window.isSecureContext){$('ms').textContent='GPS 사용을 위해 HTTPS 또는 localhost 환경에서 열어 주세요.';return}
- running=true;paused=false;dist=0;last=null;anchor=null;gpsN=0;spd=0;el=0;nextAnn=500;gpsFix=false;laps=[];nextLapM=1000;lastLapEl=0;goalHit=false;t0=Date.now();runStartedAt=new Date().toISOString();$('go').textContent=goLabel(true);$('pause').textContent='일시정지';$('pause').hidden=false;paintGoal();paintLaps();$('gpsBadge').textContent='● GPS 수신 중';
+ running=true;paused=false;dist=0;last=null;anchor=null;gpsN=0;spd=0;el=0;nextAnn=500;gpsFix=false;laps=[];nextLapM=1000;lastLapEl=0;goalHit=false;t0=Date.now();runStartedAt=new Date().toISOString();$('runSummary').hidden=true;$('go').textContent=goLabel(true);$('pause').textContent='일시정지';$('pause').hidden=false;paintGoal();paintLaps();$('gpsBadge').textContent='● GPS 수신 중';
  $('gpsStatus').textContent='GPS 위치 확인 중…';
  $('ms').textContent='실내에서는 GPS 정확도가 낮을 수 있습니다. 창가나 야외에서 확인해 주세요.';
  if(nat){
@@ -658,11 +704,20 @@ function saveRunRecord(){
  try{localStorage.setItem('fimRunRecords',JSON.stringify(runRecords))}catch(e){$('ms').textContent='기록 저장 공간이 부족합니다.'}
  renderRunHistory();
 }
+function paintRunSummary(){
+ const box=$('runSummary');if(!box)return;
+ const sec=Math.max(0,Math.round(el));
+ $('rsDist').textContent=(dist/1000).toFixed(2);
+ $('rsTime').textContent=fmtClock(sec);
+ $('rsPace').textContent=dist>0?fmtPaceNum(sec/(dist/1000)):'-';
+ $('rsWhen').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 완주';
+ box.hidden=false;
+}
 function stopRun(){
  el=activeEl();
  running=false;paused=false;if(wid!==null)navigator.geolocation.clearWatch(wid);wid=null;clearInterval(tick);tick=null;
  releaseWakeLock();nativeTracking(false);
- saveRunRecord();speakSummary();
+ saveRunRecord();speakSummary();paintRunSummary();
  $('go').textContent=goLabel(false);$('pause').hidden=true;$('pause').textContent='일시정지';$('gpsBadge').textContent='● GPS 대기 중';$('gpsStatus').textContent='GPS 측정 종료';$('ms').textContent=(S.mode==='walk'?'걷기가':'러닝이')+' 종료되었습니다. GPS 거리와 시간이 이 휴대폰에 저장되었습니다.';paintGoal();paintRun();
 }
 $('go').onclick=()=>running?stopRun():startRun();
