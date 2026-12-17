@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIM 신청서 · 상품 선택과 입금 안내 | FIM</title>
+<meta name="description" content="FIM 사주·개명·궁합·택일·개운그림 신청서. 상품을 고르고 인적사항을 넣으면 신청 내역과 입금 계좌를 한 번에 확인할 수 있습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fim.kr/order/">
+<style>:root{
+  --ivory:#faf8f5;--paper:#fff;--ink:#181a1f;--ink-2:#33363d;--muted:#6d675f;
+  --line:rgba(24,26,31,.11);--line-soft:rgba(24,26,31,.06);
+  --gold:#a9885a;--gold-2:#c9ac7f;--gold-soft:#f0e6d5;--sage:#7c8f7a;--sage-soft:#edf1ea;
+  --wood:#5d8a6b;--fire:#b4553f;--earth:#b08a52;--metal:#8b8d94;--water:#4c6b8a;
+  --radius:20px;
+  --shadow-1:0 1px 2px rgba(24,26,31,.04),0 8px 24px -18px rgba(24,26,31,.35);
+  --shadow-2:0 2px 4px rgba(24,26,31,.05),0 24px 48px -28px rgba(24,26,31,.45);
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyeongjo",serif;
+  --wrap:720px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);background-image:radial-gradient(900px 520px at 82% -10%, rgba(201,172,127,.16), transparent 62%),radial-gradient(760px 480px at 8% 4%, rgba(124,143,122,.10), transparent 60%);background-repeat:no-repeat;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:-.011em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:saturate(140%) blur(10px);background:rgba(250,248,245,.9);border-bottom:1px solid var(--line-soft)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:12px}
+.home{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:6px 2px;min-height:40px}
+.home:hover{color:var(--gold)}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--gold);text-decoration:none;white-space:nowrap;text-align:right}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+.hero{padding:30px 0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-size:29px;line-height:1.32;margin:10px 0 8px;letter-spacing:-.03em;font-weight:700}
+.hero p{margin:0;color:var(--ink-2);font-size:15px}
+.card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:20px;margin:14px 0}
+.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.02em}
+.card .lead{font-size:13px;color:var(--muted);margin:0 0 14px}
+.step{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--gold-soft);color:#8a6b40;font-size:12px;font-weight:800;margin-right:7px;vertical-align:1px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+input[type=text],input[type=date],input[type=time],input[type=email],input[type=tel],select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:0 13px;font:inherit;font-size:16px;min-height:48px}
+textarea{padding:10px 13px;line-height:1.6;min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,136,90,.35);outline-offset:1px;border-color:var(--gold-2)}
+.row{display:grid;gap:10px}
+.row.two{grid-template-columns:1fr 1fr}
+.row.three{grid-template-columns:1.3fr 1fr 1fr}
+.check{display:inline-flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink-2);font-weight:600;min-height:40px;cursor:pointer;line-height:1.5}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:none}
+/* 상품 목록 */
+.items{display:grid;gap:8px}
+.item{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line-soft);border-radius:13px;padding:12px 13px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.item:hover{border-color:var(--gold-2)}
+.item input{position:absolute;opacity:0;pointer-events:none}
+.item .dot{width:20px;height:20px;border-radius:50%;border:2px solid #d8d2c8;display:flex;align-items:center;justify-content:center}
+.item .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .15s}
+.item input:checked + .dot{border-color:var(--gold)}
+.item input:checked + .dot::after{transform:scale(1)}
+.item .body{min-width:0}
+.item .nm{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.item .sub{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+.item .pr{font-size:15px;font-weight:800;white-space:nowrap;text-align:right}
+.item .pr small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);text-decoration:line-through}
+.item input:checked ~ .body .nm{color:#201a12}
+.item:has(input:checked){border-color:var(--gold);background:#fffdf8;box-shadow:0 0 0 1px var(--gold-2) inset}
+.opt{display:none;margin:10px 0 2px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:#fcfbf8}
+.opt.on{display:block}
+.opt .field:last-child{margin-bottom:0}
+.seg{display:inline-flex;background:#f1eee8;border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg label{position:relative;display:block;margin:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;min-height:34px}
+.seg input:checked + span{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,#1d2a22,#131c18);color:#f6f3ec;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -14px rgba(19,28,24,.8);text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.gold{background:linear-gradient(180deg,#c2a273,#a9885a);color:#201a12}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:15px;min-height:48px}
+.btn:disabled{opacity:.55;cursor:default}
+.err{display:none;font-size:13px;color:#a33a24;background:#fdf1ee;border:1px solid #f2d9d2;border-radius:12px;padding:10px 12px;margin-top:10px}
+.err.on{display:block}
+.notice{font-size:12.5px;color:#8a5a1e;background:#fff8e8;border:1px solid #f0e0bd;border-radius:12px;padding:10px 12px;line-height:1.55;margin:10px 0 0}
+/* 결과 */
+#result{display:none;scroll-margin-top:66px}
+#result.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sum{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;margin:0 0 14px}
+.sum .r{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:10px 13px;border-top:1px solid var(--line-soft);font-size:13.5px}
+.sum .r:first-child{border-top:0}
+.sum .r .k{color:var(--muted);font-weight:700;font-size:12.5px}
+.sum .r .v{color:var(--ink);font-weight:600;min-width:0;overflow-wrap:anywhere}
+.sum .r.total{background:#fbf7ee}
+.sum .r.total .v{font-size:17px;font-weight:800}
+.pay{background:linear-gradient(160deg,#141c18 0%,#0f1613 60%,#161f1a 100%);color:#f2efe7;border:1px solid rgba(201,172,127,.35);border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:var(--shadow-2)}
+.pay .k{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--gold-2)}
+.pay h3{margin:6px 0 10px;font-size:19px;font-family:var(--serif);letter-spacing:-.02em}
+.bank{display:grid;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(242,239,231,.18);border-radius:14px;padding:14px}
+.bank .line{display:flex;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap}
+.bank .line span{color:rgba(242,239,231,.62);font-size:12.5px;font-weight:700}
+.bank .line b{font-weight:800;letter-spacing:.02em;overflow-wrap:anywhere}
+.bank .acct{font-size:19px;letter-spacing:.04em}
+.copy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1px solid rgba(242,239,231,.32);background:rgba(255,255,255,.06);color:#f2efe7;font:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:0 14px}
+.copy:hover{background:rgba(255,255,255,.12)}
+.copy.done{background:#2f4a37;border-color:#4c7259}
+.warnbox{margin:12px 0 0;background:#3a2218;border:1px solid #7d4a2e;border-radius:12px;padding:12px 13px;font-size:13px;line-height:1.6;color:#ffdcc4;font-weight:700}
+.warnbox b{color:#ffb98a}
+.pay .fine{font-size:11.5px;color:rgba(242,239,231,.55);margin:12px 0 0;line-height:1.55}
+.actions{display:grid;gap:8px;margin:14px 0 0}
+@media(min-width:560px){.actions{grid-template-columns:1fr 1fr}}
+.photo{background:var(--sage-soft);border:1px solid rgba(124,143,122,.28);border-radius:16px;padding:14px 15px;margin:6px 0 0}
+.photo b{display:block;font-size:13px;color:#3f5a44;letter-spacing:.02em;margin-bottom:6px}
+.photo ul{margin:0;padding-left:17px;font-size:13.5px;line-height:1.7;color:#243027}
+.photo li::marker{color:#5d8a6b}
+.photo .mail{display:inline-flex;align-items:center;min-height:40px;font-weight:800;color:#2f4a37;border-bottom:1px solid #9db59f;margin-top:4px;word-break:break-all}
+footer{padding:26px 0 40px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+footer a{color:var(--ink-2)}
+.tiny{font-size:12px;color:var(--muted);line-height:1.55}
+@media(max-width:430px){
+  .row.three{grid-template-columns:1fr 1fr}
+  .row.three > .field:first-child{grid-column:1/-1}
+  .sum .r{grid-template-columns:88px minmax(0,1fr)}
+  .item{grid-template-columns:20px minmax(0,1fr);}
+  .item .pr{grid-column:2;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="home" href="/">← fim.kr 홈으로</a>
+  <a class="brand" href="/">FIM<small>FORTUNE IMPROVEMENT METHOD</small></a>
+</div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">FIM ORDER · 신청서</div>
+    <h1>상품을 고르고,<br>받으실 곳을 남겨 주세요.</h1>
+    <p>무료 진단에서 넣은 정보는 이 신청서에 그대로 채워집니다. 신청서를 보내고 아래 계좌로 입금하시면 접수 순서대로 진행합니다.</p>
+  </header>
+
+  <form id="orderForm" novalidate>
+    <section class="card">
+      <h2><span class="step">1</span>상품 선택</h2>
+      <p class="lead">한 건만 고르셔도 되고, 세트를 고르시면 구성이 함께 진행됩니다.</p>
+      <div class="items" id="items">
+        <label class="item"><input type="radio" name="item" value="saju"><span class="dot"></span><span class="body"><span class="nm">FIM SAJU · 사주 정밀 분석</span><span class="sub">원국 4주 + 6주 대세월운, 용신·기신, 건강 리듬, 고객용 PDF</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="naming"><span class="dot"></span><span class="body"><span class="nm">FIM NAMING · 개명·작명</span><span class="sub">자원오행 새 이름 1~9순위, 수리 4격, 자해, 인명용 한자 확인</span></span><span class="pr">59,000원<small>77,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="alias"><span class="dot"></span><span class="body"><span class="nm">아호(雅號) 제안</span><span class="sub">개명·작명과 함께 또는 단독 신청</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="match"><span class="dot"></span><span class="body"><span class="nm">FIM MATCH · 정식 궁합</span><span class="sub">겉궁합·속궁합, 10년 흐름, 부부 침실 개운그림 처방, PDF</span></span><span class="pr">34,000원<small>44,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="pick"><span class="dot"></span><span class="body"><span class="nm">FIM PICK · 일반 택일</span><span class="sub">계약·이사·개업·혼례 4단계 용신 택일, 좋은 날과 시진</span></span><span class="pr">24,000원<small>31,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="birth"><span class="dot"></span><span class="body"><span class="nm">FIM PICK · 출산(제왕절개) 택일</span><span class="sub">일×시진 전수 계산, 유형별 1~2순위 날짜·시진과 근거</span></span><span class="pr">59,000원<small>79,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="birthset"><span class="dot"></span><span class="body"><span class="nm">출산 + 신생아 작명 세트</span><span class="sub">출산 택일 리포트 + 신생아 FIM NAMING 작명</span></span><span class="pr">99,000원<small>138,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="art"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 인물+오행 풍경화 (디지털 3종)</span><span class="sub">폰 배경·PC 배경·인쇄용 고해상도 · 액자 제외 · 최근 3개월 사진 필요</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="artwith"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 리포트에 추가</span><span class="sub">사주·궁합 리포트를 함께 신청할 때만 · 액자 제외</span></span><span class="pr">+19,900원<small>26,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="couple"><span class="dot"></span><span class="body"><span class="nm">부부 올인원 세트</span><span class="sub">부부 2인 사주 정식 + 정식 궁합 + 부부 침실 개운그림</span></span><span class="pr">89,000원<small>146,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="newname"><span class="dot"></span><span class="body"><span class="nm">새출발 개명 세트</span><span class="sub">사주 정식 + 개명·작명 + 개운그림 3종</span></span><span class="pr">99,000원<small>141,000원</small></span></label>
+      </div>
+
+      <div class="opt" id="optArt">
+        <div class="field">
+          <label>개운그림 액자 (선택)</label>
+          <div class="seg" role="radiogroup" aria-label="액자 선택">
+            <label><input type="radio" name="frame" value="none" checked><span>액자 없음</span></label>
+            <label><input type="radio" name="frame" value="A3"><span>A3 판넬 +68,000</span></label>
+            <label><input type="radio" name="frame" value="A2"><span>A2 일반 +94,000</span></label>
+            <label><input type="radio" name="frame" value="B2"><span>B2 대형 +109,000</span></label>
+          </div>
+          <div class="hint">액자는 출력·액자·배송이 포함된 완제품입니다. 기본 상품은 액자 없는 디지털 파일 3종입니다.</div>
+        </div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span>신청하시는 분</h2>
+      <p class="lead">리포트를 받으실 분의 정보입니다.</p>
+      <div class="row two">
+        <div class="field"><label for="name">성함</label><input id="name" type="text" autocomplete="name" placeholder="예: 김만" maxlength="20"></div>
+        <div class="field"><label for="gender">성별</label>
+          <div class="seg" role="radiogroup" aria-label="성별">
+            <label><input type="radio" name="gender" value="남" checked><span>남</span></label>
+            <label><input type="radio" name="gender" value="여"><span>여</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="dob">생년월일</label>
+        <div class="row three">
+          <input id="dob" type="date" min="1912-01-01" max="2050-12-31">
+          <input id="time" type="time" step="60">
+          <label class="check"><input type="checkbox" id="unknown"> 시간 모름</label>
+        </div>
+        <div class="hint">태어난 시간을 모르시면 ‘시간 모름’을 체크하세요. 시주를 뺀 3주로 계산합니다.</div>
+      </div>
+      <div class="field">
+        <label for="birthplace">태어난 곳</label>
+        <select id="birthplace">
+          <option value="">선택해 주세요 (진태양시 보정에 씁니다)</option>
+          <option value="서울·경기(수도권)">서울·경기(수도권)</option>
+          <option value="인천">인천</option>
+          <option value="대전·세종·충청">대전·세종·충청</option>
+          <option value="대구·경북">대구·경북</option>
+          <option value="부산·울산·경남">부산·울산·경남</option>
+          <option value="광주·전라">광주·전라</option>
+          <option value="강원">강원</option>
+          <option value="제주">제주</option>
+          <option value="해외·기타">해외·기타 (직접 입력)</option>
+        </select>
+        <div class="hint">가장 가까운 지역을 골라 주세요. 태어난 곳을 몰라도 되지만, 있으면 시각 보정이 더 정확해집니다.</div>
+        <input id="birthplaceEtc" type="text" placeholder="출생 도시 (예: 오사카)" maxlength="30" style="margin-top:8px;display:none">
+      </div>
+    </section>
+
+    <section class="card" id="hanjaCard">
+      <h2><span class="step">3</span>이름 한자 <span style="font-size:12.5px;font-weight:600;color:var(--muted)">(개명·작명·기존 이름 감정용)</span></h2>
+      <p class="lead">모르시면 비워 두셔도 됩니다. 적어 주시면 획수·수리 4격(원·형·이·정격)을 정확히 계산합니다.</p>
+      <div class="row two">
+        <div class="field"><label for="hanSurname">성씨 한자</label><input id="hanSurname" type="text" placeholder="예: 金 (김)" maxlength="4"></div>
+        <div class="field"><label for="hanName">이름 한자</label><input id="hanName" type="text" placeholder="예: 萬 (만)" maxlength="8"></div>
+      </div>
+      <div class="field">
+        <label for="hanWish">새 이름에 넣고 싶은 한자 <span style="font-weight:600;color:var(--muted)">(선택)</span></label>
+        <input id="hanWish" type="text" placeholder="돌림자나 희망 한자 (예: 洙, 彬)" maxlength="12">
+        <div class="hint">음(소리)과 훈(뜻)을 함께 적으셔도 됩니다. 예: 洙(수, 물가)</div>
+      </div>
+      <div class="field" id="babyField" style="display:none">
+        <label>아기 정보</label>
+        <div class="row two">
+          <input id="babyGender" type="text" placeholder="아기 성별 (남아/여아)" maxlength="10">
+          <input id="babyDue" type="date" placeholder="출산 예정일">
+        </div>
+        <div class="hint">출산 택일은 수술 가능 기간과 시간대가 정해져야 계산합니다. 신청 후 연락드려 확인합니다.</div>
+      </div>
+    </section>
+
+    <section class="card" id="matchCard" style="display:none">
+      <h2><span class="step">4</span>상대방 정보 <span style="font-size:12.5px;font-weight:600;color:var(--muted)">(궁합·부부 세트)</span></h2>
+      <p class="lead">두 번째 사람의 정보입니다. 시간을 모르면 체크해 주세요.</p>
+      <div class="row two">
+        <div class="field"><label for="nameB">성함</label><input id="nameB" type="text" placeholder="예: 한정은" maxlength="20"></div>
+        <div class="field"><label for="genderB">성별</label>
+          <div class="seg" role="radiogroup" aria-label="상대방 성별">
+            <label><input type="radio" name="genderB" value="남"><span>남</span></label>
+            <label><input type="radio" name="genderB" value="여" checked><span>여</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="dobB">상대방 생년월일</label>
+        <div class="row three">
+          <input id="dobB" type="date" min="1912-01-01" max="2050-12-31">
+          <input id="timeB" type="time" step="60">
+          <label class="check"><input type="checkbox" id="unknownB"> 시간 모름</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="birthplaceB">상대방 태어난 곳</label>
+        <select id="birthplaceB">
+          <option value="">선택해 주세요</option>
+          <option value="서울·경기(수도권)">서울·경기(수도권)</option>
+          <option value="인천">인천</option>
+          <option value="대전·세종·충청">대전·세종·충청</option>
+          <option value="대구·경북">대구·경북</option>
+          <option value="부산·울산·경남">부산·울산·경남</option>
+          <option value="광주·전라">광주·전라</option>
+          <option value="강원">강원</option>
+          <option value="제주">제주</option>
+          <option value="해외·기타">해외·기타 (직접 입력)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">5</span>받으실 곳</h2>
+      <div class="field"><label for="phone">연락처</label><input id="phone" type="tel" placeholder="휴대폰 번호 또는 카카오톡 ID" maxlength="30"></div>
+      <div class="field"><label for="email">결과 받으실 이메일</label><input id="email" type="email" placeholder="예: name@example.com" maxlength="60"></div>
+      <div class="field"><label for="memo">추가 요청사항 <span style="font-weight:600;color:var(--muted)">(선택)</span></label><textarea id="memo" placeholder="예: 개명할 아이 나이, 새 이름에 꼭 넣고 싶은 글자, 읽기 편한 이름 등"></textarea></div>
+    </section>
+
+    <section class="card" id="photoCard" style="display:none">
+      <h2><span class="step">6</span>개운아트 사진 보낼 곳</h2>
+      <div class="photo">
+        <b>최근 3개월 이내 사진을 보내 주셔야 맞춤 풍경 작업이 시작됩니다</b>
+        <ul>
+          <li>얼굴이 나온 사진 1~3장 (정면 또는 상반신, 옆모습·뒷모습도 함께 보내 주시면 좋습니다)</li>
+          <li>부부 그림은 두 분 사진을 함께 보내 주세요</li>
+          <li>사진은 초상화처럼 크게 쓰지 않고, 고객님께 필요한 오행 풍경 속에 작게 놓습니다</li>
+        </ul>
+        <div style="margin-top:8px;font-size:13.5px;color:#243027">사진 보내실 곳 — <a class="mail" href="mailto:imdkimmann@gmail.com?subject=FIM%20%EA%B0%9C%EC%9A%B4%EA%B7%B8%EB%A6%BC%20%EC%82%AC%EC%A7%84%20%EC%A0%84%EC%86%A1">imdkimmann@gmail.com</a></div>
+        <div style="margin-top:2px;font-size:13px;color:#243027">또는 카카오톡 채널로 보내 주세요. 아래 신청이 끝나면 카톡 안내를 함께 드립니다.</div>
+        <p style="margin:8px 0 0;font-size:12.5px;color:#3f5a44;line-height:1.55">메일 제목에 <b>신청 성함 + 상품명</b>을 적어 주세요. 예: “김만 · 개운그림”. 신청 성함과 상품명이 확인되어야 작업이 시작됩니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="check"><input type="checkbox" id="agree"> 개인정보 수집·이용에 동의합니다. (성함·생년월일시·출생지·연락처·이메일 — 리포트 제작과 발송 목적으로만 사용하며, 제작 완료 후 파기합니다)</label>
+      <button class="btn gold" type="submit" id="submitBtn">신청서 확인하기</button>
+      <div class="err" id="err2" role="alert"></div>
+      <p class="tiny" style="margin:10px 0 0">신청서는 이 브라우저에서만 작성되고 서버로 보내지 않습니다. 아래에서 <b>복사</b> 또는 <b>이메일 보내기</b>로 운영자에게 전달해 주세요.</p>
+    </section>
+  </form>
+
+  <div id="result" aria-live="polite">
+    <section class="card">
+      <h2>신청 내역</h2>
+      <p class="lead">아래 내역을 그대로 보내 주시면 접수가 완료됩니다.</p>
+      <div class="sum" id="summary"></div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="copyAll">신청서 복사</button>
+        <a class="btn ghost" id="mailAll" href="mailto:imdkimmann@gmail.com">이메일로 보내기</a>
+      </div>
+      <p class="notice">복사한 내용을 카카오톡 채널·문자로 보내셔도 됩니다. 이메일은 <b>imdkimmann@gmail.com</b> 으로 접수됩니다.</p>
+    </section>
+
+    <section class="pay">
+      <div class="k">입금 안내</div>
+      <h3>아래 계좌로 입금해 주세요.</h3>
+      <div class="bank">
+        <div class="line"><span>은행</span><b>신한은행</b></div>
+        <div class="line"><span>계좌번호</span><b class="acct" id="acct">325-044-41006</b></div>
+        <div class="line"><span>예금주</span><b>김만</b></div>
+        <div class="line"><span>입금 금액</span><b id="payAmount">—</b></div>
+        <button class="copy" type="button" id="copyAcct">계좌번호 복사</button>
+      </div>
+      <div class="warnbox">주의사항: 반드시 <b>주문자(신청자) 성함과 동일한 이름</b>으로 송금해 주세요. 입금자명이 다르면 입금 확인이 지연될 수 있습니다.</div>
+      <p class="fine">입금 확인 후 신청 순서대로 제작하며, 진행 상황은 남겨 주신 연락처로 안내드립니다. 신청서와 입금이 모두 확인되어야 작업이 시작됩니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>다음 순서</h2>
+      <ol style="margin:0;padding-left:18px;font-size:14px;line-height:1.8;color:var(--ink-2)">
+        <li>신청서를 복사해 카카오톡·문자·이메일로 보내 주세요.</li>
+        <li>위 계좌로 신청자 성함과 같은 이름으로 입금해 주세요.</li>
+        <li>입금 확인 후 남겨 주신 이메일로 진행 안내를 드립니다.</li>
+        <li>개운그림은 신청 성함·상품명과 함께 사진을 보내 주시면 작업이 시작됩니다.</li>
+      </ol>
+    </section>
+  </div>
+
+  <footer>
+    <b>휨 (FIM · Fortune Improvement Method)</b><br>
+    대표 김만 · 사업자등록번호 412-27-02120<br>
+    경기도 고양시 덕양구 은빛로29번길 47-7, 비02호(화정동)<br>
+    문의 imdkimmann@gmail.com<br>
+    <div style="margin-top:8px"><a href="/">fim.kr 홈</a> · <a href="/#pricing">가격안내</a> · <a href="/#faq">자주 묻는 질문</a></div>
+    © 2026 FIM. All rights reserved.
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var ITEMS={
+    saju:{name:'FIM SAJU · 사주 정밀 분석',price:29000,was:38000},
+    naming:{name:'FIM NAMING · 개명·작명',price:59000,was:77000},
+    alias:{name:'아호(雅號) 제안',price:29000,was:38000},
+    match:{name:'FIM MATCH · 정식 궁합',price:34000,was:44000},
+    pick:{name:'FIM PICK · 일반 택일',price:24000,was:31000},
+    birth:{name:'FIM PICK · 출산(제왕절개) 택일',price:59000,was:79000},
+    birthset:{name:'출산 + 신생아 작명 세트',price:99000,was:138000},
+    art:{name:'개운그림 · 인물+오행 풍경화 (디지털 3종)',price:29000,was:38000},
+    artwith:{name:'개운그림 · 리포트에 추가',price:19900,was:26000},
+    couple:{name:'부부 올인원 세트',price:89000,was:146000},
+    newname:{name:'새출발 개명 세트',price:99000,was:141000}
+  };
+  var FRAME={none:{name:'액자 없음',price:0},A3:{name:'A3 판넬 완제품',price:68000},A2:{name:'A2 일반액자 완제품',price:94000},B2:{name:'B2 대형액자 완제품',price:109000}};
+  var NEEDS_ART=['art','artwith','couple','newname'];
+  var NEEDS_B=['match','couple'];
+  var NEEDS_BABY=['birth','birthset','newname'];
+  var $=function(id){return document.getElementById(id);};
+  function won(n){return n.toLocaleString('ko-KR')+'원';}
+
+  function picked(){var r=document.querySelector('input[name=item]:checked');return r?r.value:'';}
+  function frame(){var r=document.querySelector('input[name=frame]:checked');return r?r.value:'none';}
+
+  function sync(){
+    var it=picked();
+    $('optArt').classList.toggle('on',NEEDS_ART.indexOf(it)>=0);
+    $('photoCard').style.display=NEEDS_ART.indexOf(it)>=0?'block':'none';
+    $('matchCard').style.display=NEEDS_B.indexOf(it)>=0?'block':'none';
+    $('babyField').style.display=NEEDS_BABY.indexOf(it)>=0?'block':'none';
+  }
+  document.querySelectorAll('input[name=item],input[name=frame]').forEach(function(r){
+    r.addEventListener('change',sync);
+  });
+
+  /* 태어난 곳 '해외·기타'면 직접 입력 */
+  function placeWatch(sel,etc){
+    sel.addEventListener('change',function(){
+      var isEtc=sel.value==='해외·기타';
+      etc.style.display=isEtc?'block':'none';
+      if(isEtc) etc.focus();
+    });
+  }
+  placeWatch($('birthplace'),$('birthplaceEtc'));
+  $('unknown').addEventListener('change',function(){$('time').disabled=$('unknown').checked;if($('unknown').checked)$('time').value='';});
+  $('unknownB').addEventListener('change',function(){$('timeB').disabled=$('unknownB').checked;if($('unknownB').checked)$('timeB').value='';});
+
+  /* ── 무료 화면에서 넘어온 입력값 채우기 ── */
+  var prefill=null;
+  try{
+    var raw=sessionStorage.getItem('fimOrderInput');
+    if(raw) prefill=JSON.parse(raw);
+  }catch(e){prefill=null;}
+  var q=new URLSearchParams(location.search);
+  var qitem=q.get('item');
+
+  function setVal(id,v){ if(v!=null&&v!==''&&$(id)) $(id).value=v; }
+  if(prefill){
+    if(prefill.item&&ITEMS[prefill.item]){var r=document.querySelector('input[name=item][value="'+prefill.item+'"]');if(r)r.checked=true;}
+    if(prefill.item==='match'||prefill.item==='couple'){
+      setVal('name',prefill.nameA||'');setVal('dob',prefill.dobA||'');setVal('time',prefill.timeA||'');
+      if(prefill.unknownA){$('unknown').checked=true;$('time').disabled=true;}
+      setVal('nameB',prefill.nameB||'');setVal('dobB',prefill.dobB||'');setVal('timeB',prefill.timeB||'');
+      if(prefill.unknownB){$('unknownB').checked=true;$('timeB').disabled=true;}
+    }else{
+      setVal('name',prefill.name||'');setVal('dob',prefill.dob||'');setVal('time',prefill.time||'');
+      if(prefill.unknown){$('unknown').checked=true;$('time').disabled=true;}
+      if(prefill.item==='naming'&&prefill.han){
+        var hs=Array.from(prefill.han);
+        if(hs.length){setVal('hanSurname',hs[0]);setVal('hanName',hs.slice(1).join(''));}
+      }
+    }
+  }
+  /* URL 파라미터가 있으면 우선 */
+  if(qitem&&ITEMS[qitem]){
+    var rr=document.querySelector('input[name=item][value="'+qitem+'"]');
+    if(rr) rr.checked=true;
+  }
+  setVal('name',q.get('name'));setVal('dob',q.get('dob'));setVal('time',q.get('time'));
+  if(q.get('unknown')==='1'){$('unknown').checked=true;$('time').disabled=true;}
+  setVal('hanSurname',q.get('hanSurname'));setVal('hanName',q.get('hanName'));
+  setVal('email',q.get('email'));setVal('phone',q.get('phone'));
+  sync();
+
+  function showErr(msg,box){var b=$(box||'err2');b.textContent=msg;b.classList.add('on');}
+  function hideErr(box){var b=$(box||'err2');b.textContent='';b.classList.remove('on');}
+
+  function placeValue(sel,etc){
+    if(sel.value==='해외·기타') return (etc.value||'').trim()||'해외·기타(미입력)';
+    return sel.value;
+  }
+
+  function collect(){
+    var it=picked();
+    if(!it) throw new Error('상품을 하나 골라 주세요.');
+    var name=$('name').value.trim();
+    if(!name) throw new Error('성함을 넣어 주세요.');
+    var dob=$('dob').value;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(dob)) throw new Error('생년월일을 넣어 주세요.');
+    if(!$('unknown').checked&&!$('time').value) throw new Error('태어난 시간을 넣거나 ‘시간 모름’을 체크해 주세요.');
+    if(!$('birthplace').value) throw new Error('태어난 곳을 골라 주세요. (모르시면 가장 가까운 지역)');
+    var phone=$('phone').value.trim();
+    if(!phone) throw new Error('연락처(휴대폰 또는 카톡 ID)를 넣어 주세요.');
+    var email=$('email').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('결과 받으실 이메일을 정확히 넣어 주세요.');
+    if(!$('agree').checked) throw new Error('개인정보 수집·이용에 동의해 주세요.');
+    var d={
+      item:it,itemName:ITEMS[it].name,base:ITEMS[it].price,
+      name:name,gender:(document.querySelector('input[name=gender]:checked')||{}).value||'',
+      dob:dob,time:$('unknown').checked?'시간 모름':$('time').value,
+      birthplace:placeValue($('birthplace'),$('birthplaceEtc')),
+      hanSurname:$('hanSurname').value.trim(),hanName:$('hanName').value.trim(),hanWish:$('hanWish').value.trim(),
+      phone:phone,email:email,memo:$('memo').value.trim()
+    };
+    d.total=ITEMS[it].price;
+    if(NEEDS_ART.indexOf(it)>=0&&frame()!=='none'){d.frame=frame();d.frameName=FRAME[frame()].name;d.total+=FRAME[frame()].price;}
+    if(NEEDS_B.indexOf(it)>=0){
+      var nb=$('nameB').value.trim();
+      if(!nb) throw new Error('상대방 성함을 넣어 주세요.');
+      var db=$('dobB').value;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(db)) throw new Error('상대방 생년월일을 넣어 주세요.');
+      if(!$('unknownB').checked&&!$('timeB').value) throw new Error('상대방 태어난 시간을 넣거나 ‘시간 모름’을 체크해 주세요.');
+      d.nameB=nb;d.dobB=db;d.timeB=$('unknownB').checked?'시간 모름':$('timeB').value;
+      d.genderB=(document.querySelector('input[name=genderB]:checked')||{}).value||'';
+      d.birthplaceB=$('birthplaceB').value||'미입력';
+    }
+    if(NEEDS_BABY.indexOf(it)>=0){
+      d.babyGender=$('babyGender').value.trim()||'미입력';
+      d.babyDue=$('babyDue').value||'미입력';
+    }
+    return d;
+  }
+
+  function lines(d){
+    var out=[];
+    out.push('[FIM 신청서]');
+    out.push('상품: '+d.itemName);
+    if(d.frame) out.push('액자: '+d.frameName+' (+'+won(FRAME[d.frame].price)+')');
+    out.push('입금 금액: '+won(d.total));
+    out.push('');
+    out.push('성함: '+d.name+(d.gender?' ('+d.gender+')':''));
+    out.push('생년월일: '+d.dob+' / '+(d.time==='시간 모름'?'시간 모름':d.time));
+    out.push('태어난 곳: '+d.birthplace);
+    if(d.hanSurname||d.hanName) out.push('한자: '+[d.hanSurname,d.hanName].filter(Boolean).join(' '));
+    if(d.hanWish) out.push('희망 한자: '+d.hanWish);
+    if(d.nameB){
+      out.push('');
+      out.push('상대방: '+d.nameB+(d.genderB?' ('+d.genderB+')':''));
+      out.push('상대방 생년월일: '+d.dobB+' / '+(d.timeB==='시간 모름'?'시간 모름':d.timeB));
+      out.push('상대방 태어난 곳: '+d.birthplaceB);
+    }
+    if(d.babyGender||d.babyDue){
+      out.push('');
+      out.push('아기: '+(d.babyGender||'미입력')+' / 예정일 '+(d.babyDue||'미입력'));
+    }
+    out.push('');
+    out.push('연락처: '+d.phone);
+    out.push('이메일: '+d.email);
+    if(d.memo) out.push('요청사항: '+d.memo);
+    out.push('');
+    out.push('입금: 신한은행 325-044-41006 (예금주 김만)');
+    out.push('※ 반드시 신청자 성함과 동일한 이름으로 입금해 주세요.');
+    return out;
+  }
+
+  function renderResult(d){
+    var rows=[];
+    rows.push(['상품',d.itemName]);
+    if(d.frame) rows.push(['액자',d.frameName+' (+'+won(FRAME[d.frame].price)+')']);
+    rows.push(['성함',d.name+(d.gender?' · '+d.gender:'')]);
+    rows.push(['생년월일',d.dob+' · '+(d.time==='시간 모름'?'시간 모름':d.time)]);
+    rows.push(['태어난 곳',d.birthplace]);
+    if(d.hanSurname||d.hanName) rows.push(['한자',[d.hanSurname,d.hanName].filter(Boolean).join(' ')]);
+    if(d.hanWish) rows.push(['희망 한자',d.hanWish]);
+    if(d.nameB){
+      rows.push(['상대방',d.nameB+(d.genderB?' · '+d.genderB:'')]);
+      rows.push(['상대방 생년월일',d.dobB+' · '+(d.timeB==='시간 모름'?'시간 모름':d.timeB)]);
+      rows.push(['상대방 태어난 곳',d.birthplaceB]);
+    }
+    if(d.babyGender||d.babyDue) rows.push(['아기',(d.babyGender||'미입력')+' · 예정일 '+(d.babyDue||'미입력')]);
+    rows.push(['연락처',d.phone]);
+    rows.push(['이메일',d.email]);
+    if(d.memo) rows.push(['요청사항',d.memo]);
+    var html='';
+    rows.forEach(function(r){
+      html+='<div class="r"><span class="k">'+r[0]+'</span><span class="v">'+String(r[1]).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'</span></div>';
+    });
+    html+='<div class="r total"><span class="k">입금 금액</span><span class="v">'+won(d.total)+'</span></div>';
+    $('summary').innerHTML=html;
+    $('payAmount').textContent=won(d.total);
+    var body=encodeURIComponent(lines(d).join('\n'));
+    var subj=encodeURIComponent('[FIM 신청] '+d.name+' · '+d.itemName);
+    $('mailAll').href='mailto:imdkimmann@gmail.com?subject='+subj+'&body='+body;
+    $('result').dataset.text=lines(d).join('\n');
+  }
+
+  $('orderForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    hideErr();
+    try{
+      var d=collect();
+      renderResult(d);
+      $('result').classList.add('on');
+      $('result').scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(e){
+      showErr(e.message||'입력한 내용을 다시 확인해 주세요.');
+      var box=$('err2'); if(box) box.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+
+  function copyText(text,btn){
+    var done=function(){btn.classList.add('done');var old=btn.textContent;btn.textContent='복사됨';setTimeout(function(){btn.classList.remove('done');btn.textContent=old;},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback(text,done);});
+    }else{fallback(text,done);}
+  }
+  function fallback(text,done){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.top='-1000px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){}
+    document.body.removeChild(ta);
+  }
+  $('copyAcct').addEventListener('click',function(){copyText('신한은행 325-044-41006 (예금주 김만)',$('copyAcct'));});
+  $('copyAll').addEventListener('click',function(){copyText($('result').dataset.text||'',$('copyAll'));});
+})();
+</script>
+</body>
+</html>

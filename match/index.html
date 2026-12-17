@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FIM 궁합 무료 맛보기 · 겉궁합 1차 점수 | FIM</title>
+<title>FIM 궁합 무료 진단 · 겉궁합 점수와 부딪히는 자리 | FIM</title>
 <meta name="description" content="두 사람의 생년월일과 태어난 시간을 넣으면 각자의 원국 4주와 겉궁합 1차 점수를 무료로 확인할 수 있습니다. 속궁합과 10년 흐름은 정식 궁합에서 이어집니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fim.kr/match/">
@@ -189,6 +189,11 @@ footer .links a:hover{color:var(--gold)}
 .pchip small{color:var(--muted);font-size:11.5px}
 .pchip.good{background:#eef4ec;border-color:rgba(124,143,122,.3)}
 .pchip.caution{background:#fdf1ee;border-color:#f2d9d2}
+.friction{list-style:none;margin:14px auto 0;padding:0;display:grid;gap:9px;max-width:560px;text-align:left}
+.friction li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;align-items:start;background:#fdf6f3;border:1px solid #f2ddd5;border-left:3px solid #c9795c;border-radius:12px;padding:11px 12px}
+.friction .tg{font-size:10.5px;font-weight:800;color:#8f4a32;background:#f7e3da;border-radius:6px;padding:3px 0;text-align:center;white-space:nowrap}
+.friction .tx{font-size:13.5px;line-height:1.62;color:var(--ink-2)}
+.friction-note{font-size:12px;color:var(--muted);margin:8px auto 0;max-width:560px;line-height:1.5}
 @media(min-width:700px){.pair-charts{grid-template-columns:1fr 1fr}}
 /* pick */
 .seg.wrap4{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f1eee8;border-radius:14px;padding:4px;width:100%}
@@ -222,7 +227,7 @@ footer .links a:hover{color:var(--gold)}
 
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">FIM MATCH · 무료 맛보기</div>
+    <div class="eyebrow">FIM MATCH · 무료 진단</div>
     <h1>두 사람,<br>밖에서 보면 어떤 결인지.</h1>
     <p>두 사람의 원국 4주를 나란히 놓고, 천간과 년지·월지의 관계로 겉궁합 1차 점수를 계산합니다. 결제 없이 먼저 확인해 보세요.</p>
     <div class="free-pill">무료 · 겉궁합 1차 점수</div>
@@ -266,13 +271,15 @@ footer .links a:hover{color:var(--gold)}
         <p class="score-line" id="scoreLine"></p>
       </div>
       <div class="score-parts" id="scoreParts"></div>
+      <ul class="friction" id="friction"></ul>
+      <p class="friction-note" id="frictionNote"></p>
       <p class="note">겉궁합은 두 사람의 일간 관계 40%와 년지·월지 관계 60%로 계산합니다. 밖에서 보이는 사회적 호흡에 해당하는 1차 점수입니다.</p>
     </section>
 
     <section class="lock" aria-labelledby="lock1">
       <div class="k">FIM MATCH · 정식 궁합</div>
       <h3 id="lock1">가까운 자리의 결은 여기서부터입니다</h3>
-      <p>무료 맛보기는 밖에서 보이는 호흡까지입니다. 정식 궁합은 두 사람이 가까운 자리에서 어떻게 맞는지, 앞으로 10년이 어떻게 흐르는지까지 봅니다.</p>
+      <p>여기까지가 두 사람의 겉결입니다. 정식 궁합은 두 사람이 가까운 자리에서 어떻게 맞는지, 앞으로 10년이 어떻게 흐르는지까지 봅니다.</p>
       <ul class="teaser-list">
         <li>속궁합(일지·시지·조후·표현 에너지) 점수와 근거</li>
         <li>두 사람 10년 흐름 그래프, 주의할 대운·세운</li>
@@ -285,8 +292,8 @@ footer .links a:hover{color:var(--gold)}
         <span class="deal-line">오픈 특가 · 2027.01.31까지 (정가는 특가보다 30% 높은 금액)</span>
       </div>
       <div class="cta">
-        <a class="primary" href="https://fim.kr/#pricing">정식 궁합 안내 보기</a>
-        <a class="secondary" href="mailto:hello@fim.kr?subject=FIM%20%EA%B6%81%ED%95%A9%20%EC%A0%95%EC%8B%9D%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%EB%AC%B8%EC%9D%98">문의 hello@fim.kr</a>
+        <a class="primary" href="/order/?item=match">정식 궁합 신청하기</a>
+        <a class="secondary" href="https://fim.kr/#pricing">가격·포함 내용 보기</a>
       </div>
       <p class="fine">무료 겉궁합은 천간과 년지·월지 관계만 계산한 1차 점수입니다. 정식 궁합의 겉궁합에는 두 사람의 용신·기신 보완이 더해져 몇 점 차이가 날 수 있습니다.</p>
     </section>
@@ -302,7 +309,7 @@ footer .links a:hover{color:var(--gold)}
     <b>휨 (FIM · Fortune Improvement Method)</b><br>
     대표 김만 · 사업자등록번호 412-27-02120<br>
     경기도 고양시 덕양구 은빛로29번길 47-7, 비02호(화정동)<br>
-    문의 hello@fim.kr (임시)
+    문의 imdkimmann@gmail.com
     <div class="links"><a href="/">fim.kr 홈</a><a href="https://fim.kr/#pricing">가격안내</a><a href="https://fim.kr/#faq">자주 묻는 질문</a></div>
     입력하신 생년월일·태어난 시간·이름은 이 화면의 계산에만 쓰이며 서버로 보내지 않습니다. 모든 계산은 지금 보시는 기기 안에서 끝납니다.<br>
     © 2026 FIM. All rights reserved.
@@ -3347,9 +3354,14 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
   var BR_READ={'子':'자','丑':'축','寅':'인','卯':'묘','辰':'진','巳':'사','午':'오','未':'미','申':'신','酉':'유','戌':'술','亥':'해'};
   var STEM_HAP={'甲':'己','己':'甲','乙':'庚','庚':'乙','丙':'辛','辛':'丙','丁':'壬','壬':'丁','戊':'癸','癸':'戊'};
   var STEM_CHUNG={'甲':'庚','庚':'甲','乙':'辛','辛':'乙','丙':'壬','壬':'丙','丁':'癸','癸':'丁'};
-  var REL_SCORE={'합':95,'반합':86,'무':62,'파':45,'해':42,'형':35,'충':25};
+  /* 점수 밴드: 관계가 없으면 중립(52)으로 두고, 부딪히는 관계는 확실히 아래로 내린다. */
+  var REL_SCORE={'합':92,'반합':79,'무':52,'파':40,'해':38,'형':30,'충':22};
   var REL_LABEL={'합':'육합','반합':'반합','무':'관계 없음','파':'파','해':'해','형':'형','충':'충'};
   var POS_W={'년지':1.0,'월지':1.3};
+  var POSN=['년지','월지','일지','시지'];
+  var WONJIN=[['자','미'],['미','자'],['축','오'],['오','축'],['인','유'],['유','인'],['묘','신'],['신','묘'],['진','해'],['해','진'],['사','술'],['술','사']];
+  var GWIMUN=[['자','유'],['유','자'],['축','인'],['인','축'],['묘','신'],['신','묘'],['진','해'],['해','진'],['사','술'],['술','사'],['오','미'],['미','오']];
+  var BRANCHES=['자','축','인','묘','진','사','오','미','신','유','술','해'];
   var $=function(id){return document.getElementById(id);};
   var errBox=$('err'),out=$('out');
 
@@ -3358,6 +3370,15 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
   function han(ch){return STEM_HAN[ch]||BR_HAN[ch]||STEM_READ[ch]||BR_READ[ch]||ch;}
   function read(ch){return STEM_READ[ch]||BR_READ[ch]||ch;}
   function elOf(ch){return SE[ch]||BM[ch]||'';}
+  function hasPair(t,a,b){return t.some(function(x){return x[0]===a&&x[1]===b;});}
+
+  /* 일주 공망 — 60갑자 순에서 그 旬에 비는 지지 두 글자 */
+  function gongmangOf(dayStem,dayBranch){
+    var si=STEMS.indexOf(dayStem), bi=BRANCHES.indexOf(dayBranch);
+    if(si<0||bi<0) return [];
+    var off=(bi-si+12)%12;
+    return [BRANCHES[(off+10)%12],BRANCHES[(off+11)%12]];
+  }
 
   function readPerson(side){
     var name=($('name'+side).value||'').trim();
@@ -3376,13 +3397,13 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
   }
 
   function stemScore(a,b){
-    if(!a||!b) return {score:62,note:'일간 확인 불가'};
+    if(!a||!b) return {score:52,note:'일간 확인 불가'};
     if(STEM_HAP[a]===b) return {score:92,note:'일간 천간합'};
-    if(STEM_CHUNG[a]===b) return {score:38,note:'일간 천간충'};
+    if(STEM_CHUNG[a]===b) return {score:28,note:'일간 천간충'};
     var ea=SE[a],eb=SE[b];
-    if(ea===eb) return {score:70,note:'일간 같은 오행'};
-    if(GEN[ea]===eb||GEN[eb]===ea) return {score:84,note:'일간 상생'};
-    return {score:56,note:'일간 상극'};
+    if(ea===eb) return {score:62,note:'일간 같은 오행'};
+    if(GEN[ea]===eb||GEN[eb]===ea) return {score:82,note:'일간 상생'};
+    return {score:46,note:'일간 상극'};
   }
 
   function branchScore(A,B){
@@ -3394,19 +3415,60 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
         if(!a||!b) return;
         var rel=relationBetweenBranches(a,b);
         var type=rel&&rel.type?rel.type:'무';
-        var sc=REL_SCORE[type]!=null?REL_SCORE[type]:62;
+        var sc=REL_SCORE[type]!=null?REL_SCORE[type]:52;
         var w=Math.sqrt((POS_W[pa]||1)*(POS_W[pb]||1));
         ss+=sc*w;ws+=w;
         rows.push({pa:pa,pb:pb,a:a,b:b,type:type,score:sc,w:w});
       });
     });
-    return {score:ws?ss/ws:62,rows:rows};
+    return {score:ws?ss/ws:52,rows:rows};
   }
 
-  function outerLine(s){
-    if(s>=72) return '밖에서 보면 자연스럽게 한 팀으로 보이는 결입니다. 주변의 기대가 두 사람을 밀어 줍니다.';
-    if(s>=60) return '사회적 호흡은 무난한 편입니다. 다만 역할을 정해 두지 않으면 대외 자리에서 서로 기다리게 됩니다.';
-    return '겉으로 드러나는 호흡이 달라, 주변에서 오해가 생기기 쉬운 결입니다. 대외 자리에서는 역할을 미리 나누면 좋습니다.';
+  /* 점수와 무관하게 '부딪히는 자리'를 만든다 — 일지·월지·충형파원진·공망 */
+  function frictions(A,B){
+    var list=[];
+    var pairs=[[2,2,'일지'],[1,1,'월지'],[0,0,'년지'],[2,1,'일지·월지'],[1,2,'월지·일지'],[0,2,'년지·일지'],[2,0,'일지·년지']];
+    pairs.forEach(function(pr){
+      var a=A.natal[pr[0]]&&A.natal[pr[0]][1], b=B.natal[pr[1]]&&B.natal[pr[1]][1];
+      if(!a||!b) return;
+      var rel=relationBetweenBranches(a,b), type=rel&&rel.type;
+      if(type==='충'||type==='형'||type==='파'||type==='해'){
+        list.push({kind:'rel',type:type,pos:pr[2],a:a,b:b,weight:(type==='충'?100:type==='형'?90:type==='파'?70:60)+((pr[0]===2&&pr[1]===2)?25:(pr[0]===2||pr[1]===2?8:0))});
+      }else if(hasPair(WONJIN,a,b)){
+        list.push({kind:'rel',type:'원진',pos:pr[2],a:a,b:b,weight:55+(pr[0]===2&&pr[1]===2?25:0)});
+      }else if(hasPair(GWIMUN,a,b)&&(pr[0]===2||pr[1]===2)){
+        list.push({kind:'rel',type:'귀문',pos:pr[2],a:a,b:b,weight:50+(pr[0]===2&&pr[1]===2?22:0)});
+      }
+    });
+    /* 상대의 일지가 내 공망에 드는지 */
+    if(A.natal[2]&&A.natal[2][0]&&B.natal[2]&&B.natal[2][1]){
+      var gm=gongmangOf(A.natal[2][0],A.natal[2][1]);
+      if(gm.indexOf(B.natal[2][1])>=0) list.push({kind:'gm',who:'B',pos:'일지',target:gm,weight:112});
+    }
+    if(B.natal[2]&&B.natal[2][0]&&A.natal[2]&&A.natal[2][1]){
+      var gm2=gongmangOf(B.natal[2][0],B.natal[2][1]);
+      if(gm2.indexOf(A.natal[2][1])>=0) list.push({kind:'gm',who:'A',pos:'일지',target:gm2,weight:112});
+    }
+    list.sort(function(x,y){return y.weight-x.weight;});
+    return list;
+  }
+
+  var REL_MEAN={
+    '충':'서로의 자리가 정면으로 밀어내는 관계입니다. 결정을 함께 할 때 방향이 정반대로 갈라집니다.',
+    '형':'가까울수록 서로를 깎는 관계입니다. 말투와 예의 문제로 상처가 남기 쉽습니다.',
+    '파':'한 번 맞았다가 틀어지는 관계입니다. 시작은 좋은데 중간에 어긋나는 일이 반복됩니다.',
+    '해':'가까운 사이에서 서운함이 쌓이는 관계입니다. 크게 다투지 않고 조용히 멀어집니다.',
+    '원진':'애증이 같이 붙는 관계입니다. 끊으려야 끊기지 않고 미운 정이 쌓입니다.',
+    '귀문':'생각이 안으로만 파고드는 관계입니다. 말하지 않은 것들이 쌓여 오해가 됩니다.'
+  };
+
+  function outerLine(s,hasFriction){
+    var base;
+    if(s>=78) base='밖에서 보면 자연스럽게 한 팀으로 보이는 결입니다. 주변의 기대가 두 사람을 밀어 줍니다.';
+    else if(s>=62) base='사회적 호흡은 무난한 편입니다. 다만 역할을 정해 두지 않으면 대외 자리에서 서로 기다리게 됩니다.';
+    else if(s>=48) base='겉으로 드러나는 호흡이 서로 다릅니다. 대외 자리에서 역할을 미리 나누지 않으면 오해가 생깁니다.';
+    else base='겉에서부터 결이 어긋납니다. 두 사람이 같이 움직이는 자리에서는 한 사람이 계속 양보하게 됩니다.';
+    return base;
   }
 
   $('fimForm').addEventListener('submit',function(ev){
@@ -3417,7 +3479,9 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
       var st=stemScore(A.p.d[0],B.p.d[0]);
       var br=branchScore(A,B);
       var outer=Math.max(0,Math.min(100,0.4*st.score+0.6*br.score));
-      render(A,B,st,br,outer);
+      var fr=frictions(A,B);
+      render(A,B,st,br,outer,fr);
+      try{sessionStorage.setItem('fimOrderInput',JSON.stringify({item:'match',name:(A.name||'')+'×'+(B.name||''),nameA:A.name,nameB:B.name,dobA:$('dobA').value,dobB:$('dobB').value,timeA:$('timeA').value,timeB:$('timeB').value,unknownA:A.unknown,unknownB:B.unknown}));}catch(e){}
       out.classList.add('on');
       out.scrollIntoView({behavior:'smooth',block:'start'});
     }catch(e){
@@ -3438,25 +3502,46 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
     return h+'</div></div>';
   }
 
-  function render(A,B,st,br,outer){
+  function render(A,B,st,br,outer,fr){
     $('pairTitle').textContent=A.name+' · '+B.name+'의 원국 4주';
     $('pairCharts').innerHTML=chartHTML(A,'a')+chartHTML(B,'b');
     var note=[];
     note.push('가운데 일주(나)의 위 글자가 일간입니다.');
-    if(A.unknown||B.unknown) note.push('출생시간을 모르는 사람은 시주를 비워 두었습니다.');
+    if(A.unknown||B.unknown) note.push('출생시간을 모르는 사람은 시주를 빼고 계산했습니다.');
     $('pairNote').textContent=note.join(' ');
 
     var r=Math.round(outer);
     $('scoreVal').textContent=r;
     requestAnimationFrame(function(){$('scoreFill').style.width=Math.max(0,Math.min(100,r))+'%';});
-    $('scoreLine').textContent=outerLine(outer);
+    $('scoreLine').textContent=outerLine(outer,fr.length);
+
     var parts='<div class="pchip">일간 <b>'+Math.round(st.score)+'점</b> <small>'+st.note+'</small></div>';
     parts+='<div class="pchip">년지·월지 <b>'+Math.round(br.score)+'점</b> <small>'+br.rows.length+'개 자리 평균</small></div>';
-    var worst=br.rows.slice().sort(function(x,y){return x.score-y.score;})[0];
     var best=br.rows.slice().sort(function(x,y){return y.score-x.score;})[0];
-    if(best&&best.score>=86) parts+='<div class="pchip good">가장 잘 맞는 자리 <b>'+han(best.a)+'·'+han(best.b)+'</b> <small>'+REL_LABEL[best.type]+'</small></div>';
-    if(worst&&worst.score<=45) parts+='<div class="pchip caution">부딪히는 자리 <b>'+han(worst.a)+'·'+han(worst.b)+'</b> <small>'+REL_LABEL[worst.type]+'</small></div>';
+    if(best&&best.score>=79) parts+='<div class="pchip good">가장 잘 맞는 자리 <b>'+han(best.a)+'·'+han(best.b)+'</b> <small>'+REL_LABEL[best.type]+'</small></div>';
+
+    /* 부딪히는 자리 — 점수와 상관없이 항상 1~2개 */
+    var fline=[];
+    fr.slice(0,2).forEach(function(f){
+      if(f.kind==='gm'){
+        var who=f.who==='B'?B.name:A.name;
+        var owner=f.who==='B'?A.name:B.name;
+        fline.push('<b>'+who+'의 일지 '+han(f.who==='B'?B.natal[2][1]:A.natal[2][1])+'가 '+owner+'의 일주 공망('+f.target.map(han).join('·')+')에 듭니다</b> — 가까워질수록 그 자리가 허해져, 함께 정한 일이 중간에 힘을 잃습니다.');
+      }else{
+        fline.push('<b>'+f.pos+'에서 '+han(f.a)+'·'+han(f.b)+' '+REL_LABEL[f.type]+'</b> — '+REL_MEAN[f.type]);
+      }
+    });
+    if(!fline.length){
+      fline.push('<b>충·형·파·원진은 원국에서 잡히지 않습니다.</b> 대신 두 사람의 운(대운·세운)이 같은 자리에 들어오는 해에 마찰이 몰립니다 — 그 시점은 정식 궁합에서 짚습니다.');
+    }
+    parts+='<div class="pchip caution">부딪히는 자리 <b>'+(fr.length?fr.length+'곳':'원국엔 없음')+'</b></div>';
     $('scoreParts').innerHTML=parts;
+
+    $('friction').innerHTML=fline.map(function(t,i){
+      return '<li><span class="tg">'+(i===0?'주의':'겹침')+'</span><span class="tx">'+t+'</span></li>';
+    }).join('');
+    var extra=fr.length>2?'외 '+(fr.length-2)+'곳은 정식 궁합에서 두 원국 대조표로 정리합니다.':'';
+    $('frictionNote').textContent=extra;
   }
 })();
 </script>
