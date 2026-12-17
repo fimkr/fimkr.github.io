@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FIM PICK 무료 안내 · 손없는 날 + 출산(제왕절개) 3유형 | FIM</title>
+<title>FIM PICK 무료 진단 · 내 사주에 걸리는 날 + 출산 택일 주의점 | FIM</title>
 <meta name="description" content="계약·이사·개업·혼례 날짜를 고를 때 손없는 날을 무료로 확인하고, 출산(제왕절개)은 수술 가능 기간의 모든 날×시진을 안정·균형형 / 재물·사업형 / 학업·명예형 3유형으로 비교해 보세요. 가장 좋은 날과 정밀 판정은 정식 택일에서 이어집니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fim.kr/pick/">
@@ -3593,7 +3593,11 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
       try{sessionStorage.setItem('fimOrderInput',JSON.stringify({item:'pick',dob:$('dobShow').value,time:($('unknown').checked?'12:00':$('time').value),unknown:$('unknown').checked,purpose:(document.querySelector('input[name=purpose]:checked')||{}).value||''}));}catch(e){}
       out.classList.add('on');
       out.scrollIntoView({behavior:'smooth',block:'start'});
-    }catch(e){showErr(e.message||'계산 중 문제가 생겼습니다.');}
+    }catch(e){
+      var m=(e&&e.message)||'';
+      if(/서머타임/.test(m)) m+=' 시간을 1시간 뒤로 넣어 보시거나 ‘시간 모름’을 체크해 주세요.';
+      showErr(/[가-힣]/.test(m)&&m.length<140?m:'계산 중 문제가 생겼습니다. 생년월일과 시간을 다시 확인해 주세요.');
+    }
     finally{$('runBtn').disabled=false;}
   });
   function rerender(){ if(!last) return; try{ last=collect(); render(last);}catch(e){} }
