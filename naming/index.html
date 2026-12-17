@@ -209,6 +209,9 @@ footer .links a:hover{color:var(--gold)}
 .empty{margin:0;font-size:14px;color:var(--ink-2)}
 @media(max-width:420px){.dhead,.drow{grid-template-columns:1fr .5fr 1.1fr .9fr;font-size:12.5px;padding:10px 6px}}
 .seg input:focus-visible + span{outline:2px solid var(--gold-2);outline-offset:1px}
+.lock .price .was{font-family:var(--sans);font-size:13px;font-weight:600;color:rgba(242,239,231,.5);text-decoration:line-through;margin-right:6px;letter-spacing:0}
+.lock .price .deal-line{flex:0 0 100%;font-size:11.5px;font-weight:700;color:#e2c48c;letter-spacing:.01em}
+.lock .price .opt .was{font-size:12px;margin-right:3px}
 </style>
 </head>
 <body>
@@ -321,8 +324,9 @@ footer .links a:hover{color:var(--gold)}
       <li>이름은 물론 아호까지, 상세 감정서 PDF</li>
     </ul>
     <div class="price">
-      <span class="p"><b data-p="naming">59,000원</b><small>개명·작명</small></span>
-      <span class="opt">아호는 <b data-p="alias">29,000원</b></span>
+      <span class="p"><span class="was">77,000원</span><b data-p="naming">59,000원</b><small>개명·작명 · 정가 77,000원</small></span>
+      <span class="opt">아호는 <span class="was">38,000원</span> <b data-p="alias">29,000원</b></span>
+      <span class="deal-line">오픈 특가 · 2027.01.31까지 (정가는 특가보다 30% 높은 금액)</span>
     </div>
     <div class="cta">
       <a class="primary" href="https://fim.kr/#pricing">정식 개명 안내 보기</a>

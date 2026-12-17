@@ -60,9 +60,6 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 .fim-promo-links a.fim-promo-main{grid-column:1/-1;background:#c8ff2e;border-color:#c8ff2e;color:#14211A;font-weight:700}
 .fim-promo-fine{margin:10px 0 0}
 
-.fim-home{position:fixed;left:10px;top:calc(6px + env(safe-area-inset-top,0px));z-index:50;font:600 12px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--mut);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;opacity:.92}
-.fim-home:hover{opacity:1}
-
 /* ---------- FIM 상단 슬림 배너 · 완주 요약 (FIM_RUN 10차) ---------- */
 .fim-topbar{display:flex;align-items:center;gap:8px;height:40px;min-width:0;padding:0 12px;margin:-6px 0 -4px;border:1px solid #465A2B;border-radius:13px;background:linear-gradient(100deg,#1E2C17,#111A14 62%);color:#EAF5E1;text-decoration:none;font:800 12.5px/1 Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
 .fim-topbar:hover,.fim-topbar:active{border-color:var(--lime);background:linear-gradient(100deg,#24351B,#131E16 62%)}
@@ -94,6 +91,10 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 }
 @media(max-width:420px){.rs-links a{font-size:10px;padding:6px 2px}}
 @media(max-width:330px){.rs-links a{font-size:9px}}
+
+.fim-home{position:fixed;left:10px;top:calc(6px + env(safe-area-inset-top,0px));z-index:50;font:600 12px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--mut);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;opacity:.92}
+.fim-home:hover{opacity:1}
+main{padding-top:34px}
 </style>
 
 <style>
@@ -260,20 +261,18 @@ input[type=range]{accent-color:var(--lime)}
  .stats b{font-size:clamp(18px,5.5vw,22px)}
 }
 @media(max-width:330px){.stats b{font-size:17px}}
-/* FIM RUN 10차: 고정 '← fim.kr' 알약이 FIM RUN 로고를 가리지 않도록 본문 상단 여백 확보 */
-main{padding-top:38px}
 </style>
 
 </head>
 <body>
-<a class="fim-home" href="/">← fim.kr</a>
+<a class="fim-home" href="https://fim.kr/">← fim.kr</a>
 <main>
 <header class="app-head">
   <div class="brand"><span class="brand-mark">F</span><div><strong>FIM RUN</strong><small>RUN YOUR RHYTHM</small></div></div>
   <span class="live-pill"><i></i> READY</span>
 </header>
 
-<a class="fim-topbar" href="/saju/" aria-label="내 사주·이름·궁합·택일 무료 확인하기"><span class="ftb-bolt" aria-hidden="true">⚡</span><span class="ftb-txt"><b>내 사주·이름·궁합·택일</b> 무료 확인하기</span><span class="ftb-go" aria-hidden="true">→</span></a>
+<a class="fim-topbar" href="https://fim.kr/saju/" aria-label="내 사주·이름·궁합·택일 무료 확인하기"><span class="ftb-bolt" aria-hidden="true">⚡</span><span class="ftb-txt"><b>내 사주·이름·궁합·택일</b> 무료 확인하기</span><span class="ftb-go" aria-hidden="true">→</span></a>
 
 <section class="card">
 <div class="run-kicker"><span>LIVE SESSION</span><span class="run-dot" id="gpsBadge">● GPS 대기 중</span></div>
@@ -296,11 +295,11 @@ main{padding-top:38px}
   <div><small>시간</small><b id="rsTime">00:00</b></div>
   <div><small>평균 페이스</small><b id="rsPace">-</b><em>/km</em></div>
  </div>
- <a class="rs-cta" href="/saju/">FIM 무료 진단 바로가기 →</a>
+ <a class="rs-cta" href="https://fim.kr/saju/">FIM 무료 진단 바로가기 →</a>
  <div class="rs-links">
-  <a href="/saju/">사주 무료 진단</a>
-  <a href="/match/">이성·동업 궁합</a>
-  <a href="/pick/">개업·이사·출산택일</a>
+  <a href="https://fim.kr/saju/">사주 무료 진단</a>
+  <a href="https://fim.kr/match/">이성·동업 궁합</a>
+  <a href="https://fim.kr/pick/">개업·이사·출산택일</a>
  </div>
 </div>
 <label class="sw"><span>음성 안내 (500m마다)</span><input type="checkbox" id="vo"></label>
@@ -380,11 +379,11 @@ main{padding-top:38px}
 <h2 id="fimPromoTitle">내 사주 · 이름 · 궁합 · 택일 무료로 확인하기</h2>
 <p class="fim-promo-line">챗GPT 소설이 아닌 정량 명리 분석. 결제 없이 지금 바로 무료로 확인해 보세요.</p>
 <div class="fim-promo-links">
-<a class="fim-promo-main" href="/">fim.kr 홈</a>
-<a href="/saju/">사주 무료 진단</a>
-<a href="/naming/">이름·개명 진단</a>
-<a href="/match/">이성·동업 궁합</a>
-<a href="/pick/">개업·이사·출산택일</a>
+<a class="fim-promo-main" href="https://fim.kr/">fim.kr 홈</a>
+<a href="https://fim.kr/saju/">사주 무료 진단</a>
+<a href="https://fim.kr/naming/">이름·개명 진단</a>
+<a href="https://fim.kr/match/">이성·동업 궁합</a>
+<a href="https://fim.kr/pick/">개업·이사·출산택일</a>
 </div>
 <p class="hint fim-promo-fine">노래·메트로놈·기록은 이 기기에서만 쓰는 무료 기능입니다.</p>
 </section>

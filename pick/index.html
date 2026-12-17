@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FIM 택일 무료 안내 · 손없는 날 확인 | FIM</title>
-<meta name="description" content="계약·이사·개업·혼례 날짜를 고를 때 기간과 생년월일을 넣으면 손없는 날을 무료로 확인할 수 있습니다. 가장 좋은 날과 시간은 정식 택일에서 이어집니다.">
+<title>FIM PICK 무료 안내 · 손없는 날 + 출산(제왕절개) 3유형 | FIM</title>
+<meta name="description" content="계약·이사·개업·혼례 날짜를 고를 때 손없는 날을 무료로 확인하고, 출산(제왕절개)은 수술 가능 기간의 모든 날×시진을 안정·균형형 / 재물·사업형 / 학업·명예형 3유형으로 비교해 보세요. 가장 좋은 날과 정밀 판정은 정식 택일에서 이어집니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fim.kr/pick/">
 <style>:root{
@@ -209,6 +209,59 @@ footer .links a:hover{color:var(--gold)}
 .empty{margin:0;font-size:14px;color:var(--ink-2)}
 @media(max-width:420px){.dhead,.drow{grid-template-columns:1fr .5fr 1.1fr .9fr;font-size:12.5px;padding:10px 6px}}
 .seg input:focus-visible + span{outline:2px solid var(--gold-2);outline-offset:1px}
+.lock .price .was{font-family:var(--sans);font-size:13px;font-weight:600;color:rgba(242,239,231,.5);text-decoration:line-through;margin-right:6px;letter-spacing:0}
+.lock .price .deal-line{flex:0 0 100%;font-size:11.5px;font-weight:700;color:#e2c48c;letter-spacing:.01em}
+.lock .price .opt .was{font-size:12px;margin-right:3px}
+</style>
+<style>
+/* ── 출산(제왕절개) 3유형 — FIM PICK 공개판 ── */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1eee8;border-radius:14px;padding:5px;margin:0 0 18px}
+.modes label{position:relative;display:block}
+.modes input{position:absolute;opacity:0;width:1px;height:1px}
+.modes span{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:11px;font-size:13.5px;font-weight:700;color:#6c655c;text-align:center;padding:6px 8px;line-height:1.3;cursor:pointer}
+.modes input:checked+span{background:#fff;color:#1f1c17;box-shadow:0 1px 3px rgba(60,45,20,.12)}
+.modes input:focus-visible+span{outline:2px solid rgba(169,136,90,.45);outline-offset:2px}
+.tabpane[hidden]{display:none}
+.bt-legend{display:grid;gap:8px;margin:2px 0 0}
+.bt-legend .lg{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.bt-legend .lg b{flex:0 0 auto}
+.bt-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 0}
+.bt-sum div{background:#f7f4ee;border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px}
+.bt-sum b{display:block;font-size:17px;font-family:var(--serif);letter-spacing:-.02em}
+.bt-sum span{font-size:11.5px;color:var(--muted)}
+.bt-best{border:1px solid rgba(201,172,127,.55);background:linear-gradient(165deg,#fffdf7,#fdf8ec);border-radius:16px;padding:16px 16px 14px;margin:14px 0 0}
+.bt-best .k{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+.bt-best .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:6px 0 2px}
+.bt-best .when b{font-family:var(--serif);font-size:22px;letter-spacing:-.02em}
+.bt-best .when span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.bt-best .grade{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:#eef4ec;color:#4d6a4a;border:1px solid rgba(124,143,122,.35)}
+.bt-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}
+.bt-pillars .pc{background:#fff;border:1px solid var(--line-soft);border-radius:10px;padding:7px 4px;text-align:center}
+.bt-pillars .pc .lab{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.bt-pillars .pc .h{font-size:17px;font-weight:700;line-height:1.25}
+.bt-pillars .pc .k{font-size:10.5px;color:var(--muted)}
+.bt-why{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
+.bt-why li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.bt-why li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:2px;background:var(--gold-2)}
+.bt-types{display:grid;gap:10px;margin:14px 0 0}
+.bt-type{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#fff}
+.bt-type .th{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bt-type .th b{font-size:14.5px;font-family:var(--serif)}
+.bt-type .th small{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.bt-type .tp{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:13px;color:var(--ink-2)}
+.bt-type .tp b{font-size:14.5px}
+.bt-type .tp .g{font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px;background:#eef4ec;color:#4d6a4a}
+.bt-type .tp .cross{background:#fdf2dd;color:#8a5a12;border:1px solid rgba(201,172,127,.5)}
+.bt-type .r{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+.bt-warn{margin:12px 0 0;font-size:12px;line-height:1.65;color:#7a6a52;background:#fdf8ec;border:1px solid rgba(201,172,127,.4);border-radius:12px;padding:11px 13px}
+@media(min-width:700px){
+  .bt-sum{grid-template-columns:repeat(4,1fr)}
+  .bt-types{grid-template-columns:repeat(3,1fr)}
+  .modes{grid-template-columns:1fr 1fr}
+}
+.row.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row.two input{min-width:0}
+.bt-type .tp b{word-break:keep-all}
 </style>
 </head>
 <body>
@@ -220,11 +273,18 @@ footer .links a:hover{color:var(--gold)}
 <div class="wrap">
   <header class="hero">
     <div class="eyebrow">FIM PICK · 무료 안내</div>
-    <h1>날을 고르기 전에,<br>손없는 날부터.</h1>
-    <p>계약·이사·개업·혼례는 일마다 기준이 다릅니다. 먼저 기간 안의 손없는 날을 무료로 확인해 보세요.</p>
-    <div class="free-pill">무료 · 손없는 날 확인</div>
+    <h1>날을 고르기 전에,<br>그날의 결부터.</h1>
+    <p>계약·이사·개업·혼례는 일마다 기준이 다릅니다. 출산(제왕절개)은 날짜보다 <b>시진</b>이 더 중요합니다 — 같은 날이라도 시진이 바뀌면 아기 사주가 달라지기 때문입니다. 먼저 무료로 확인해 보세요.</p>
+    <div class="free-pill">무료 · 손없는 날 확인 + 출산 3유형 비교</div>
   </header>
 
+  <div class="modes" role="radiogroup" aria-label="무엇을 고르시나요">
+    <label><input type="radio" name="mode" value="daily" checked><span>계약 · 이사 · 개업 · 혼례</span></label>
+    <label><input type="radio" name="mode" value="birth"><span>출산(제왕절개) 3유형</span></label>
+  </div>
+
+  <!-- ── 일반 택일 ── -->
+  <div class="tabpane" id="paneDaily">
   <section class="card">
     <h2>무엇을 하실 건가요</h2>
     <p class="lead">목적과 기간, 생년월일을 넣으면 그 기간의 손없는 날을 알려 드립니다.</p>
@@ -275,25 +335,89 @@ footer .links a:hover{color:var(--gold)}
       <div class="days" id="days"></div>
       <p class="note">표시된 날은 전통 기준의 참고 정보입니다. 같은 손없는 날이라도 사람마다 맞는 날이 달라서, 내 사주에 가장 좋은 날과 시간은 용신을 다시 세워 고르는 정식 택일에서 정합니다.</p>
     </section>
+  </div>
+  </div>
 
-    <section class="lock" aria-labelledby="lock1">
-      <div class="k">FIM PICK · 정식 택일</div>
-      <h3 id="lock1">가장 좋은 날과 시간은 여기서부터입니다</h3>
-      <p>무료 안내는 손없는 날까지입니다. 정식 택일은 계약·이사·개업·혼례마다 기준을 다시 세워, 그 기간에서 가장 좋은 날과 시간을 이유와 함께 골라 드립니다.</p>
-      <ul class="teaser-list">
-        <li>목적에 맞춰 다시 세운 4단계 용신 기준</li>
-        <li>최적 길일 Top 5와 추천 시간대</li>
-        <li>왜 그날이 좋은지, 피해야 할 날과 그 이유</li>
-        <li>손없는 날 대조와 절입·충일 확인</li>
-        <li>택일 리포트(PDF)</li>
-      </ul>
-      <div class="price"><span class="p"><b data-p="pick">24,000원</b><small>택일 리포트</small></span></div>
-      <div class="cta">
-        <a class="primary" href="https://fim.kr/#pricing">정식 택일 안내 보기</a>
-        <a class="secondary" href="mailto:hello@fim.kr?subject=FIM%20%ED%83%9D%EC%9D%BC%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%EB%AC%B8%EC%9D%98">문의 hello@fim.kr</a>
+  <!-- ── 출산(제왕절개) ── -->
+  <div class="tabpane" id="paneBirth" hidden>
+  <section class="card">
+    <h2>출산(제왕절개) 택일</h2>
+    <p class="lead">수술 가능 기간과 시간대를 넣으면, 그 안의 모든 날 × 시진을 계산해 <b>안정·균형형 / 재물·사업형 / 학업·명예형</b> 세 방향으로 비교해 드립니다.</p>
+    <form id="birthForm" novalidate>
+      <div class="field">
+        <label>수술 가능 기간 <small class="hint" style="display:inline;margin-left:6px">최대 31일</small></label>
+        <div class="row two">
+          <input id="bFrom" type="date" min="1912-01-01" max="2050-12-31" required>
+          <input id="bTo" type="date" min="1912-01-01" max="2050-12-31" required>
+        </div>
       </div>
+      <div class="field">
+        <label>수술 가능 시간대</label>
+        <div class="row two">
+          <input id="bHourFrom" type="time" step="60" value="08:00" required>
+          <input id="bHourTo" type="time" step="60" value="17:00" required>
+        </div>
+        <div class="hint">병원에서 수술이 가능한 시간만 넣으세요. 그 안의 시진만 계산합니다.</div>
+      </div>
+      <div class="field">
+        <label>아기 성별</label>
+        <div class="seg" role="radiogroup" aria-label="아기 성별">
+          <label><input type="radio" name="bGender" value="M" checked><span>남아</span></label>
+          <label><input type="radio" name="bGender" value="F"><span>여아</span></label>
+        </div>
+        <div class="hint">성별은 초년 대운의 순행·역행을 정하는 데 쓰입니다(정밀 판정은 정식 리포트).</div>
+      </div>
+      <button class="btn" type="submit" id="bRunBtn">무료로 3유형 비교하기</button>
+      <div class="err" id="bErr" role="alert"></div>
+    </form>
+
+    <div class="bt-legend">
+      <div class="lg"><b>⚖️ 안정·균형형</b><span>오행이 한쪽으로 쏠리지 않고 상생 흐름이 끊기지 않는 구조</span></div>
+      <div class="lg"><b>💰 재물·사업형</b><span>재능(식상)과 결실(재성)이 살아 있고 식상생재로 이어지는 구조</span></div>
+      <div class="lg"><b>🎓 학업·명예형</b><span>책임(관성)과 학문(인성)이 살아 있고 관인상생으로 이어지는 구조</span></div>
+    </div>
+  </section>
+
+  <div id="bOut" aria-live="polite" hidden>
+    <section class="card">
+      <div class="panel-head"><h2 id="bSumTitle">이 기간의 무료 비교</h2><span class="mini">무료 안내</span></div>
+      <p class="sumline" id="bSumLine"></p>
+      <div class="bt-sum" id="bStats"></div>
+      <div class="bt-best" id="bBest"></div>
+      <p class="bt-warn" id="bWarn"></p>
+    </section>
+
+    <section class="card">
+      <div class="panel-head"><h2>3유형 비교</h2><span class="mini">무료</span></div>
+      <p class="note" style="margin-top:0">같은 후보를 세 관점으로 각각 채점한 결과입니다. 부모가 원하는 방향을 보고 고르시면 됩니다.</p>
+      <div class="bt-types" id="bTypes"></div>
+      <p class="note">무료 비교는 <b>오행 구성·상생 흐름·십성 구조·형충파해</b>까지만 봅니다. 조후 구응(계절이 요구하는 오행), 용신 무충·무손상, 초·중년 대운 흐름, 절입 정밀 판정은 정식 리포트에서 더해집니다.</p>
     </section>
   </div>
+  </div>
+
+  <section class="lock" aria-labelledby="lock1">
+    <div class="k">FIM PICK · 정식 택일</div>
+    <h3 id="lock1">가장 좋은 날과 시간은 여기서부터입니다</h3>
+    <p>무료 안내는 손없는 날과 3유형 1순위까지입니다. 정식 택일은 목적마다 기준을 다시 세우고, 출산은 모든 후보를 유형별 1~2순위까지 펼쳐 이유와 함께 정리합니다.</p>
+    <ul class="teaser-list">
+      <li>목적에 맞춰 다시 세운 4단계 용신 기준 (계약·이사·개업·혼례)</li>
+      <li>출산(제왕절개) — 유형별 1~2순위 전체 카드와 차순위, 복합 적격 표시</li>
+      <li>피해야 할 일시와 그 이유 (삼형·충·극단 편고·절입 경계·공통 필수 미충족)</li>
+      <li>날짜별 요약 달력 — 날마다 가장 좋은 시진과 점수</li>
+      <li>조후 구응·용신 무충·초중년 대운 반영, 부모 원국과의 조화</li>
+      <li>택일 리포트(A4 PDF)</li>
+    </ul>
+    <div class="price">
+      <span class="p"><span class="was">79,000원</span><b data-p="birth">59,000원</b><small>출산 택일 · 정가 79,000원</small></span>
+      <span class="opt">일반 택일 <span class="was">31,000원</span> <b data-p="pick">24,000원</b> · 출산+신생아 작명 세트 <span class="was">138,000원</span> <b data-p="set">99,000원</b></span>
+      <span class="deal-line">오픈 특가 · 2027.01.31까지 (정가는 특가보다 30% 높은 금액)</span>
+    </div>
+    <div class="cta">
+      <a class="primary" href="https://fim.kr/#pricing">정식 택일 안내 보기</a>
+      <a class="secondary" href="mailto:hello@fim.kr?subject=FIM%20%ED%83%9D%EC%9D%BC%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%EB%AC%B8%EC%9D%98">문의 hello@fim.kr</a>
+    </div>
+  </section>
 
   <nav class="next" aria-label="이어서 보기">
     <a href="/saju/">내 사주부터 보기 <span>FIM SAJU →</span></a>
@@ -3341,7 +3465,7 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
 <script>
 (function(){
   'use strict';
-  var PRICE={pick:'24,000원'};
+  var PRICE={pick:'24,000원',birth:'59,000원',set:'99,000원'};
   document.querySelectorAll('[data-p]').forEach(function(el){var v=PRICE[el.getAttribute('data-p')];if(v)el.textContent=v;});
 
   var STEM_HAN={갑:'甲',을:'乙',병:'丙',정:'丁',무:'戊',기:'己',경:'庚',신:'辛',임:'壬',계:'癸'};
@@ -3358,7 +3482,8 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
   var errBox=$('err'),out=$('out');
   function showErr(m){errBox.textContent=m;errBox.classList.add('on');}
   function hideErr(){errBox.textContent='';errBox.classList.remove('on');}
-  function han(ch){return STEM_HAN[ch]||BR_HAN[ch]||STEM_READ[ch]||BR_READ[ch]||ch;}
+  function hanStem(ch){return STEM_HAN[ch]||STEM_READ[ch]||ch;}
+  function hanBranch(ch){return BR_HAN[ch]||BR_READ[ch]||ch;}
   function read(ch){return STEM_READ[ch]||BR_READ[ch]||ch;}
   function pad(n){return String(n).padStart(2,'0');}
   function dstr(dt){return dt.getUTCFullYear()+'-'+pad(dt.getUTCMonth()+1)+'-'+pad(dt.getUTCDate());}
@@ -3392,13 +3517,24 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
     return {y:ly,m:lm,d:ld,isLeap:isLeap};
   }
 
-  // 기본 기간: 오늘부터 29일
+  /* 기본 기간: 오늘부터 29일 */
   (function initDates(){
     var now=new Date();
     var today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
     $('fromDate').value=today;
     $('toDate').value=addDays(today,29);
+    $('bFrom').value=today;
+    $('bTo').value=addDays(today,20);
   })();
+
+  /* 모드 전환 */
+  document.querySelectorAll('input[name=mode]').forEach(function(r){
+    r.addEventListener('change',function(){
+      var v=document.querySelector('input[name=mode]:checked').value;
+      $('paneDaily').hidden=(v!=='daily');
+      $('paneBirth').hidden=(v!=='birth');
+    });
+  });
 
   document.querySelectorAll('input[name=purpose]').forEach(function(r){
     r.addEventListener('change',function(){
@@ -3465,11 +3601,321 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
       html='<div class="dhead"><span>날짜</span><span>요일</span><span>일진</span><span>음력</span></div>';
       sons.forEach(function(x){
         html+='<div class="drow"><span class="ddate">'+x.date.slice(5).replace('-','.')+'</span><span class="dwd">'+x.weekday+'</span>'+
-          '<span class="dganji"><b class="el-'+(SE[x.stem]||'')+'">'+han(x.stem)+'</b><b class="el-'+(BM[x.branch]||'')+'">'+han(x.branch)+'</b> <small>'+read(x.stem)+read(x.branch)+'</small></span>'+
+          '<span class="dganji"><b class="el-'+(SE[x.stem]||'')+'">'+hanStem(x.stem)+'</b><b class="el-'+(BM[x.branch]||'')+'">'+hanBranch(x.branch)+'</b> <small>'+read(x.stem)+read(x.branch)+'</small></span>'+
           '<span class="dlunar">'+(x.lunar?('음 '+x.lunar.m+'/'+x.lunar.d+(x.lunar.isLeap?'(윤)':'')):'—')+'</span></div>';
       });
     }
     $('days').innerHTML=html;
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     출산(제왕절개) — 무료 3유형 비교
+     · 계산: 만세력(절입) + 오행 구성 + 상생 흐름 + 십성 구조 + 형충파해
+     · 유료(정식 리포트): 조후 구응·용신 무충·초중년 대운·절입 정밀·부모 원국 조화·전체 순위·PDF
+     ═══════════════════════════════════════════════════════ */
+  var EL_ORDER=['목','화','토','금','수'];
+  var HOURS=[
+    {b:'자',label:'子시',s:0,e:60},{b:'축',label:'丑시',s:60,e:180},{b:'인',label:'寅시',s:180,e:300},
+    {b:'묘',label:'卯시',s:300,e:420},{b:'진',label:'辰시',s:420,e:540},{b:'사',label:'巳시',s:540,e:660},
+    {b:'오',label:'午시',s:660,e:780},{b:'미',label:'未시',s:780,e:900},{b:'신',label:'申시',s:900,e:1020},
+    {b:'유',label:'酉시',s:1020,e:1140},{b:'술',label:'戌시',s:1140,e:1260},{b:'해',label:'亥시',s:1260,e:1380}
+  ];
+  var TYPES=[
+    {key:'balance',icon:'⚖️',name:'안정 · 균형형',sub:'중화 · 유통'} ,
+    {key:'wealth',icon:'💰',name:'재물 · 사업형',sub:'식상생재'},
+    {key:'study',icon:'🎓',name:'학업 · 명예형',sub:'관인상생'}
+  ];
+
+  function elOf(ch){return SE[ch]||BM[ch]||'';}
+  function countEls(pillars){
+    var c={목:0,화:0,토:0,금:0,수:0};
+    pillars.forEach(function(p){ if(p&&p[0]&&SE[p[0]])c[SE[p[0]]]++; if(p&&p[1]&&BM[p[1]])c[BM[p[1]]]++; });
+    return c;
+  }
+  function isYang(ch){
+    var si=STEMS.indexOf(ch); if(si>=0) return si%2===0;
+    var bi=BRANCHES.indexOf(ch); if(bi>=0) return bi%2===0;
+    return true;
+  }
+  function tenGod(dayStem,ch){
+    var de=SE[dayStem], oe=elOf(ch); if(!de||!oe) return null;
+    var diff=isYang(dayStem)!==isYang(ch);
+    if(de===oe) return {kind:'비겁',name:diff?'겁재':'비견'};
+    if(LEAK[de]===oe) return {kind:'식상',name:diff?'상관':'식신'};
+    if(CONTROL[de]===oe) return {kind:'재성',name:diff?'정재':'편재'};
+    if(CONTROLLED_BY[de]===oe) return {kind:'관성',name:diff?'정관':'편관'};
+    if(GEN[de]===oe) return {kind:'인성',name:diff?'정인':'편인'};
+    return null;
+  }
+  var STEM_W=[1.0,1.0,1.0,1.0], BR_W=[0.8,1.6,0.8,0.8];
+  function dayStrength(pillars){
+    var c={목:0,화:0,토:0,금:0,수:0}, tot=0;
+    pillars.forEach(function(p,i){
+      if(p&&p[0]&&SE[p[0]]){c[SE[p[0]]]+=STEM_W[i]; tot+=STEM_W[i];}
+      if(p&&p[1]&&BM[p[1]]){c[BM[p[1]]]+=BR_W[i]; tot+=BR_W[i];}
+    });
+    var de=SE[pillars[2][0]];
+    var own=(c[de]||0)+((GEN[de]&&c[GEN[de]])||0);
+    return tot>0?Math.round(own/tot*100):50;
+  }
+  function kinds(pillars){
+    var ds=pillars[2][0], out={식상:[],재성:[],관성:[],인성:[],비겁:[]};
+    pillars.forEach(function(p,i){
+      [0,1].forEach(function(k){
+        var ch=p[k]; if(!ch) return;
+        var tg=tenGod(ds,ch); if(!tg) return;
+        var rec={i:i,pos:(k===0?'stem':'branch'),ch:ch};
+        if(out[tg.kind]) out[tg.kind].push(rec);
+      });
+    });
+    return out;
+  }
+  function clamp(n){return Math.max(0,Math.min(100,Math.round(n)));}
+
+  function scoreTypes(pillars){
+    var counts=countEls(pillars), strength=dayStrength(pillars), k=kinds(pillars);
+    var rel=relations(pillars);
+    var present=EL_ORDER.filter(function(e){return counts[e]>0;}).length;
+    var mx=Math.max.apply(null,EL_ORDER.map(function(e){return counts[e];}));
+    var mn=Math.min.apply(null,EL_ORDER.map(function(e){return counts[e];}));
+    var spread=mx-mn;
+    /* 상생 순환 — 목→화→토→금→수 고리에서 이어진 최장 구간 */
+    var best=0;
+    for(var st=0;st<5;st++){
+      var run=0;
+      for(var j=0;j<5;j++){ if(counts[EL_ORDER[(st+j)%5]]>0) run++; else break; }
+      best=Math.max(best,run);
+    }
+    var stemsOf=function(arr){return arr.filter(function(x){return x.pos==='stem';});};
+    var hasAdj=function(a,b){
+      for(var i=0;i<a.length;i++) for(var j=0;j<b.length;j++) if(Math.abs(a[i].i-b[j].i)===1) return true;
+      return false;
+    };
+    var clean=rel.clash.length===0&&rel.hyeong.length===0&&rel.triple.length===0;
+    var soft=rel.pahe.length;
+
+    /* ① 안정·균형형 — 오구전 · 상생 · 편중 · 중화 · 관계 */
+    var bWhy=[];
+    var bal=0;
+    bal += present===5?18:(present===4?9:2);
+    if(present===5) bWhy.push('오행 오구전(五氣俱全) — 다섯 오행이 모두 있습니다');
+    bal += Math.round(best/5*18);
+    if(best>=4) bWhy.push('상생 순환 '+best+'/5 — 기운이 끊기지 않고 이어집니다');
+    bal += Math.max(0,18-spread*4);
+    if(spread<=2) bWhy.push('편중 없음 — 최다·최소 오행 차 '+spread);
+    bal += Math.max(0,Math.round(24-Math.abs(strength-50)*0.8));
+    if(strength>=42&&strength<=58) bWhy.push('일간 세력 중화 — '+strength+'%');
+    bal += clean?16:(soft?8:0);
+    if(clean) bWhy.push('형·충·파·해 없이 깨끗한 배열');
+    bal += Math.min(6,rel.hap.length*2);
+
+    /* ② 재물·사업형 — 식상 · 재성 · 투간 · 인접 · 감당 */
+    var wWhy=[], w=0;
+    var sik=k['식상'].length, jae=k['재성'].length;
+    w += Math.min(24,sik*12);
+    if(sik) wWhy.push('식상 '+sik+'자 — 재능·추진력이 살아 있습니다');
+    w += Math.min(24,jae*12);
+    if(jae) wWhy.push('재성 '+jae+'자 — 결실·재물이 살아 있습니다');
+    if(stemsOf(k['식상']).length){w+=8;wWhy.push('식상 투간 — 천간에 드러나 작동합니다');}
+    if(stemsOf(k['재성']).length){w+=8;wWhy.push('재성 투간 — 천간에 드러나 작동합니다');}
+    if(hasAdj(k['식상'],k['재성'])){w+=12;wWhy.push('식상 → 재성 인접 — 버는 흐름이 이어집니다');}
+    w += Math.max(0,Math.min(12,Math.round((strength-30)*0.6)));
+    if(strength>=50) wWhy.push('재를 감당하는 일간 — '+strength+'%');
+    w += clean?8:0;
+    w += Math.min(4,rel.hap.length*2);
+
+    /* ③ 학업·명예형 — 관성 · 인성 · 투간 · 인접 · 상생 */
+    var sWhy=[], st2=0;
+    var gwan=k['관성'].length, in_=k['인성'].length;
+    st2 += Math.min(24,gwan*12);
+    if(gwan) sWhy.push('관성 '+gwan+'자 — 책임·자리가 살아 있습니다');
+    st2 += Math.min(24,in_*12);
+    if(in_) sWhy.push('인성 '+in_+'자 — 학문·지혜가 살아 있습니다');
+    if(stemsOf(k['관성']).length){st2+=8;sWhy.push('관성 투간 — 천간에 드러나 작동합니다');}
+    if(stemsOf(k['인성']).length){st2+=8;sWhy.push('인성 투간 — 천간에 드러나 작동합니다');}
+    if(hasAdj(k['관성'],k['인성'])){st2+=12;sWhy.push('관성 → 인성 인접 — 배움과 자리가 이어집니다');}
+    st2 += strength<=55?Math.max(0,Math.round(10-(55-strength)*0.25)):2;
+    if(strength<=55) sWhy.push('인성이 일간을 받쳐 주는 세력 — '+strength+'%');
+    st2 += clean?8:0;
+    st2 += Math.min(4,rel.hap.length*2);
+
+    var out={};
+    out.balance={score:clamp(bal),why:bWhy.slice(0,4)};
+    out.wealth={score:clamp(w),why:wWhy.slice(0,4)};
+    out.study={score:clamp(st2),why:sWhy.slice(0,4)};
+    out.__best=TYPES.map(function(t){return t.key;}).reduce(function(a,b){return out[a].score>=out[b].score?a:b;},'balance');
+    out.__counts=counts; out.__strength=strength;
+    return out;
+  }
+
+  function pillarsAt(y,m,d,hh,mm){
+    var yp=yearPillarAtKST(y,m,d,hh,mm);
+    var mb=monthBranch(y,m,d,hh,mm);
+    var ms=monthStem(yp[0],mb);
+    var dp=dayPillarAtKST(y,m,d,hh,mm);
+    var hb=hourBranch(hh);
+    var hs=hourStem(dp[0],hb);
+    return [[yp[0],yp[1]],[ms,mb],[dp[0],dp[1]],[hs,hb]];
+  }
+  function minuteToHM(t){var v=((Math.round(t)%1440)+1440)%1440;return [Math.floor(v/60),v%60];}
+  function addMinutes(dateStr,minutes){
+    var p=parse(dateStr), dt=new Date(Date.UTC(p.y,p.m-1,p.d,0,0)+minutes*60000);
+    return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),h:dt.getUTCHours(),mi:dt.getUTCMinutes()};
+  }
+  function jieNear(y,m,d,hh,mm){
+    var t=hh*60+mm;
+    var a=minuteToHM(t-45), b=minuteToHM(t+45);
+    var b0=monthBranch(y,m,d,a[0],a[1]);
+    var b1=monthBranch(y,m,d,b[0],b[1]);
+    return b0!==b1;
+  }
+  function relations(pillars){
+    var br=pillars.map(function(p){return p[1];});
+    var clash=[], hap=[], hyeong=[], pahe=[];
+    for(var i=0;i<4;i++){
+      for(var j=i+1;j<4;j++){
+        var r=relationBetweenBranches(br[i],br[j]);
+        if(!r) continue;
+        var lbl=(i+1)+'-'+(j+1)+' '+r.type;
+        if(r.type==='충') clash.push({i:i,j:j,label:'충'});
+        else if(r.type==='합'||r.type==='반합') hap.push(lbl);
+        else if(r.type==='형') hyeong.push(lbl);
+        else pahe.push(lbl);
+      }
+    }
+    var tri=tripleRelations(br).filter(function(t){return t.type==='형';});
+    return {clash:clash,hap:hap,hyeong:hyeong,pahe:pahe,triple:tri};
+  }
+
+  function computeBirth(opts){
+    var start=opts.startDate, end=opts.endDate;
+    var n=diffDays(start,end)+1;
+    if(n<1) throw new Error('종료일이 시작일보다 빠릅니다.');
+    if(n>31) throw new Error('출산 택일 무료 비교는 한 번에 최대 31일까지입니다.');
+    var fromMin=opts.fromMin, toMin=opts.toMin;
+    if(toMin<=fromMin) throw new Error('수술 종료 시각이 시작 시각보다 늦어야 합니다.');
+    var hours=HOURS.filter(function(h){ return Math.min(h.e,toMin)>Math.max(h.s,fromMin); });
+    if(!hours.length) throw new Error('수술 가능 시간대에 계산할 수 있는 시진이 없습니다.');
+
+    var cand=[], avoid=[], combos=0;
+    for(var i=0;i<n;i++){
+      var date=addDays(start,i), p=parse(date);
+      hours.forEach(function(h){
+        combos++;
+        var s=Math.max(h.s,fromMin), e=Math.min(h.e,toMin);
+        if(e-s<60) return;              /* 수술 창이 1시간 미만이면 뺀다 */
+        var rep=Math.floor((s+e)/2);    /* 시진 안에서 가운데 시각으로 판정 */
+        var hm=minuteToHM(rep);
+        var pil;
+        try{ pil=pillarsAt(p.y,p.m,p.d,hm[0],hm[1]); }catch(e2){ return; }
+        var counts=countEls(pil);
+        var missing=EL_ORDER.filter(function(el){return !counts[el];}).length;
+        var extreme=EL_ORDER.some(function(el){return counts[el]>=5;});
+        var rel=relations(pil);
+        var jie=jieNear(p.y,p.m,p.d,hm[0],hm[1]);
+        var bad=[];
+        if(rel.triple.length) bad.push('삼형 완성');
+        if(rel.clash.some(function(c){return c.i===1&&c.j===2;})) bad.push('월지·일지 충');
+        if(rel.clash.some(function(c){return c.i===2&&c.j===3;})) bad.push('일지·시지 충');
+        if(missing>=3) bad.push('오행 '+missing+'개 결핍');
+        if(extreme) bad.push('한 오행 5자 이상 편고');
+        if(jie) bad.push('절입 경계 60분 이내');
+        var item={
+          date:date, weekday:weekday(date), branch:h.b, hourLabel:h.label,
+          time:pad(hm[0])+':'+pad(hm[1]), pillars:pil, counts:counts, bad:bad,
+          rel:rel, strength:dayStrength(pil)
+        };
+        if(bad.length){ avoid.push(item); return; }
+        var t=scoreTypes(pil);
+        item.scores={balance:t.balance.score,wealth:t.wealth.score,study:t.study.score};
+        item.why={balance:t.balance.why,wealth:t.wealth.why,study:t.study.why};
+        item.bestType=t.__best;
+        item.overall=Math.max(item.scores.balance,item.scores.wealth,item.scores.study);
+        cand.push(item);
+      });
+    }
+
+    cand.sort(function(a,b){ return b.overall-a.overall || a.date.localeCompare(b.date) || a.time.localeCompare(b.time); });
+    var tops={}, wins={};
+    TYPES.forEach(function(t){
+      var list=cand.slice().sort(function(a,b){
+        return b.scores[t.key]-a.scores[t.key] || b.overall-a.overall || a.date.localeCompare(b.date) || a.time.localeCompare(b.time);
+      });
+      var seen={}, out=[];
+      list.forEach(function(c){ if(seen[c.date]) return; seen[c.date]=1; out.push(c); });
+      tops[t.key]=out.slice(0,2);
+      if(out[0]){ var k=out[0].date+'|'+out[0].time; wins[k]=(wins[k]||0)+1; }
+    });
+
+    return {
+      startDate:start,endDate:end,dayCount:n,combos:combos,
+      hours:hours,avoided:avoid.length,candidates:cand.length,
+      overall:cand.slice(0,3), tops:tops, wins:wins,
+      best:cand[0]||null
+    };
+  }
+
+  function pillarsHtml(pil){
+    var labels=['년','월','일','시'];
+    return '<div class="bt-pillars">'+pil.map(function(p,i){
+      return '<div class="pc"><div class="lab">'+labels[i]+'</div>'+
+        '<div class="h el-'+(SE[p[0]]||'')+'">'+hanStem(p[0])+'</div><div class="k">'+read(p[0])+'</div>'+
+        '<div class="h el-'+(BM[p[1]]||'')+'">'+hanBranch(p[1])+'</div><div class="k">'+read(p[1])+'</div></div>';
+    }).join('')+'</div>';
+  }
+  function typeName(key){ var t=TYPES.filter(function(x){return x.key===key;})[0]; return t?t.name:''; }
+
+  var bLast=null;
+  $('birthForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var box=$('bErr'); box.textContent=''; box.classList.remove('on');
+    $('bRunBtn').disabled=true;
+    try{
+      var from=$('bFrom').value,to=$('bTo').value;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)) throw new Error('수술 가능 기간의 시작일과 종료일을 선택해 주세요.');
+      var hm=function(v){var q=String(v||'').split(':');return (Number(q[0])||0)*60+(Number(q[1])||0);};
+      if(!$('bHourFrom').value||!$('bHourTo').value) throw new Error('수술 가능 시간대를 넣어 주세요.');
+      bLast=computeBirth({startDate:from,endDate:to,fromMin:hm($('bHourFrom').value),toMin:hm($('bHourTo').value)});
+      renderBirth(bLast);
+      $('bOut').hidden=false;
+      $('bOut').scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(e){
+      box.textContent=e.message||'계산 중 문제가 생겼습니다.'; box.classList.add('on');
+    }finally{ $('bRunBtn').disabled=false; }
+  });
+
+  function renderBirth(res){
+    $('bSumTitle').textContent=res.startDate+' ~ '+res.endDate+' · 출산(제왕절개) 무료 비교';
+    $('bSumLine').textContent='이 기간 '+res.dayCount+'일 × 수술 가능 시진('+res.hours.map(function(h){return h.label;}).join('·')+') = '+res.combos+'개 조합을 계산했습니다. 그중 하드 제외 '+res.avoided+'건을 빼고 '+res.candidates+'개 후보를 세 유형으로 채점했습니다.';
+
+    var crossKeys={};
+    TYPES.forEach(function(t){ var o=(res.tops[t.key]||[])[0]; if(o&&(res.wins[o.date+'|'+o.time]||0)>1) crossKeys[o.date+'|'+o.time]=1; });
+    var crossCount=Object.keys(crossKeys).length;
+    $('bStats').innerHTML=
+      '<div><b>'+res.combos+'</b><span>일×시진 조합</span></div>'+
+      '<div><b>'+res.candidates+'</b><span>검토 후보</span></div>'+
+      '<div><b>'+res.avoided+'</b><span>피해야 할 일시</span></div>'+
+      '<div><b>'+crossCount+'</b><span>복합 적격 일시</span></div>';
+
+    if(!res.best){
+      $('bBest').innerHTML='<div class="k">종합</div><p style="margin:6px 0 0">조건에 맞는 일시가 없습니다. 기간이나 수술 가능 시간대를 넓혀 보세요.</p>';
+    }else{
+      var b=res.best;
+      $('bBest').innerHTML='<div class="k">종합 1순위 — '+typeName(b.bestType)+' 기준</div>'+
+        '<div class="when"><b>'+b.date+' ('+b.weekday+')</b><span>'+b.hourLabel+' '+b.time+'</span><span class="grade">후보 '+res.candidates+'개 중 1순위</span></div>'+
+        pillarsHtml(b.pillars)+
+        '<ul class="bt-why">'+b.why[b.bestType].map(function(w){return '<li>'+w+'</li>';}).join('')+'</ul>';
+    }
+    $('bWarn').innerHTML='무료 비교는 점수를 숫자로 공개하지 않습니다. 유형별 1~2순위 전체와 피해야 할 일시 목록, 날짜별 달력은 정식 리포트에서 확인하실 수 있습니다.';
+
+    $('bTypes').innerHTML=TYPES.map(function(t){
+      var one=(res.tops[t.key]||[])[0];
+      if(!one) return '<div class="bt-type"><div class="th"><b>'+t.icon+' '+t.name+'</b><small>'+t.sub+'</small></div><p class="r">이 기간에 해당 유형 후보가 없습니다.</p></div>';
+      var cross=(res.wins[one.date+one.time]||0)>1;
+      return '<div class="bt-type"><div class="th"><b>'+t.icon+' '+t.name+'</b><small>'+t.sub+'</small></div>'+
+        '<div class="tp"><b>'+one.date+' ('+one.weekday+')</b><span>'+one.hourLabel+' '+one.time+'</span><span class="g">1순위</span>'+(cross?'<span class="g cross">복합 적격</span>':'')+'</div>'+
+        '<p class="r">'+((one.why[t.key]||[])[0]||'')+(one.why[t.key]&&one.why[t.key][1]?' · '+one.why[t.key][1]:'')+'</p></div>';
+    }).join('');
   }
 })();
 </script>
