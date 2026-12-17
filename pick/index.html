@@ -3527,12 +3527,19 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
     $('bTo').value=addDays(today,20);
   })();
 
+  /* #birth 로 들어오면 출산 탭부터 */
+  function applyMode(v){
+    $('paneDaily').hidden=(v!=='daily');
+    $('paneBirth').hidden=(v!=='birth');
+  }
+  (function initMode(){
+    if(location.hash==='#birth'){ var rb=document.querySelector('input[name=mode][value=birth]'); if(rb){ rb.checked=true; applyMode('birth'); } }
+  })();
+
   /* 모드 전환 */
   document.querySelectorAll('input[name=mode]').forEach(function(r){
     r.addEventListener('change',function(){
-      var v=document.querySelector('input[name=mode]:checked').value;
-      $('paneDaily').hidden=(v!=='daily');
-      $('paneBirth').hidden=(v!=='birth');
+      applyMode(document.querySelector('input[name=mode]:checked').value);
     });
   });
 
