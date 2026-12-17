@@ -62,7 +62,6 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 
 .fim-home{position:fixed;left:10px;top:calc(6px + env(safe-area-inset-top,0px));z-index:50;font:600 12px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--mut);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;opacity:.92}
 .fim-home:hover{opacity:1}
-main{padding-top:34px}
 
 /* ---------- FIM 상단 슬림 배너 · 완주 요약 (FIM_RUN 10차) ---------- */
 .fim-topbar{display:flex;align-items:center;gap:8px;height:40px;min-width:0;padding:0 12px;margin:-6px 0 -4px;border:1px solid #465A2B;border-radius:13px;background:linear-gradient(100deg,#1E2C17,#111A14 62%);color:#EAF5E1;text-decoration:none;font:800 12.5px/1 Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
@@ -258,6 +257,8 @@ input[type=range]{accent-color:var(--lime)}
  .stats b{font-size:clamp(18px,5.5vw,22px)}
 }
 @media(max-width:330px){.stats b{font-size:17px}}
+/* FIM RUN 10차: 고정 '← fim.kr' 알약이 FIM RUN 로고를 가리지 않도록 본문 상단 여백 확보 */
+main{padding-top:38px}
 </style>
 
 </head>
@@ -269,7 +270,7 @@ input[type=range]{accent-color:var(--lime)}
   <span class="live-pill"><i></i> READY</span>
 </header>
 
-<a class="fim-topbar" href="https://fim.kr/saju/" aria-label="FIM 사주 무료로 보기"><span class="ftb-bolt" aria-hidden="true">⚡</span><span class="ftb-txt"><b>뛰는 것도 개운입니다</b> · 내 사주 무료로 보기</span><span class="ftb-go" aria-hidden="true">→</span></a>
+<a class="fim-topbar" href="/saju/" aria-label="FIM 사주 무료로 보기"><span class="ftb-bolt" aria-hidden="true">⚡</span><span class="ftb-txt"><b>뛰는 것도 개운입니다</b> · 내 사주 무료로 보기</span><span class="ftb-go" aria-hidden="true">→</span></a>
 
 <section class="card">
 <div class="run-kicker"><span>LIVE SESSION</span><span class="run-dot" id="gpsBadge">● GPS 대기 중</span></div>
@@ -292,11 +293,11 @@ input[type=range]{accent-color:var(--lime)}
   <div><small>시간</small><b id="rsTime">00:00</b></div>
   <div><small>평균 페이스</small><b id="rsPace">-</b><em>/km</em></div>
  </div>
- <a class="rs-cta" href="https://fim.kr/saju/">FIM 무료 진단 바로가기 →</a>
+ <a class="rs-cta" href="/saju/">FIM 무료 진단 바로가기 →</a>
  <div class="rs-links">
-  <a href="https://fim.kr/saju/">사주 무료 진단</a>
-  <a href="https://fim.kr/match/">이성·동업 궁합</a>
-  <a href="https://fim.kr/pick/">이사·사업·택일</a>
+  <a href="/saju/">사주 무료 진단</a>
+  <a href="/match/">이성·동업 궁합</a>
+  <a href="/pick/">이사·사업·택일</a>
  </div>
 </div>
 <label class="sw"><span>음성 안내 (500m마다)</span><input type="checkbox" id="vo"></label>
@@ -376,11 +377,11 @@ input[type=range]{accent-color:var(--lime)}
 <h2 id="fimPromoTitle">FIM — 뛰는 것도 개운입니다</h2>
 <p class="fim-promo-line">원국을 넘어 운의 흐름까지. 사주·이름·궁합·택일을 같은 계산으로 봅니다. 무료 진단은 결제 없이 먼저 볼 수 있습니다.</p>
 <div class="fim-promo-links">
-<a class="fim-promo-main" href="https://fim.kr/">fim.kr 홈</a>
-<a href="https://fim.kr/saju/">사주 무료 진단</a>
-<a href="https://fim.kr/naming/">이름 진단</a>
-<a href="https://fim.kr/match/">이성·동업 궁합</a>
-<a href="https://fim.kr/pick/">이사·사업·택일</a>
+<a class="fim-promo-main" href="/">fim.kr 홈</a>
+<a href="/saju/">사주 무료 진단</a>
+<a href="/naming/">이름 진단</a>
+<a href="/match/">이성·동업 궁합</a>
+<a href="/pick/">이사·사업·택일</a>
 </div>
 <p class="hint fim-promo-fine">노래·메트로놈·기록은 이 기기에서만 쓰는 무료 기능입니다.</p>
 </section>
