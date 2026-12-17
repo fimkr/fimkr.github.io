@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FIM 러닝 · FIM RUN</title>
+<title>FIM 러닝</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
 <style>
 :root{--bg:#F2F4EE;--fg:#14211A;--mut:#5E6B62;--card:#fff;--line:#D3D9CF;--ac:#3F7A12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -451,11 +451,13 @@ function togglePause(){
  if(!paused){
   el=activeEl();paused=true;spd=0;last=null;anchor=null;
   $('pause').textContent='재개';
+  nativeTracking(false);
   releaseWakeLock();
  }else{
   paused=false;t0=Date.now()-el*1000;last=null;anchor=null;spd=0;
   $('pause').textContent='일시정지';
   requestWakeLock();
+  nativeTracking(true);
  }
  paintRun();
  speak(paused?'일시정지합니다':'운동을 재개합니다');
@@ -562,17 +564,53 @@ function onPos(p){
  if(dist>=nextAnn){const m=Math.floor(dist/500)*500;nextAnn=m+500;if(!lapCrossed)announce(m)}
  paintRun();
 }
+/* ---------- Android 앱(WebView) 연동 훅 ---------------------------------
+   Android 앱에서는 RunningForegroundService가 화면이 꺼져도 1초 간격으로 GPS를
+   받아 window.__fimNativePos(...) 로 넘겨 줍니다. 일반 브라우저에는
+   window.AndroidBridge 가 없으므로 아래 훅은 아무 일도 하지 않습니다. */
+const androidBridge=()=>window.AndroidBridge||null;
+function nativeTracking(on){const b=androidBridge();if(!b||typeof b.startTracking!=='function')return;try{on?b.startTracking():b.stopTracking()}catch(e){}}
+function nativeAudio(on){const b=androidBridge();if(!b||typeof b.startAudio!=='function')return;try{on?b.startAudio():b.stopAudio()}catch(e){}}
+window.__fimNativePos=function(lat,lon,acc,ts){
+ try{
+  if(!running||paused)return;
+  const la=Number(lat),lo=Number(lon),a=Number(acc),t=Number(ts);
+  if(!Number.isFinite(la)||!Number.isFinite(lo))return;
+  onPos({coords:{latitude:la,longitude:lo,accuracy:Number.isFinite(a)&&a>0?a:15,speed:null,heading:null,altitude:null},
+         timestamp:Number.isFinite(t)&&t>0?t:Date.now()});
+ }catch(e){}
+};
+// 화면이 다시 켜졌을 때 네이티브가 쌓아 둔 좌표를 한꺼번에 받아 거리 손실을 메웁니다.
+window.__fimFlushNative=function(){
+ try{
+  const b=androidBridge();
+  if(!b||typeof b.drainPositions!=='function')return;
+  const raw=b.drainPositions();
+  if(!raw)return;
+  const arr=JSON.parse(raw);
+  for(let i=0;i<arr.length;i++){const p=arr[i];if(p&&p.length>=4)window.__fimNativePos(p[0],p[1],p[2],p[3])}
+ }catch(e){}
+};
 async function startRun(){
- if(!navigator.geolocation){$('ms').textContent='이 환경에서는 GPS를 쓸 수 없습니다. 위치 권한과 HTTPS 연결을 확인하세요.';return}
- if(!window.isSecureContext){$('ms').textContent='GPS 사용을 위해 HTTPS 또는 localhost 환경에서 열어 주세요.';return}
+ const nat=!!androidBridge()&&(typeof androidBridge().hasLocation!=='function'||androidBridge().hasLocation());
+ if(!nat&&!navigator.geolocation){$('ms').textContent='이 환경에서는 GPS를 쓸 수 없습니다. 위치 권한과 HTTPS 연결을 확인하세요.';return}
+ if(!nat&&!window.isSecureContext){$('ms').textContent='GPS 사용을 위해 HTTPS 또는 localhost 환경에서 열어 주세요.';return}
  running=true;paused=false;dist=0;last=null;anchor=null;gpsN=0;spd=0;el=0;nextAnn=500;gpsFix=false;laps=[];nextLapM=1000;lastLapEl=0;goalHit=false;t0=Date.now();runStartedAt=new Date().toISOString();$('go').textContent=goLabel(true);$('pause').textContent='일시정지';$('pause').hidden=false;paintGoal();paintLaps();$('gpsBadge').textContent='● GPS 수신 중';
  $('gpsStatus').textContent='GPS 위치 확인 중…';
  $('ms').textContent='실내에서는 GPS 정확도가 낮을 수 있습니다. 창가나 야외에서 확인해 주세요.';
+ if(nat){
+  // 앱(WebView): 포그라운드 서비스가 화면 꺼짐과 무관하게 GPS를 계속 받아 넘겨 줍니다.
+  nativeTracking(true);
+  try{if(typeof androidBridge().drainPositions==='function')androidBridge().drainPositions()}catch(e){} // 이전 세션에 남은 좌표는 버립니다.
+  $('gpsBadge').textContent='● GPS 수신 중';
+  $('gpsStatus').textContent='GPS 위치 확인 중… (앱 백그라운드 수신)';
+ }else{
  wid=navigator.geolocation.watchPosition(onPos,e=>{
   const msg=e.code===1?'위치 권한이 거부되었습니다. 크롬 위치 권한을 허용해 주세요.':e.code===2?'현재 위치를 확인할 수 없습니다. 위치 기능을 켜고 창가나 야외에서 다시 시도해 주세요.':'GPS 응답 시간이 초과됐습니다. 잠시 더 기다려 주세요.';
   $('gpsBadge').textContent='● GPS 연결 실패'; $('gpsStatus').textContent='GPS 연결 실패 · '+msg;
   $('ms').textContent=msg;
  },{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+ }
  tick=setInterval(paintRun,1000);speak((S.mode==='walk'?'걷기를':'러닝을')+' 시작합니다.');
  await requestWakeLock();
  paintGoal();paintLaps();paintRun();
@@ -595,6 +633,7 @@ function resyncAfterReturn(){
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState!=='visible')return;
  if(running&&!paused)requestWakeLock();
+ if(window.__fimFlushNative)window.__fimFlushNative();
  resyncAfterReturn();
  // 메트로놈은 오디오 시계(ac.currentTime)로 다시 맞춰 밀린 박을 건너뜁니다.
  if(mOn){try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}q=q.filter(v=>v[0]>=ac.currentTime);loop()}
@@ -622,7 +661,7 @@ function saveRunRecord(){
 function stopRun(){
  el=activeEl();
  running=false;paused=false;if(wid!==null)navigator.geolocation.clearWatch(wid);wid=null;clearInterval(tick);tick=null;
- releaseWakeLock();
+ releaseWakeLock();nativeTracking(false);
  saveRunRecord();speakSummary();
  $('go').textContent=goLabel(false);$('pause').hidden=true;$('pause').textContent='일시정지';$('gpsBadge').textContent='● GPS 대기 중';$('gpsStatus').textContent='GPS 측정 종료';$('ms').textContent=(S.mode==='walk'?'걷기가':'러닝이')+' 종료되었습니다. GPS 거리와 시간이 이 휴대폰에 저장되었습니다.';paintGoal();paintRun();
 }
@@ -640,6 +679,8 @@ $('exportRuns').onclick=()=>{
  if(!runRecords.length){$('ms').textContent='내보낼 러닝 기록이 없습니다.';return;}
  const rows=[['시작시각','거리(km)','시간','초','평균페이스','데이터출처','종류','1km 구간기록'],...runRecords.map(r=>[new Date(r.startedAt).toLocaleString('ko-KR'),r.distanceKm,r.duration,r.durationSeconds,r.pace,r.source,r.mode==='walk'?'걷기':'달리기',(Array.isArray(r.laps)?r.laps:[]).map(l=>`${l.km}km ${l.split} (${l.pace}/km)`).join(' | ')])];
  const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const nb=window.AndroidBridge;
+ if(nb&&typeof nb.saveText==='function'){nb.saveText('FIM_러닝기록.csv',csv);$('ms').textContent='러닝 기록을 다운로드 폴더에 저장했습니다.';return}
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='FIM_러닝기록.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -687,8 +728,8 @@ document.addEventListener('visibilitychange',()=>{if(mOn){if(!document.hidden)q=
 $('vol').oninput=e=>{S.vol=+e.target.value;if(out)out.gain.value=S.vol/100*2;paintM()};
 $('off').onchange=e=>{S.off=e.target.checked;save()};
 $('mg').onclick=async()=>{
- if(mOn){mOn=false;clearTimeout(timer);if(out){out.disconnect();out=null}q=[];mark(-1);$('mg').textContent='메트로놈 시작';return}
- try{await ctx();if(out)out.disconnect();newOut();beat=0;next=ac.currentTime+.06;mOn=true;$('mg').textContent='메트로놈 정지';loop();ui()}catch(err){$('mg').textContent='메트로놈 시작';$('mm').textContent=err.message}
+ if(mOn){mOn=false;clearTimeout(timer);if(out){out.disconnect();out=null}q=[];mark(-1);$('mg').textContent='메트로놈 시작';nativeAudio(false);return}
+ try{await ctx();if(out)out.disconnect();newOut();beat=0;next=ac.currentTime+.06;mOn=true;nativeAudio(true);$('mg').textContent='메트로놈 정지';loop();ui()}catch(err){$('mg').textContent='메트로놈 시작';$('mm').textContent=err.message}
 };
 $('m').onclick=()=>setBpm(S.bpm-1);$('p').onclick=()=>setBpm(S.bpm+1);
 $('bs').oninput=e=>setBpm(+e.target.value);
