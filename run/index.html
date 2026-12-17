@@ -92,6 +92,8 @@ input[type=range]{width:100%;accent-color:var(--ac)}
  .rs-links a{font-size:10.5px;padding:6px 3px;min-height:38px}
  .rs-grid b{font-size:16px}
 }
+@media(max-width:420px){.rs-links a{font-size:10px;padding:6px 2px}}
+@media(max-width:330px){.rs-links a{font-size:9px}}
 </style>
 
 <style>
@@ -108,6 +110,7 @@ main{max-width:520px;padding:20px 17px 54px;gap:16px}
 .live-pill[data-state="PAUSED"] i{background:#F2CE6A;box-shadow:0 0 10px #F2CE6A}
 .card{background:linear-gradient(145deg,#17231B,#101712 72%);border:1px solid #29392E;border-radius:23px;padding:19px;box-shadow:0 12px 35px #0005;position:relative;overflow:hidden}
 .card h2{font-size:11px;color:#A8B6AA;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin:0 0 17px}
+.fim-promo h2{font:700 19px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;color:var(--fg);letter-spacing:-.02em;text-transform:none;margin:0 0 6px;text-wrap:balance;word-break:keep-all}
 section.card:first-of-type{background:linear-gradient(145deg,#263C24 0%,#142018 58%,#101712 100%);border-color:#4A6030;padding:22px 19px 19px}
 section.card:first-of-type:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #D4F36A22;border-radius:50%;right:-80px;top:-75px;box-shadow:0 0 0 22px #D4F36A0B,0 0 0 44px #D4F36A08;pointer-events:none}
 .stats{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;text-align:left;position:relative;z-index:1}
@@ -270,7 +273,7 @@ main{padding-top:38px}
   <span class="live-pill"><i></i> READY</span>
 </header>
 
-<a class="fim-topbar" href="/saju/" aria-label="FIM 사주 무료로 보기"><span class="ftb-bolt" aria-hidden="true">⚡</span><span class="ftb-txt"><b>뛰는 것도 개운입니다</b> · 내 사주 무료로 보기</span><span class="ftb-go" aria-hidden="true">→</span></a>
+<a class="fim-topbar" href="/saju/" aria-label="내 사주·이름·궁합·택일 무료 확인하기"><span class="ftb-bolt" aria-hidden="true">⚡</span><span class="ftb-txt"><b>내 사주·이름·궁합·택일</b> 무료 확인하기</span><span class="ftb-go" aria-hidden="true">→</span></a>
 
 <section class="card">
 <div class="run-kicker"><span>LIVE SESSION</span><span class="run-dot" id="gpsBadge">● GPS 대기 중</span></div>
@@ -297,7 +300,7 @@ main{padding-top:38px}
  <div class="rs-links">
   <a href="/saju/">사주 무료 진단</a>
   <a href="/match/">이성·동업 궁합</a>
-  <a href="/pick/">이사·사업·택일</a>
+  <a href="/pick/">개업·이사·출산택일</a>
  </div>
 </div>
 <label class="sw"><span>음성 안내 (500m마다)</span><input type="checkbox" id="vo"></label>
@@ -374,14 +377,14 @@ main{padding-top:38px}
 </section>
 <section class="card fim-promo" aria-labelledby="fimPromoTitle">
 <div class="fim-promo-brand">FIM<span>FORTUNE IMPROVEMENT METHOD</span></div>
-<h2 id="fimPromoTitle">FIM — 뛰는 것도 개운입니다</h2>
-<p class="fim-promo-line">원국을 넘어 운의 흐름까지. 사주·이름·궁합·택일을 같은 계산으로 봅니다. 무료 진단은 결제 없이 먼저 볼 수 있습니다.</p>
+<h2 id="fimPromoTitle">내 사주 · 이름 · 궁합 · 택일 무료로 확인하기</h2>
+<p class="fim-promo-line">챗GPT 소설이 아닌 정량 명리 분석. 결제 없이 지금 바로 무료로 확인해 보세요.</p>
 <div class="fim-promo-links">
 <a class="fim-promo-main" href="/">fim.kr 홈</a>
 <a href="/saju/">사주 무료 진단</a>
-<a href="/naming/">이름 진단</a>
+<a href="/naming/">이름·개명 진단</a>
 <a href="/match/">이성·동업 궁합</a>
-<a href="/pick/">이사·사업·택일</a>
+<a href="/pick/">개업·이사·출산택일</a>
 </div>
 <p class="hint fim-promo-fine">노래·메트로놈·기록은 이 기기에서만 쓰는 무료 기능입니다.</p>
 </section>
