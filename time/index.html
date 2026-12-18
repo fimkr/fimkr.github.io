@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 태어난 시간 찾기 · 1분 체크리스트로 유력한 출생시간 찾기 | FIM</title>
+<meta name="description" content="태어난 시간을 몰라 사주를 못 보셨나요? 1분 체크리스트로 유력한 출생시간을 찾아드립니다. 12시진 교차 분석으로 1~2순위 후보를 압축해 드립니다. 내 태어난 시간 찾기 19,000원 (~2027.01.31).">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fim.kr/time/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 태어난 시간 찾기 · 1분 체크리스트로 유력한 출생시간 찾기 | FIM">
+<meta property="og:description" content="태어난 시간을 몰라 사주를 못 보셨나요? 1분 체크리스트로 유력한 출생시간을 찾아드립니다. 12시진 교차 분석 · 19,000원 (~2027.01.31).">
+<meta property="og:url" content="https://fim.kr/time/">
+<style>:root{
+  --ivory:#faf8f5;--paper:#fff;--ink:#181a1f;--ink-2:#33363d;--muted:#6d675f;
+  --line:rgba(24,26,31,.11);--line-soft:rgba(24,26,31,.06);
+  --gold:#a9885a;--gold-2:#c9ac7f;--gold-soft:#f0e6d5;--sage:#7c8f7a;--sage-soft:#edf1ea;
+  --wood:#5d8a6b;--fire:#b4553f;--earth:#b08a52;--metal:#8b8d94;--water:#4c6b8a;
+  --radius:20px;
+  --shadow-1:0 1px 2px rgba(24,26,31,.04),0 8px 24px -18px rgba(24,26,31,.35);
+  --shadow-2:0 2px 4px rgba(24,26,31,.05),0 24px 48px -28px rgba(24,26,31,.45);
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyeongjo",serif;
+  --wrap:720px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);background-image:radial-gradient(900px 520px at 82% -10%, rgba(201,172,127,.16), transparent 62%),radial-gradient(760px 480px at 8% 4%, rgba(124,143,122,.10), transparent 60%);background-repeat:no-repeat;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:-.011em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:saturate(140%) blur(10px);background:rgba(250,248,245,.9);border-bottom:1px solid var(--line-soft)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:12px}
+.home{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:6px 2px;min-height:40px}
+.home:hover{color:var(--gold)}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--gold);text-decoration:none;white-space:nowrap;text-align:right}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+
+/* ── HERO ── */
+.hero{padding:30px 0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.32;margin:10px 0 10px;letter-spacing:-.03em;font-weight:700}
+.hero h1 em{font-style:normal;display:block;font-size:21px;color:var(--ink-2);margin-top:4px}
+.hero-lead{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.72}
+.hero-lead b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.chips span{font-size:12px;font-weight:700;color:#6a5536;background:var(--gold-soft);border:1px solid rgba(169,136,90,.28);border-radius:999px;padding:5px 11px}
+.hero-btns{display:grid;gap:8px;margin:18px 0 0}
+@media(min-width:560px){.hero-btns{grid-template-columns:auto auto;justify-content:start}}
+.hero-btns .btn{min-width:170px}
+
+/* ── CARD / SECTION ── */
+.card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:22px;margin:14px 0}
+.card h2{font-family:var(--serif);font-size:22px;line-height:1.4;margin:0 0 8px;letter-spacing:-.025em}
+.card h2 .eyebrow{display:block;margin-bottom:7px;font-family:var(--sans)}
+.card .lead{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.7}
+.card .lead b{color:var(--ink-2)}
+.sec-gap{margin-top:26px}
+
+/* 문제점/필요성 */
+.need-list{display:grid;gap:10px;margin:4px 0 0}
+.need-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;border:1px solid var(--line-soft);border-radius:15px;padding:14px 15px;background:#fcfbf8}
+.need-item .n{width:28px;height:28px;border-radius:9px;background:var(--gold-soft);color:#7d6238;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.need-item h3{margin:0 0 3px;font-size:15.5px;letter-spacing:-.02em}
+.need-item h3 small{font-weight:600;color:var(--muted);font-size:12px;margin-left:5px}
+.need-item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.68}
+.callout{margin:16px 0 0;border-radius:16px;padding:16px 17px;background:linear-gradient(160deg,#16211b 0%,#121a16 100%);color:#f2efe7;border:1px solid rgba(201,172,127,.35)}
+.callout b.t{display:block;font-family:var(--serif);font-size:18px;letter-spacing:-.02em;color:#f6efe0;margin-bottom:5px}
+.callout p{margin:0;font-size:13.5px;line-height:1.72;color:#d9d5cb}
+.callout p b{color:#fff}
+.how3{display:grid;gap:8px;margin:14px 0 0}
+@media(min-width:600px){.how3{grid-template-columns:repeat(3,1fr)}}
+.how3 .st{border:1px solid var(--line-soft);border-radius:14px;padding:12px 13px;background:#fff}
+.how3 .st span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--gold-soft);color:#8a6b40;font-size:12px;font-weight:800;margin-bottom:5px}
+.how3 .st b{display:block;font-size:14px;letter-spacing:-.01em}
+.how3 .st p{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.caveat{margin:14px 0 0;background:#fff8e8;border:1px solid #f0e0bd;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.68;color:#6f5220}
+.caveat b{color:#4f3a13}
+
+/* 가격 */
+.price-grid{display:grid;gap:10px;margin:4px 0 0}
+@media(min-width:620px){.price-grid{grid-template-columns:1fr 1fr}}
+.pcard{position:relative;display:block;border:1px solid var(--line-soft);border-radius:16px;padding:16px 16px 15px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.pcard:hover{border-color:var(--gold-2)}
+.pcard input{position:absolute;opacity:0;pointer-events:none}
+.pcard .ptop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pcard .pbadge{font-size:11px;font-weight:800;letter-spacing:.04em;color:#7d6238;background:var(--gold-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pcard h3{margin:0;font-size:16px;line-height:1.4;letter-spacing:-.02em}
+.pcard .pdesc{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.pcard .pprice{margin:10px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.pcard .pprice s{font-size:13px;color:var(--muted);font-weight:600}
+.pcard .pprice b{font-size:23px;font-weight:800;letter-spacing:-.03em}
+.pcard .pvalid{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+.pcard .pcheck{display:flex;align-items:center;gap:6px;margin-top:11px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.pcard .pcheck i{width:18px;height:18px;border-radius:50%;border:2px solid #d8d2c8;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pcard .pcheck i::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .15s}
+.pcard:has(input:checked){border-color:var(--gold);background:#fffdf8;box-shadow:0 0 0 1px var(--gold-2) inset}
+.pcard:has(input:checked) .pcheck{color:#6f5220}
+.pcard:has(input:checked) .pcheck i{border-color:var(--gold)}
+.pcard:has(input:checked) .pcheck i::after{transform:scale(1)}
+
+.pay{background:linear-gradient(160deg,#141c18 0%,#0f1613 60%,#161f1a 100%);color:#f2efe7;border:1px solid rgba(201,172,127,.35);border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:var(--shadow-2)}
+.pay .k{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--gold-2)}
+.pay h3{margin:6px 0 10px;font-size:19px;font-family:var(--serif);letter-spacing:-.02em}
+.bank{display:grid;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(242,239,231,.18);border-radius:14px;padding:14px}
+.bank .line{display:flex;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap}
+.bank .line span{color:rgba(242,239,231,.62);font-size:12.5px;font-weight:700}
+.bank .line b{font-weight:800;letter-spacing:.02em;overflow-wrap:anywhere}
+.bank .acct{font-size:19px;letter-spacing:.04em}
+.copy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1px solid rgba(242,239,231,.32);background:rgba(255,255,255,.06);color:#f2efe7;font:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:0 14px}
+.copy:hover{background:rgba(255,255,255,.12)}
+.copy.done{background:#2f4a37;border-color:#4c7259}
+.warnbox{margin:12px 0 0;background:#3a2218;border:1px solid #7d4a2e;border-radius:12px;padding:12px 13px;font-size:13px;line-height:1.6;color:#ffdcc4;font-weight:700}
+.warnbox b{color:#ffb98a}
+.pay .fine{font-size:11.5px;color:rgba(242,239,231,.55);margin:12px 0 0;line-height:1.55}
+.pay a{color:#f4dfbd;text-underline-offset:3px}
+
+/* 폼 */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:0 13px;font:inherit;font-size:16px;min-height:48px}
+input[type=number]{padding-right:6px}
+input::placeholder{color:#a8a39a}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,136,90,.35);outline-offset:1px;border-color:var(--gold-2)}
+.row.two{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:480px){.row.two{grid-template-columns:1fr}}
+.basic-note{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+
+/* 체크리스트 */
+.ck-block{padding:18px 0 6px;border-top:1px solid var(--line-soft)}
+.ck-block:first-child{border-top:0;padding-top:0}
+.ck-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.ck-no{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:#7d6238;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ck-title{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.42}
+.ck-title em{font-style:normal;font-weight:600;font-size:12px;color:var(--muted);margin-left:5px}
+.ck-example{font-size:12px;color:#9a958c;margin-top:3px;line-height:1.55}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.opt-card,.ck-item{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:10px 12px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s;min-width:0}
+.opt-card:hover,.ck-item:hover{border-color:var(--gold-2)}
+.opt-card input,.ck-item input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--gold);flex:0 0 auto}
+.opt-body,.ck-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.opt-main,.ck-main{font-size:14px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-.01em}
+.ck-ex{font-size:12px;color:#9a958c;line-height:1.5;font-weight:400}
+.opt-card:has(input:checked),.ck-item:has(input:checked){border-color:var(--gold);background:#fffdf8;box-shadow:0 0 0 1px var(--gold-2) inset}
+.trait-group{margin:12px 0 4px}
+.trait-group:first-of-type{margin-top:2px}
+.trait-group-name{font-size:12px;font-weight:800;color:#6a5536;letter-spacing:.02em;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.trait-group-name::before{content:"";width:4px;height:12px;border-radius:2px;background:var(--gold-2);display:inline-block}
+.trait-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:620px){.trait-list{grid-template-columns:1fr}}
+.ev-grid{display:flex;flex-direction:column;gap:8px}
+.ev-slot{display:grid;grid-template-columns:54px 1fr 132px;gap:8px;align-items:center}
+.ev-no{font-size:12px;font-weight:800;color:var(--muted)}
+.ev-slot select,.ev-slot input{min-height:44px;font-size:14px;padding:0 10px}
+@media(max-width:520px){
+  .ev-slot{grid-template-columns:1fr 1fr}
+  .ev-no{grid-column:1/-1;margin-bottom:-3px}
+}
+
+/* 체크 현황·액션 */
+.ck-summary{margin:16px 0 0;font-size:13px;color:var(--ink-2);background:#fbf7ee;border:1px solid rgba(169,136,90,.25);border-radius:12px;padding:10px 12px;line-height:1.6}
+.ck-summary b{color:#6f5220}
+.ck-preview{margin:8px 0 0;border:1px solid var(--line-soft);border-radius:12px;background:#fcfbf8}
+.ck-preview summary{cursor:pointer;padding:10px 13px;font-size:12.5px;font-weight:700;color:var(--muted);min-height:42px;display:flex;align-items:center}
+.ck-preview pre{margin:0;padding:0 13px 12px;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.actions{display:grid;gap:8px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,#1d2a22,#131c18);color:#f6f3ec;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -14px rgba(19,28,24,.8);text-decoration:none;text-align:center;padding:0 16px}
+.btn:hover{filter:brightness(1.06)}
+.btn.gold{background:linear-gradient(180deg,#c2a273,#a9885a);color:#201a12}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:15px;min-height:48px}
+.btn.small{min-height:40px;font-size:13px;border-radius:11px;width:auto;padding:0 14px}
+.btn:disabled{opacity:.55;cursor:default}
+.status{margin:10px 0 0;font-size:13px;line-height:1.55;border-radius:11px;padding:9px 12px;background:#f4f1ea;border:1px solid var(--line-soft);color:var(--muted)}
+.status.is-ok{background:#f0faf3;border-color:#c4e4cf;color:#2f5d3f;font-weight:700}
+.status.is-err{background:#fdf1ee;border-color:#f2d9d2;color:#9c3a2c;font-weight:700}
+.hr-line{height:1px;background:var(--line-soft);margin:16px 0}
+footer{padding:26px 0 40px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+footer a{color:var(--ink-2)}
+.tiny{font-size:12px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="home" href="/">← fim.kr 홈으로</a>
+  <a class="brand" href="/">FIM<small>FORTUNE IMPROVEMENT METHOD</small></a>
+</div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">FIM TIME · 내 태어난 시간 찾기</div>
+    <h1>태어난 시간을 몰라<br>사주를 못 보셨나요?<em>1분 체크리스트로 유력한 출생시간을 찾아드립니다.</em></h1>
+    <p class="hero-lead">평소의 구체적인 모습과 기억나는 사건 연도를 체크해 주시면, 확인된 세 기둥에 <b>12개 시진(子~亥)을 하나씩 대조</b>해 가장 잘 맞는 <b>1~2순위 출생시간 후보</b>로 압축해 드립니다. 출생신고서를 열람하지 않아도 됩니다.</p>
+    <div class="chips"><span>12시진 교차 분석</span><span>일상어 체크리스트 15문항 + 예시</span><span>체질 · 생활 리듬 · 사건 연도</span><span>A4 리포트</span></div>
+    <div class="hero-btns">
+      <a class="btn gold" href="#check">1분 체크리스트 시작하기</a>
+      <a class="btn ghost" href="#pricing">가격 · 신청 안내 보기</a>
+    </div>
+  </header>
+
+  <section class="card sec-gap" id="need">
+    <h2><span class="eyebrow">Why birth time</span>시주(태어난 시간)가 비면,<br>사주의 절반이 빕니다.</h2>
+    <p class="lead">사주는 태어난 <b>연 · 월 · 일 · 시</b> 네 기둥(원국 4주)으로 봅니다. 태어난 시간을 모르면 세 기둥만으로 보게 되어, 이런 것들이 반쪽이 됩니다.</p>
+    <div class="need-list">
+      <div class="need-item"><span class="n">1</span><div>
+        <h3>대운 — 때의 흐름<small>언제 움직이고 언제 기다릴지</small></h3>
+        <p>시주가 더해진 원국에 따라 대운의 흐름과 10년마다 바뀌는 시기가 달라집니다. 시주가 없으면 좋은 때와 조심할 때를 가르는 기준이 흔들립니다.</p>
+      </div></div>
+      <div class="need-item"><span class="n">2</span><div>
+        <h3>결실 — 자녀 · 아래 사람 · 마무리<small>시주가 맡는 자리</small></h3>
+        <p>시주는 사주에서 결실(자식·아래 사람·노년의 결과물)을 보는 자리입니다. 이 자리가 비면 뒤쪽 인생의 방향과 결실을 읽는 데 구멍이 생깁니다.</p>
+      </div></div>
+      <div class="need-item"><span class="n">3</span><div>
+        <h3>개운 처방 — 용신 · 조후<small>내게 필요한 기운</small></h3>
+        <p>시지가 더하는 온도와 습도, 오행의 세력이 계산에서 빠지면 내게 필요한 기운(용신)과 피할 기운(기신)이 달라집니다. 개운 처방의 절반이 비는 이유입니다.</p>
+      </div></div>
+    </div>
+
+    <div class="callout">
+      <b class="t">출생신고서를 열람하지 않아도 됩니다.</b>
+      <p>평소의 구체적인 모습과 기억나는 사건 연도를 체크해 주시면, 확인된 세 기둥(년·월·일)에 <b>12개의 시진(子~亥)</b>을 하나씩 얹어 12개 명식을 대조합니다. 그중 입력하신 단서와 가장 잘 맞는 <b>1~2순위 시진</b>으로 후보를 압축해 드립니다.</p>
+    </div>
+
+    <div class="how3">
+      <div class="st"><span>1</span><b>체크리스트 작성</b><p>평소 모습 15문항 · 체질 · 생활 리듬 · 사건 연도를 1분 정도면 체크합니다.</p></div>
+      <div class="st"><span>2</span><b>12시진 교차 분석</b><p>확인된 세 기둥에 12개 시진을 각각 얹어 조후·관계·세운 반응을 대조합니다.</p></div>
+      <div class="st"><span>3</span><b>유력 후보 리포트</b><p>1~2순위 후보와 12시진 전체 비교표를 A4 PDF로 받아 보십니다.</p></div>
+    </div>
+
+    <div class="caveat">※ <b>꼭 읽어 주세요</b> — 이 분석은 입력하신 단서와 명리 구조의 일치도를 비교한 <b>참고 자료</b>입니다. 출생신고서·병원 기록 등 <b>공식 출생기록이 있으면 그것이 우선</b>합니다. 출생기록 확인을 돕는 보조 자료로 활용해 주세요.</div>
+  </section>
+
+  <section class="card sec-gap" id="pricing">
+    <h2><span class="eyebrow">Pricing</span>가격과 신청</h2>
+    <p class="lead">아래에서 상품을 고르면 신청서에 그 상품이 선택된 채로 넘어갑니다. 취소선은 정상 판매 정가이고, <b>2027년 1월 31일까지</b>는 오픈 기념 1차 특가입니다.</p>
+    <div class="price-grid" role="radiogroup" aria-label="상품 선택">
+      <label class="pcard">
+        <input type="radio" name="timeItem" value="time" checked>
+        <span class="ptop"><h3>내 태어난 시간 찾기</h3><span class="pbadge">오픈 특가</span></span>
+        <span class="pdesc">12시진 교차 분석 · 유력 1~2순위 후보와 근거 · 12시진 전체 비교표 · A4 PDF 리포트</span>
+        <span class="pprice"><s>25,000원</s><b>19,000원</b></span>
+        <span class="pvalid">~2027.01.31 오픈 특가</span>
+        <span class="pcheck"><i></i>이 상품으로 신청</span>
+      </label>
+      <label class="pcard">
+        <input type="radio" name="timeItem" value="timeset">
+        <span class="ptop"><h3>내 태어난 시간 찾기<br>+ 정식 사주 세트</h3><span class="pbadge">세트</span></span>
+        <span class="pdesc">내 태어난 시간 찾기 + FIM SAJU 사주 정밀 분석(원국 4주 + 6주 대세월운, 용신·기신, 고객용 PDF)</span>
+        <span class="pprice"><s>51,000원</s><b>39,000원</b></span>
+        <span class="pvalid">~2027.01.31 오픈 특가</span>
+        <span class="pcheck"><i></i>이 상품으로 신청</span>
+      </label>
+    </div>
+
+    <div class="pay">
+      <div class="k">입금 안내</div>
+      <h3>아래 계좌로 입금해 주세요.</h3>
+      <div class="bank">
+        <div class="line"><span>은행</span><b>신한은행</b></div>
+        <div class="line"><span>계좌번호</span><b class="acct" id="acct">325-044-41006</b></div>
+        <div class="line"><span>예금주</span><b>김만</b></div>
+        <button class="copy" type="button" id="copyAcct">계좌번호 복사</button>
+      </div>
+      <div class="warnbox">주의사항: 반드시 <b>주문자(신청자) 성함과 동일한 이름</b>으로 송금해 주세요. 입금자명이 다르면 입금 확인이 지연될 수 있습니다.</div>
+      <p class="fine">입금 확인 후 신청 순서대로 제작하며, 진행 상황은 남겨 주신 연락처로 안내드립니다. 신청과 입금이 모두 확인되어야 작업이 시작됩니다. 문의는 <a href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener">카카오톡 채널 FIM 개운연구소</a> 또는 imdkimmann@gmail.com으로 받습니다.</p>
+    </div>
+    <div class="actions">
+      <a class="btn gold" id="goOrderTop" href="/order/?item=time">신청서로 바로 넘어가기</a>
+    </div>
+    <p class="tiny" style="margin:8px 0 0">신청서로 넘어가면 위에서 고른 상품이 선택되고, 아래 체크리스트에서 체크하신 내용이 신청서의 <b>추가 요청사항(메모)</b>에 자동으로 채워집니다.</p>
+  </section>
+
+  <section class="card sec-gap" id="check">
+    <h2><span class="eyebrow">1-min checklist</span>1분 체크리스트</h2>
+    <p class="lead">명리 용어 없이 일상어로만 적었습니다. <b>“아, 딱 내 얘기네”</b> 싶은 것만 편하게 체크해 주세요. 연하게 적힌 <b>예시</b>를 보고 고르면 더 정확해집니다. 아는 것만 체크하셔도 됩니다.</p>
+
+    <div class="basic-note">성함·생년월일은 <b>선택</b>입니다 — 적어 두시면 신청서에 함께 채워집니다. 비워 두셔도 됩니다.</div>
+    <div class="row two">
+      <div class="field"><label for="tmName">성함 <small style="font-weight:600;color:var(--muted)">(선택)</small></label><input type="text" id="tmName" placeholder="예: 홍길동" autocomplete="name" maxlength="20"></div>
+      <div class="field"><label for="tmGender">성별 <small style="font-weight:600;color:var(--muted)">(선택)</small></label><select id="tmGender"><option value="">선택 안 함</option><option value="남">남성</option><option value="여">여성</option></select></div>
+    </div>
+    <div class="field"><label for="tmDob">생년월일 <small style="font-weight:600;color:var(--muted)">(선택 · 양력)</small></label><input type="date" id="tmDob" min="1912-01-01" max="2030-12-31"></div>
+
+    <div class="hr-line"></div>
+
+    <div id="ftChecklist"></div>
+
+    <div class="ck-summary" id="clueSummary">아직 체크한 항목이 없습니다. 해당되는 항목을 체크해 주세요.</div>
+    <details class="ck-preview" id="memoDetails">
+      <summary>신청서에 전달될 내용 미리보기</summary>
+      <pre id="memoPreview">아직 체크한 항목이 없습니다.</pre>
+    </details>
+
+    <div class="actions">
+      <a class="btn gold" id="goOrder" href="/order/?item=time">신청서로 바로 넘어가기</a>
+      <a class="btn ghost" id="copyKakao" href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener">체크리스트 복사해 카톡 상담하기</a>
+      <button class="btn ghost small" type="button" id="resetBtn">체크 초기화</button>
+    </div>
+    <div class="status" id="ckStatus" role="status" aria-live="polite">체크리스트를 작성하신 뒤 신청서로 넘어가시거나, 체크리스트를 복사해 카카오톡으로 상담하실 수 있습니다.</div>
+  </section>
+
+  <section class="card sec-gap" id="faq-mini">
+    <h2><span class="eyebrow">알아두실 점</span>자주 묻는 질문</h2>
+    <div class="need-list">
+      <div class="need-item"><span class="n">Q</span><div>
+        <h3>태어난 시간을 정말 몰라도 되나요?</h3>
+        <p>네. 성함과 생년월일, 그리고 평소 모습 체크리스트만 있으면 됩니다. 출생신고서에 시각이 없어도 12시진을 하나씩 대조해 유력한 1~2순위 후보를 찾아드립니다.</p>
+      </div></div>
+      <div class="need-item"><span class="n">Q</span><div>
+        <h3>체크는 몇 개나 해야 하나요?</h3>
+        <p>많을수록 좋지만, 아는 것만 하셔도 됩니다. 평소 모습 문항, 체질, 생활 리듬, 기억나는 사건 연도 중 <b>최소 한 가지 이상</b>은 체크해 주세요.</p>
+      </div></div>
+      <div class="need-item"><span class="n">Q</span><div>
+        <h3>출생기록이 있으면 어떻게 하나요?</h3>
+        <p>출생신고서·병원 기록 등 공식 출생기록이 있으면 그것이 항상 우선합니다. 이 분석은 그 기록을 확인하기 전에 후보를 좁혀 보는 <b>보조 자료</b>입니다.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>휨 (FIM · Fortune Improvement Method)</b><br>
+    대표 김만 · 사업자등록번호 412-27-02120<br>
+    경기도 고양시 덕양구 은빛로29번길 47-7, 비02호(화정동)<br>
+    문의 imdkimmann@gmail.com · <a href="https://pf.kakao.com/_iLXDX" target="_blank" rel="noopener">카카오톡 채널 FIM 개운연구소</a><br>
+    <div style="margin-top:8px"><a href="/">fim.kr 홈</a> · <a href="/#pricing">가격안내</a> · <a href="/order/">신청서</a> · <a href="/#faq">자주 묻는 질문</a></div>
+    © 2026 FIM. All rights reserved.
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  /* ── 체크리스트 문항 데이터 ── */
+  var HINT_ROWS = [
+    { v:'none', label:'전혀 기억나지 않는다', ex:'가족도 모르고 출생기록도 없다' },
+    { v:'dawn', label:'새벽 (23시~05시)', ex:'어머니가 "날이 밝기 전"이라고 하셨다' },
+    { v:'morning', label:'오전 (05시~11시)', ex:'병원 기록에 "오전"으로 적혀 있다' },
+    { v:'day', label:'낮·오후 (11시~17시)', ex:'점심 무렵·해 질 무렵이라 들었다' },
+    { v:'evening', label:'저녁·밤 (17시~23시)', ex:'저녁 식사를 마치고 낳았다고 한다' }
+  ];
+  var TRAITS = [
+    { id:'q1', group:'생각·배움', text:'새 물건이나 일을 시작할 때 남의 말보다 스펙과 원리를 끝까지 파고든다', ex:'가전제품을 살 때 설명서와 후기 20개를 비교표로 정리해 보고 고른다' },
+    { id:'q2', group:'생각·배움', text:'책·강의·자격증처럼 배우는 데 시간을 들여도 아깝지 않다', ex:'퇴근 후에도 관심 분야 강의를 한 강씩 듣고 노트에 정리한다' },
+    { id:'q3', group:'생각·배움', text:'결정을 앞두고 여러 경우를 미리 따져 보느라 생각이 많아진다', ex:'여행을 가기 전에 일정표와 예비 계획을 A4 한 장으로 만들어 둔다' },
+    { id:'q4', group:'표현·만들기', text:'말이나 글로 내 생각을 남에게 차근차근 풀어 설명하는 편이다', ex:'회의에서 발표를 맡으면 예시를 들어 처음 듣는 사람도 이해하게 설명한다' },
+    { id:'q5', group:'표현·만들기', text:'손으로 직접 만들거나 요리·수리처럼 눈에 보이는 결과물을 내는 일이 좋다', ex:'주말에 가구를 고치거나 반찬을 새로 만들어 사진으로 남긴다' },
+    { id:'q6', group:'표현·만들기', text:'남이 하던 방식도 "이렇게 바꾸면 더 낫겠다"는 아이디어가 먼저 떠오른다', ex:'업무 서식을 더 간단한 표로 바꾸자고 먼저 제안한다' },
+    { id:'q7', group:'돈·현실', text:'돈이 드는 일은 계산과 조건 확인을 먼저 하는 편이다', ex:'구독료·수수료·할부 조건을 표로 비교해 가장 유리한 것을 고른다' },
+    { id:'q8', group:'돈·현실', text:'기회가 보이면 판을 넓혀 도전해 보는 편이다', ex:'작은 장사·부업이라도 손익을 따져 보고 새 거래처에 먼저 연락한다' },
+    { id:'q9', group:'돈·현실', text:'큰 지출이나 거래 전에는 최악의 경우까지 따져 보고 결정한다', ex:'투자 전에 손해가 나면 얼마까지 버틸지 한도를 먼저 정해 둔다' },
+    { id:'q10', group:'책임·관계', text:'약속·마감·규칙을 중요하게 여기고 남도 그렇게 하길 기대한다', ex:'모임 시간을 정하면 남보다 먼저 도착하고, 연락 없이 늦으면 답답해진다' },
+    { id:'q11', group:'책임·관계', text:'맡은 일은 남이 챙겨 주지 않아도 끝까지 책임지고 마무리한다', ex:'맡은 업무는 결과 보고서까지 직접 챙기고 주변에 알린다' },
+    { id:'q12', group:'책임·관계', text:'어려운 상황이나 압박이 걸리면 오히려 집중력이 올라간다', ex:'마감이 코앞으로 다가오면 머리가 맑아지고 일이 빨리 풀린다' },
+    { id:'q13', group:'독립·주관', text:'큰일은 남에게 기대기보다 혼자 결정하고 밀어붙이는 편이다', ex:'이직·이사 같은 결정을 가족에게 알리기 전에 혼자 결론을 낸다' },
+    { id:'q14', group:'독립·주관', text:'동등한 입장에서 겨루거나 함께 해내는 데서 힘이 난다', ex:'동료와 같은 목표를 두고 경쟁하거나 역할을 나눠 해내는 게 즐겁다' },
+    { id:'q15', group:'독립·주관', text:'내 방식과 내 속도대로 움직일 때 가장 편하다', ex:'여행 일정을 혼자 짜고, 남의 계획에 맞춰 다니면 피곤해진다' }
+  ];
+  var TRAIT_GROUPS = ['생각·배움','표현·만들기','돈·현실','책임·관계','독립·주관'];
+  var TEMP_ROWS = [
+    { v:'cold', label:'추위를 많이 탄다', ex:'겨울에 남보다 옷을 한 겹 더 입고 손발이 찬 편이다' },
+    { v:'hot', label:'더위를 많이 탄다', ex:'여름에 남보다 먼저 땀을 흘리고 에어컨을 찾는다' },
+    { v:'mid', label:'더위·추위 모두 무난하다', ex:'계절이 바뀌어도 몸 상태가 크게 흔들리지 않는다' }
+  ];
+  var HUM_ROWS = [
+    { v:'dry', label:'피부·목이 건조한 편이다', ex:'물을 자주 마시고 가습기·로션이 손에서 떨어지지 않는다' },
+    { v:'damp', label:'몸이 붓거나 축축한 편이다', ex:'비 오는 날이면 몸이 무겁고 습할 때 유독 피곤하다' },
+    { v:'mid', label:'건조하든 습하든 무난하다', ex:'날씨가 건조하든 습하든 컨디션 차이가 별로 없다' }
+  ];
+  var HEALTH_ROWS = [
+    { id:'h1', label:'술·스트레스에 예민해지거나 잠이 얕아진다', ex:'중요한 일이 있으면 술 한 잔에도 새벽에 몇 번 깬다' },
+    { id:'h2', label:'잠들기 어렵거나 생각이 꼬리를 물어 뒤척인다', ex:'누워서 내일 할 일을 순서대로 정리하다 보면 한 시간이 훌쩍 간다' },
+    { id:'h3', label:'소리·냄새·분위기 같은 작은 자극에 예민하다', ex:'식당 옆자리 대화나 깜빡이는 조명이 신경 쓰여 자리를 옮긴다' },
+    { id:'h4', label:'사람 많은 자리나 약속이 끝나면 혼자 쉬어야 기운이 돌아온다', ex:'모임이 끝난 날은 불을 끄고 한두 시간 아무것도 안 하고 쉰다' }
+  ];
+  var EVENT_TYPES = [
+    { v:'job', label:'이직·창업·직업 변화' },
+    { v:'love', label:'결혼·이별·배우자 변화' },
+    { v:'money', label:'큰 재물·투자 변동' },
+    { v:'health', label:'건강·스트레스 큰 고비' }
+  ];
+  var EVENT_SLOTS = 3;
+  var KAKAO_URL = 'https://pf.kakao.com/_iLXDX/chat';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;';}); }
+  function exHtml(t){ return '<span class="ck-ex">예시: "' + esc(t) + '"</span>'; }
+
+  function checklistHtml(){
+    var h = '';
+    /* ① 시간대 기억 */
+    h += '<div class="ck-block" id="blkHint">'
+      + '<div class="ck-head"><span class="ck-no">①</span><div>'
+      + '<div class="ck-title">태어난 때에 대해 들은 기억이 있나요? <em>하나만 선택 · 모르면 그대로 두세요</em></div>'
+      + '<div class="ck-example">예시: "어머니가 ‘해 질 녘쯤’이라고 하셨다"</div>'
+      + '</div></div><div class="opt-grid">';
+    HINT_ROWS.forEach(function(r,i){
+      h += '<label class="opt-card"><input type="radio" name="ftHint" value="' + r.v + '"' + (i===0?' checked':'') + '>'
+        + '<span class="opt-body"><span class="opt-main">' + esc(r.label) + '</span>' + exHtml(r.ex) + '</span></label>';
+    });
+    h += '</div></div>';
+
+    /* ② 평소 모습 15문항 */
+    h += '<div class="ck-block" id="blkTrait">'
+      + '<div class="ck-head"><span class="ck-no">②</span><div>'
+      + '<div class="ck-title">평소 나는 어떤 편인가요? <em>해당되는 것 모두 체크 · 15문항</em></div>'
+      + '<div class="ck-example">예시: "새 물건이나 일을 시작할 때 남 말보다 스펙·원리를 끝까지 파고든다" — 설명서와 후기 20개를 비교표로 정리해 보고 결정한다</div>'
+      + '</div></div>';
+    TRAIT_GROUPS.forEach(function(g){
+      h += '<div class="trait-group"><div class="trait-group-name">' + esc(g) + '</div><div class="trait-list">';
+      TRAITS.filter(function(t){ return t.group===g; }).forEach(function(t){
+        h += '<label class="ck-item"><input type="checkbox" data-trait="' + t.id + '" id="ft_' + t.id + '">'
+          + '<span class="ck-body"><span class="ck-main">' + esc(t.text) + '</span>' + exHtml(t.ex) + '</span></label>';
+      });
+      h += '</div></div>';
+    });
+    h += '</div>';
+
+    /* ③ 체질 — 온도 */
+    h += '<div class="ck-block" id="blkTemp">'
+      + '<div class="ck-head"><span class="ck-no">③</span><div>'
+      + '<div class="ck-title">체질 — 어느 쪽에 가깝나요? <em>하나만 선택</em></div>'
+      + '<div class="ck-example">예시: "겨울에 남보다 옷을 한 겹 더 입고 손발이 찬 편이다"</div>'
+      + '</div></div><div class="opt-grid">';
+    TEMP_ROWS.forEach(function(r){
+      h += '<label class="opt-card"><input type="radio" name="ftTemp" value="' + r.v + '">'
+        + '<span class="opt-body"><span class="opt-main">' + esc(r.label) + '</span>' + exHtml(r.ex) + '</span></label>';
+    });
+    h += '</div></div>';
+
+    /* ④ 체질 — 습도 */
+    h += '<div class="ck-block" id="blkHum">'
+      + '<div class="ck-head"><span class="ck-no">④</span><div>'
+      + '<div class="ck-title">몸의 온·습 — 건조한 편인가요, 축축한 편인가요? <em>하나만 선택</em></div>'
+      + '<div class="ck-example">예시: "비 오는 날이면 몸이 무겁고 습할 때 유독 피곤하다"</div>'
+      + '</div></div><div class="opt-grid">';
+    HUM_ROWS.forEach(function(r){
+      h += '<label class="opt-card"><input type="radio" name="ftHum" value="' + r.v + '">'
+        + '<span class="opt-body"><span class="opt-main">' + esc(r.label) + '</span>' + exHtml(r.ex) + '</span></label>';
+    });
+    h += '</div></div>';
+
+    /* ⑤ 생활 리듬·예민도 */
+    h += '<div class="ck-block" id="blkHealth">'
+      + '<div class="ck-head"><span class="ck-no">⑤</span><div>'
+      + '<div class="ck-title">몸과 생활 리듬·예민도는 어떤가요? <em>해당되는 것 모두 체크</em></div>'
+      + '<div class="ck-example">예시: "중요한 일이 있으면 술 한 잔에도 새벽에 몇 번 깬다"</div>'
+      + '</div></div><div class="trait-list">';
+    HEALTH_ROWS.forEach(function(r){
+      h += '<label class="ck-item"><input type="checkbox" data-health="' + r.id + '" id="ft_' + r.id + '">'
+        + '<span class="ck-body"><span class="ck-main">' + esc(r.label) + '</span>' + exHtml(r.ex) + '</span></label>';
+    });
+    h += '</div></div>';
+
+    /* ⑥ 사건 연도 최대 3개 */
+    h += '<div class="ck-block" id="blkEvents">'
+      + '<div class="ck-head"><span class="ck-no">⑥</span><div>'
+      + '<div class="ck-title">인생에서 크게 바뀐 해가 있나요? <em>최대 3개 · 연도를 함께 적어 주세요</em></div>'
+      + '<div class="ck-example">예시: "퇴사·창업(2021), 결혼·이별(2019), 큰 이사·투자 변동(2023)"</div>'
+      + '</div></div><div class="ev-grid">';
+    for (var i=0;i<EVENT_SLOTS;i++){
+      h += '<div class="ev-slot"><span class="ev-no">사건 ' + (i+1) + '</span>'
+        + '<select id="ftEvType' + i + '" aria-label="사건 ' + (i+1) + ' 유형">'
+        + EVENT_TYPES.map(function(e){ return '<option value="' + e.v + '">' + esc(e.label) + '</option>'; }).join('')
+        + '</select>'
+        + '<input type="number" id="ftEvYear' + i + '" min="1930" max="' + new Date().getFullYear() + '" inputmode="numeric" placeholder="연도 (예: 2021)" aria-label="사건 ' + (i+1) + ' 연도">'
+        + '</div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function eventLabelOf(v){
+    for (var i=0;i<EVENT_TYPES.length;i++) if (EVENT_TYPES[i].v===v) return EVENT_TYPES[i].label;
+    return '';
+  }
+  function readSelection(){
+    var sel = { hint:'none', traits:[], temp:'', hum:'', healthItems:[], events:[] };
+    var hr = document.querySelector('input[name="ftHint"]:checked');
+    if (hr) sel.hint = hr.value;
+    var boxes = document.querySelectorAll('#ftChecklist input[data-trait]:checked');
+    for (var i=0;i<boxes.length;i++){
+      var id = boxes[i].getAttribute('data-trait');
+      for (var j=0;j<TRAITS.length;j++) if (TRAITS[j].id===id) sel.traits.push(TRAITS[j]);
+    }
+    var tr = document.querySelector('input[name="ftTemp"]:checked');
+    if (tr) sel.temp = tr.value;
+    var hu = document.querySelector('input[name="ftHum"]:checked');
+    if (hu) sel.hum = hu.value;
+    var hbs = document.querySelectorAll('#ftChecklist input[data-health]:checked');
+    for (var k=0;k<hbs.length;k++) sel.healthItems.push(hbs[k].getAttribute('data-health'));
+
+    var maxY = new Date().getFullYear();
+    for (var s=0;s<EVENT_SLOTS;s++){
+      var yEl = $('ftEvYear' + s), tEl = $('ftEvType' + s);
+      var raw = String((yEl && yEl.value) || '').replace(/\s/g,'');
+      if (!raw) continue;
+      var num = Number(raw.replace(/[^0-9]/g,''));
+      var evErr = '';
+      if (!/^\d{4}$/.test(raw.replace(/[^0-9]/g,'')) || !(num >= 1930 && num <= maxY)) evErr = '사건 ' + (s+1) + '의 연도를 네 자리 숫자(1930~' + maxY + '년, 예: 2021)로 입력해 주세요.';
+      sel.events.push({ type:(tEl?tEl.value:'job'), label:eventLabelOf(tEl?tEl.value:'job'), year:num, err:evErr });
+    }
+    return sel;
+  }
+  function firstEventError(sel){
+    for (var i=0;i<sel.events.length;i++) if (sel.events[i].err) return sel.events[i].err;
+    return '';
+  }
+  function clueCount(sel){
+    var n = 0;
+    if (sel.hint && sel.hint !== 'none') n++;
+    if (sel.traits.length) n++;
+    if (sel.temp) n++;
+    if (sel.hum) n++;
+    if (sel.healthItems.length) n++;
+    if (sel.events.length) n++;
+    return n;
+  }
+  function labelOf(rows, v){ for (var i=0;i<rows.length;i++) if (rows[i].v===v) return rows[i].label; return ''; }
+  function healthLabel(id){ for (var i=0;i<HEALTH_ROWS.length;i++) if (HEALTH_ROWS[i].id===id) return HEALTH_ROWS[i].label; return ''; }
+
+  function buildMemo(){
+    var sel = readSelection();
+    var out = [];
+    out.push('[내 태어난 시간 찾기 체크리스트]');
+    var nm = ($('tmName') && $('tmName').value.trim()) || '';
+    var gd = ($('tmGender') && $('tmGender').value) || '';
+    var dob = ($('tmDob') && $('tmDob').value) || '';
+    var info = [];
+    if (nm) info.push('성함: ' + nm + (gd ? ' (' + gd + '성)' : ''));
+    else if (gd) info.push('성별: ' + gd + '성');
+    if (dob) info.push('생년월일: ' + dob + ' (양력)');
+    if (info.length) { out.push(info.join(' / ')); }
+    out.push('');
+    if (sel.hint && sel.hint !== 'none') out.push('① 시간대 기억: ' + labelOf(HINT_ROWS, sel.hint));
+    if (sel.traits.length) {
+      out.push('② 평소 모습 (' + sel.traits.length + '개 체크)');
+      sel.traits.forEach(function(t){ out.push('  · [' + t.group + '] ' + t.text); });
+    }
+    if (sel.temp) out.push('③ 체질 온도: ' + labelOf(TEMP_ROWS, sel.temp));
+    if (sel.hum) out.push('④ 몸의 온·습: ' + labelOf(HUM_ROWS, sel.hum));
+    if (sel.healthItems.length) {
+      out.push('⑤ 생활 리듬·예민도 (' + sel.healthItems.length + '개 체크)');
+      sel.healthItems.forEach(function(id){ out.push('  · ' + healthLabel(id)); });
+    }
+    var evs = sel.events.filter(function(e){ return e.year && !e.err; });
+    if (evs.length) {
+      out.push('⑥ 크게 바뀐 해:');
+      evs.forEach(function(e){ out.push('  · ' + e.label + ' (' + e.year + ')'); });
+    }
+    return { text: out.join('\n'), sel: sel, clues: clueCount(sel), name: nm, gender: gd, dob: dob };
+  }
+
+  function pickedItem(){
+    var r = document.querySelector('input[name="timeItem"]:checked');
+    return r ? r.value : 'time';
+  }
+  function orderHref(){
+    var it = pickedItem();
+    var memo = buildMemo();
+    var q = ['item=' + encodeURIComponent(it), 'unknown=1'];
+    if (memo.name) q.push('name=' + encodeURIComponent(memo.name));
+    if (memo.dob) q.push('dob=' + encodeURIComponent(memo.dob));
+    if (memo.gender) q.push('gender=' + encodeURIComponent(memo.gender));
+    return '/order/?' + q.join('&');
+  }
+
+  function setStatus(msg, kind){
+    var s = $('ckStatus');
+    if (!s) return;
+    s.textContent = msg;
+    s.className = 'status' + (kind === 'ok' ? ' is-ok' : kind === 'err' ? ' is-err' : '');
+  }
+
+  function refresh(){
+    var memo = buildMemo();
+    $('clueSummary').innerHTML = memo.clues
+      ? '체크 현황 — <b>' + memo.sel.traits.length + '개 평소 모습</b> · 체질 ' + ((memo.sel.temp?1:0)+(memo.sel.hum?1:0)) + ' · 생활 리듬 ' + memo.sel.healthItems.length + '개 · 사건 연도 ' + memo.sel.events.filter(function(e){return e.year;}).length + '개' + (memo.sel.hint !== 'none' ? ' · 시간대 기억 1' : '')
+      : '아직 체크한 항목이 없습니다. 해당되는 항목을 체크해 주세요.';
+    $('memoPreview').textContent = memo.clues ? memo.text : '아직 체크한 항목이 없습니다.';
+    $('memoDetails').dataset.memo = memo.text;
+    var href = orderHref();
+    $('goOrder').setAttribute('href', href);
+    $('goOrderTop').setAttribute('href', href);
+  }
+
+  function storeOrderInput(){
+    var memo = buildMemo();
+    var payload = { item: pickedItem(), name: memo.name, dob: memo.dob, gender: memo.gender, unknown: true, memo: memo.text };
+    try { sessionStorage.setItem('fimOrderInput', JSON.stringify(payload)); return true; }
+    catch (e) { return false; }
+  }
+
+  function ensureClue(){
+    var memo = buildMemo();
+    var evErr = firstEventError(memo.sel);
+    if (evErr) { setStatus(evErr, 'err'); return false; }
+    if (memo.clues === 0) {
+      setStatus('아직 체크한 항목이 없습니다. ①~⑥ 중 해당되는 것을 하나 이상 체크해 주세요.', 'err');
+      var top = $('check');
+      if (top && top.scrollIntoView) top.scrollIntoView({ behavior:'smooth', block:'start' });
+      return false;
+    }
+    return true;
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function init(){
+    $('ftChecklist').innerHTML = checklistHtml();
+    var h0 = document.querySelector('input[name="ftHint"][value="none"]');
+    if (h0) h0.checked = true;
+
+    document.addEventListener('input', refresh);
+    document.addEventListener('change', refresh);
+    document.querySelectorAll('input[name="timeItem"]').forEach(function(r){ r.addEventListener('change', refresh); });
+    refresh();
+
+    $('goOrder').addEventListener('click', function(ev){
+      if (!ensureClue()) { ev.preventDefault(); return; }
+      if (!storeOrderInput()) {
+        setStatus('브라우저 저장이 막혀 체크 내용을 자동으로 넘기지 못했습니다. 아래 ‘체크리스트 복사해 카톡 상담하기’로 복사해 보내 주세요.', 'err');
+        ev.preventDefault();
+        return;
+      }
+      setStatus('신청서로 넘어갑니다. 체크하신 내용은 신청서의 추가 요청사항에 자동으로 채워집니다.', 'ok');
+    });
+    $('goOrderTop').addEventListener('click', function(ev){
+      var memo = buildMemo();
+      if (memo.clues > 0 && !firstEventError(memo.sel)) storeOrderInput();
+      /* 체크 전이어도 신청서로는 넘어갈 수 있습니다(상품만 선택) */
+    });
+    $('copyKakao').addEventListener('click', function(ev){
+      if (!ensureClue()) { ev.preventDefault(); return; }
+      storeOrderInput();
+      var text = buildMemo().text;
+      copyText(text).then(function(ok){
+        if (ok) setStatus('체크리스트를 복사했습니다. 열린 카카오톡 채팅창에 붙여넣어 보내 주세요. (FIM 개운연구소)', 'ok');
+        else setStatus('복사가 막혔습니다. 아래 “신청서에 전달될 내용 미리보기”를 펼쳐 길게 눌러 복사해 주세요.', 'err');
+      });
+    });
+    $('resetBtn').addEventListener('click', function(){
+      $('ftChecklist').innerHTML = checklistHtml();
+      var h = document.querySelector('input[name="ftHint"][value="none"]');
+      if (h) h.checked = true;
+      refresh();
+      setStatus('체크를 초기화했습니다. 성함·생년월일은 그대로 두었습니다.', 'ok');
+      var el = $('check');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    $('copyAcct').addEventListener('click', function(){
+      var btn = $('copyAcct');
+      copyText('신한은행 325-044-41006 (예금주 김만)').then(function(ok){
+        if (!ok) return;
+        btn.classList.add('done');
+        var old = btn.textContent;
+        btn.textContent = '복사됨';
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent = old; }, 1600);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

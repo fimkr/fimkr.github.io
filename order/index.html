@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FIM 신청서 · 상품 선택과 입금 안내 | FIM</title>
-<meta name="description" content="FIM 사주·개명·궁합·택일·개운그림 신청서. 상품을 고르고 인적사항을 넣으면 신청 내역과 입금 계좌를 한 번에 확인할 수 있습니다.">
+<meta name="description" content="FIM 사주·개명·궁합·택일·개운그림·내 태어난 시간 찾기 신청서. 상품을 고르고 인적사항을 넣으면 신청 내역과 입금 계좌를 한 번에 확인할 수 있습니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fim.kr/order/">
 <style>:root{
@@ -144,6 +144,8 @@ footer a{color:var(--ink-2)}
       <p class="lead">한 건만 고르셔도 되고, 세트를 고르시면 구성이 함께 진행됩니다.</p>
       <div class="items" id="items">
         <label class="item"><input type="radio" name="item" value="saju"><span class="dot"></span><span class="body"><span class="nm">FIM SAJU · 사주 정밀 분석</span><span class="sub">원국 4주 + 6주 대세월운, 용신·기신, 건강 리듬, 고객용 PDF</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="time"><span class="dot"></span><span class="body"><span class="nm">내 태어난 시간 찾기</span><span class="sub">1분 체크리스트 · 12시진 교차 분석 · 유력 1~2순위 후보와 근거 · A4 PDF</span></span><span class="pr">19,000원<small>25,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="timeset"><span class="dot"></span><span class="body"><span class="nm">내 태어난 시간 찾기 + 정식 사주 세트</span><span class="sub">출생시간 후보 찾기 + FIM SAJU 사주 정밀 분석(원국 4주 + 6주 대세월운)</span></span><span class="pr">39,000원<small>51,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="naming"><span class="dot"></span><span class="body"><span class="nm">FIM NAMING · 개명·작명</span><span class="sub">자원오행 새 이름 1~9순위, 수리 4격, 자해, 인명용 한자 확인</span></span><span class="pr">59,000원<small>77,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="alias"><span class="dot"></span><span class="body"><span class="nm">아호(雅號) 제안</span><span class="sub">개명·작명과 함께 또는 단독 신청</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="match"><span class="dot"></span><span class="body"><span class="nm">FIM MATCH · 정식 궁합</span><span class="sub">겉궁합·속궁합, 10년 흐름, 부부 침실 개운그림 처방, PDF</span></span><span class="pr">34,000원<small>44,000원</small></span></label>
@@ -356,6 +358,8 @@ footer a{color:var(--ink-2)}
   'use strict';
   var ITEMS={
     saju:{name:'FIM SAJU · 사주 정밀 분석',price:29000,was:38000},
+    time:{name:'내 태어난 시간 찾기',price:19000,was:25000},
+    timeset:{name:'내 태어난 시간 찾기 + 정식 사주 세트',price:39000,was:51000},
     naming:{name:'FIM NAMING · 개명·작명',price:59000,was:77000},
     alias:{name:'아호(雅號) 제안',price:29000,was:38000},
     match:{name:'FIM MATCH · 정식 궁합',price:34000,was:44000},
@@ -371,6 +375,7 @@ footer a{color:var(--ink-2)}
   var NEEDS_ART=['art','artwith','couple','newname'];
   var NEEDS_B=['match','couple'];
   var NEEDS_BABY=['birth','birthset','newname'];
+  var NEEDS_TIME=['time','timeset'];
   var $=function(id){return document.getElementById(id);};
   function won(n){return n.toLocaleString('ko-KR')+'원';}
 
@@ -393,6 +398,8 @@ footer a{color:var(--ink-2)}
     $('matchCard').style.display=NEEDS_B.indexOf(it)>=0?'block':'none';
     $('babyField').style.display=NEEDS_BABY.indexOf(it)>=0?'block':'none';
     $('hanjaTitle').innerHTML=(NEEDS_BABY.indexOf(it)>=0?'이름 한자 · 아기 정보':'이름 한자')+' <span style="font-size:12.5px;font-weight:600;color:var(--muted)">(개명·작명·기존 이름 감정용)</span>';
+    if(NEEDS_TIME.indexOf(it)>=0){$('unknown').checked=true;$('time').disabled=true;$('time').value='';$('unknown').dataset.auto='1';}
+    else if($('unknown').dataset.auto==='1'){$('unknown').checked=false;$('time').disabled=false;delete $('unknown').dataset.auto;}
     renumber();
   }
   document.querySelectorAll('input[name=item],input[name=frame]').forEach(function(r){
@@ -431,6 +438,8 @@ footer a{color:var(--ink-2)}
     }else{
       setVal('name',prefill.name||'');setVal('dob',prefill.dob||'');setVal('time',prefill.time||'');
       if(prefill.unknown){$('unknown').checked=true;$('time').disabled=true;}
+      if(prefill.gender){var gr=document.querySelector('input[name=gender][value="'+prefill.gender+'"]');if(gr)gr.checked=true;}
+      if(prefill.memo){setVal('memo',prefill.memo);}
       if(prefill.item==='naming'&&prefill.han){
         var hs=Array.from(prefill.han);
         if(hs.length){setVal('hanSurname',hs[0]);setVal('hanName',hs.slice(1).join(''));}
@@ -443,7 +452,9 @@ footer a{color:var(--ink-2)}
     if(rr) rr.checked=true;
   }
   setVal('name',q.get('name'));setVal('dob',q.get('dob'));setVal('time',q.get('time'));
+  if(q.get('gender')){var grq=document.querySelector('input[name=gender][value="'+q.get('gender')+'"]');if(grq)grq.checked=true;}
   if(q.get('unknown')==='1'){$('unknown').checked=true;$('time').disabled=true;}
+  if(q.get('memo'))setVal('memo',q.get('memo'));
   setVal('hanSurname',q.get('hanSurname'));setVal('hanName',q.get('hanName'));
   setVal('email',q.get('email'));setVal('phone',q.get('phone'));
   sync();
