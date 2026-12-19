@@ -277,6 +277,10 @@ footer .links a:hover{color:var(--gold)}
   .parts li{padding:10px 10px 10px 36px}
   .parts li::before{left:9px;top:11px}
 }
+/* 인라인 출처 표시 — 내용이 언급되는 자리에서 고전·공식 기준을 조용히 강조 */
+.cite{display:inline;font-weight:700;font-size:.9em;line-height:1.55;color:#6a5331;background:rgba(201,172,127,.16);border:1px solid rgba(169,136,90,.30);border-radius:5px;padding:1px 5px;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.toc li span.cite,.parts li span.cite{display:inline;font-size:.9em;font-weight:700;color:#6a5331;line-height:1.55}
+.lock .cite{color:#ecd3a0;background:rgba(201,172,127,.18);border-color:rgba(201,172,127,.38)}
 </style>
 </head>
 <body>
@@ -289,7 +293,7 @@ footer .links a:hover{color:var(--gold)}
   <header class="hero">
     <div class="eyebrow">FIM MATCH · 무료 진단</div>
     <h1>두 사람,<br>밖에서 보면 어떤 결인지.</h1>
-    <p>두 사람의 원국 4주를 나란히 놓고, 천간과 년지·월지의 관계로 겉궁합 1차 점수를 계산합니다. 결제 없이 먼저 확인해 보세요.</p>
+    <p>두 사람의 원국 4주를 나란히 놓고, 천간과 년지·월지의 관계로 겉궁합 1차 점수를 계산합니다. 결제 없이 먼저 확인해 보세요. 두 원국 대조는 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>·<span class="cite">『궁통보감(窮通寶鑑)』</span> 기준 교차 계산이며, 만세력 절입 시각은 <span class="cite">한국천문연구원(KASI)</span> 기준입니다.</p>
     <div class="free-pill">무료 · 겉궁합 1차 점수</div>
   </header>
 
@@ -395,7 +399,7 @@ footer .links a:hover{color:var(--gold)}
         <div class="vs-box aff">
           <div class="vs-k">애정도 <small>愛情度 · Affection</small></div>
           <h3>일상 호흡 · 정서 교류</h3>
-          <p>같은 공간에서 기분과 생각을 얼마나 편하게 주고받는지 보는 점수입니다. 두 사람의 원국(原局, 태어난 순간의 사주 여덟 글자)에서 밖으로 드러나는 자리 — 일간(日干, 태어난 날의 하늘 글자)과 년지·월지(年支·月支, 해와 달의 땅 글자) — 의 관계를 기본으로 하고, 해마다 들어오는 세운(歲運, 1년 단위 해 흐름)·대운(大運, 10년 단위 큰 흐름)이 좋은 기운(용신 用神)인지 부담을 주는 기운(기신 忌神)인지, 합(合)·충(衝)을 이루는지에 따라 점수를 가감합니다.</p>
+          <p>같은 공간에서 기분과 생각을 얼마나 편하게 주고받는지 보는 점수입니다. 두 사람의 원국(原局, 태어난 순간의 사주 여덟 글자)에서 밖으로 드러나는 자리 — 일간(日干, 태어난 날의 하늘 글자)과 년지·월지(年支·月支, 해와 달의 땅 글자) — 의 관계를 기본으로 하고, 해마다 들어오는 세운(歲運, 1년 단위 해 흐름)·대운(大運, 10년 단위 큰 흐름)이 좋은 기운(용신 用神)인지 부담을 주는 기운(기신 忌神)인지, 합(合)·충(衝)을 이루는지에 따라 점수를 가감합니다. 판정 기준은 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>·<span class="cite">『궁통보감(窮通寶鑑)』</span>입니다.</p>
           <ul class="vs-list">
             <li><b>한 줄로</b> 같이 밥 먹고 대화하는 일상의 온도</li>
             <li><b>보는 자리</b> 일간 · 년지 · 월지 (밖에서 보이는 호흡)</li>
@@ -405,7 +409,7 @@ footer .links a:hover{color:var(--gold)}
         <div class="vs-box int">
           <div class="vs-k">속궁합 <small>Intimacy</small></div>
           <h3>둘만의 끌림 · 밀착 케미</h3>
-          <p>가까운 자리에서 몸과 마음이 얼마나 가깝게 붙는지 보는 점수입니다. 일지(日支, 태어난 날의 땅 글자 · 배우자 자리)와 시지(時支, 태어난 시각의 땅 글자)에 조후(調候, 사주의 온도·습도 균형)와 표현 에너지를 겹쳐, 6주(6柱, 원국 4주 + 대운·세운 2주) 온습(溫濕)으로 계산합니다. 서로 부족한 기운을 채워 주는지, 같은 방향으로 과열되는지도 함께 봅니다.</p>
+          <p>가까운 자리에서 몸과 마음이 얼마나 가깝게 붙는지 보는 점수입니다. 일지(日支, 태어난 날의 땅 글자 · 배우자 자리)와 시지(時支, 태어난 시각의 땅 글자)에 조후(調候, 사주의 온도·습도 균형)와 표현 에너지를 겹쳐, 6주(6柱, 원국 4주 + 대운·세운 2주) 온습(溫濕)으로 계산합니다. 조후(온도·습도) 판정은 <span class="cite">『궁통보감(窮通寶鑑)』</span> 기준입니다. 서로 부족한 기운을 채워 주는지, 같은 방향으로 과열되는지도 함께 봅니다.</p>
           <ul class="vs-list">
             <li><b>한 줄로</b> 둘만 있을 때의 끌림과 밀착 케미</li>
             <li><b>보는 자리</b> 일지 · 시지 · 조후(온도·습도) · 표현 에너지</li>
@@ -436,7 +440,7 @@ footer .links a:hover{color:var(--gold)}
           </tbody>
         </table>
       </div>
-      <p class="note">점수 옆 증감은 애정도 원국 기본 53점 대비 차이입니다. 해마다 세운(歲運, 1년 단위 해 흐름)과 대운(大運, 10년 단위 큰 흐름)이 두 사람 원국에 들어와 용신(用神, 나에게 보탬이 되는 기운)에는 +, 기신(忌神, 부담을 주는 기운)에는 −, 천간(天干, 하늘 글자)·지지(地支, 땅 글자)의 합·충에는 ±를 가감해 계산합니다. 정식 리포트에는 해마다의 상세 근거와 주의할 해의 대처가 함께 실립니다.</p>
+      <p class="note">점수 옆 증감은 애정도 원국 기본 53점 대비 차이입니다. 해마다 세운(歲運, 1년 단위 해 흐름)과 대운(大運, 10년 단위 큰 흐름)이 두 사람 원국에 들어와 용신(用神, 나에게 보탬이 되는 기운)에는 +, 기신(忌神, 부담을 주는 기운)에는 −, 천간(天干, 하늘 글자)·지지(地支, 땅 글자)의 합·충에는 ±를 가감해 계산합니다. 판정 기준은 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>·<span class="cite">『궁통보감(窮通寶鑑)』</span> 기준 교차 계산입니다. 정식 리포트에는 해마다의 상세 근거와 주의할 해의 대처가 함께 실립니다.</p>
     </div>
 
     <div class="card">
@@ -444,7 +448,7 @@ footer .links a:hover{color:var(--gold)}
       <ol class="parts">
         <li><b>1. 겉궁합 점수 <small>밖에서 보이는 궁합 · Surface</small></b><span>무료 1차 점수(일간 日干 40% + 년지·월지 年支·月支 60%)에 두 사람의 용신(用神, 나에게 보탬이 되는 기운)·기신(忌神, 부담을 주는 기운) 보완을 더해 다시 계산한 점수와 근거</span></li>
         <li><b>2. 속궁합 점수 <small>가까운 사이의 궁합 · Intimacy</small></b><span>일지(日支, 태어난 날의 땅 글자 · 배우자 자리)와 시지(時支, 태어난 시각의 땅 글자), 조후(調候, 사주의 온도·습도 균형), 표현 에너지를 겹친 6주 온습(6柱 溫濕) 점수와 근거</span></li>
-        <li><b>3. 일지 교차 공망·해공 <small>日支 交叉 空亡 · 解空</small></b><span>일지(배우자 자리)가 상대의 공망(空亡, 기운이 비어 거리감이 생기는 자리)에 드는지, 두 사람 지지의 합(合, 부드럽게 붙는 관계)·충(衝, 정면으로 부딪히는 관계)·형(刑, 서로 견제하는 관계)으로 그 빈자리가 풀리는지(해공 解空)를 나눠 정리</span></li>
+        <li><b>3. 일지 교차 공망·해공 <small>日支 交叉 空亡 · 解空</small></b><span>일지(배우자 자리)가 상대의 공망(空亡, 기운이 비어 거리감이 생기는 자리)에 드는지, 두 사람 지지의 합(合, 부드럽게 붙는 관계)·충(衝, 정면으로 부딪히는 관계)·형(刑, 서로 견제하는 관계)으로 그 빈자리가 풀리는지(해공 解空)를 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>·<span class="cite">『궁통보감(窮通寶鑑)』</span> 기준으로 교차 계산해 나눠 정리</span></li>
         <li><b>4. 원진·귀문 주의 <small>怨嗔 · 鬼門</small></b><span>지지가 서로 서운하게 부딪히는 자리(원진 怨嗔), 같은 기둥끼리(년↔년·월↔월·일↔일·시↔시) 정면으로 부딪히는 직방살(直方殺), 생각이 꼬이기 쉬운 귀문(鬼門)을 짚고 피해 가는 법을 안내</span></li>
         <li><b>5. 10년 대세운 흐름표 <small>大運·歲運 · 해마다 겹치는 큰 흐름</small></b><span>해마다의 애정도·속궁합 점수, 피크의 해와 주의할 해, 대운·세운의 용신·기신·합충 가감 근거</span></li>
         <li><b>6. 서로에게 채워 주는 기운 <small>用神 · 忌神</small></b><span>용신·기신 보완으로 본 서로에게 필요한 기운, 부부 침실 개운그림 처방, 두 원국 대조 근거 표, 고객용 PDF(4주·6주)</span></li>
@@ -3680,6 +3684,7 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
     var note=[];
     note.push('가운데 일주(나)의 위 글자가 일간입니다.');
     if(A.unknown||B.unknown) note.push('출생시간을 모르는 사람은 시주를 빼고 계산했습니다.');
+    note.push('만세력 절입 시각은 한국천문연구원(KASI) 기준입니다.');
     $('pairNote').textContent=note.join(' ');
 
     var r=Math.round(outer);
