@@ -386,6 +386,10 @@ footer .links a:hover{color:var(--gold)}
   .ml-god{font-size:10px;padding:1px 4px}
   .ml-mo-rel,.ml-mo-take,.ml-mo-period{font-size:10px}
 }
+/* 인라인 출처 표시 — 내용이 언급되는 자리에서 고전·공식 기준을 조용히 강조 */
+.cite{display:inline;font-weight:700;font-size:.9em;line-height:1.55;color:#6a5331;background:rgba(201,172,127,.16);border:1px solid rgba(169,136,90,.30);border-radius:5px;padding:1px 5px;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.toc li span.cite,.parts li span.cite{display:inline;font-size:.9em;font-weight:700;color:#6a5331;line-height:1.55}
+.lock .cite{color:#ecd3a0;background:rgba(201,172,127,.18);border-color:rgba(201,172,127,.38)}
 </style>
 </head>
 <body>
@@ -398,7 +402,7 @@ footer .links a:hover{color:var(--gold)}
   <header class="hero">
     <div class="eyebrow">FIM SAJU · 무료 진단</div>
     <h1>내 사주, 어디로<br>치우쳐 있는지부터.</h1>
-    <p>생년월일과 태어난 시간만 넣으면 원국 4주와 오행 분포를 바로 보여 드립니다. 어려운 말 없이, 같은 입력이면 같은 답이 나오는 계산으로 확인하세요.</p>
+    <p>생년월일과 태어난 시간만 넣으면 원국 4주와 오행 분포를 바로 보여 드립니다. 어려운 말 없이, 같은 입력이면 같은 답이 나오는 계산으로 확인하세요. 만세력 절입 시각은 <span class="cite">한국천문연구원(KASI)</span> 기준이고, 억부·통관·십신·격국은 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span> 원리를 따릅니다.</p>
     <div class="free-pill">무료 · 결제 정보 없이 시작</div>
   </header>
 
@@ -449,7 +453,7 @@ footer .links a:hover{color:var(--gold)}
     <section class="card">
       <div class="panel-head"><h2>원국 4주 오행 분포</h2><span class="mini">조후 정량엔진 기준</span></div>
       <div class="bars" id="bars"></div>
-      <p class="note" style="margin-top:10px">막대와 비율은 정식 리포트와 같은 조후 정량엔진으로 계산합니다. 시간을 모르면 시주를 뺀 3주 기준이라, 0으로 나온 오행은 시주에 있을 수 있습니다.</p>
+      <p class="note" style="margin-top:10px">막대와 비율은 정식 리포트와 같은 조후(계절 온습) 정량엔진 — <span class="cite">『궁통보감(窮通寶鑑)』</span> 120격 기준 FIM 정량 분석 — 으로 계산합니다. 시간을 모르면 시주를 뺀 3주 기준이라, 0으로 나온 오행은 시주에 있을 수 있습니다.</p>
       <div class="teaser persona">
         <b>성격 급소 · 겉과 속</b>
         <p id="tease1"></p>
@@ -468,7 +472,7 @@ footer .links a:hover{color:var(--gold)}
 
     <section class="card" id="lifeCard" aria-labelledby="lifeTitle">
       <div class="panel-head"><h2 id="lifeTitle">생애 4단계 흐름</h2><span class="mini">초년·청년·중년·말년 원국 통변</span></div>
-      <p class="note" id="lifeLead" style="margin:0">원국(原局) 기둥이 맡는 자리와 십신(十神 · Ten Gods)·오행 비율·원국 안의 합충(合沖)·용희신(用喜神) 여부를 실제로 계산해 초년·청년·중년·말년의 기질과 흐름을 짚은 것입니다. 사건이나 시기를 단정하지 않습니다.</p>
+      <p class="note" id="lifeLead" style="margin:0">원국(原局) 기둥이 맡는 자리와 십신(十神 · Ten Gods)·오행 비율·원국 안의 합충(合沖)·용희신(用喜神) 여부를 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>의 억부·통관·격국 원리로 실제로 계산해 초년·청년·중년·말년의 기질과 흐름을 짚은 것입니다. 사건이나 시기를 단정하지 않습니다.</p>
       <div class="life-yong-summary" id="lifeYong"></div>
       <ol class="life-stages" id="lifeStages"></ol>
       <div class="teaser bridge life-connect" id="lifeBridge"></div>
@@ -507,8 +511,8 @@ footer .links a:hover{color:var(--gold)}
     <div class="sec-head">
       <div class="eyebrow">FIM SAJU · 정식 리포트 미리보기</div>
       <h2 id="mlTitle">정식 6주 사주 리포트에 들어가는<br>월운력 2종 샘플</h2>
-      <p>위 무료 진단은 타고난 원국(原局 · Natal Chart · 태어난 순간의 여덟 글자)까지입니다. 정식 리포트에는 여기에 <b>10년 흐름인 대운(大運 · Major Luck · 10년 흐름)</b>, <b>1년 흐름인 세운(歲運 · Annual Luck · 1년 흐름)</b>, <b>한 달 흐름인 월운(月運 · Monthly Luck · 한 달 흐름)</b>을 더해 — <b>언제 밀고 나가고, 언제 조심할지</b>를 한 표와 12칸 달력으로 정리한 <b>월운력 2종</b>이 들어갑니다. 아래는 가상 인물 <b>서연</b>(1992-04-12 10:30 서울)을 FIM Saju v426으로 실제 계산한 결과 그대로를 보여 드리는 샘플입니다.</p>
-      <p class="sample-warn">※ 가상 샘플 — 실제 인물이 아닌 예시 <b>서연</b>의 명식으로 계산한 정식 리포트의 일부입니다. 신청하시면 신청하신 분의 생년월일·태어난 시간으로 같은 형식의 월운력 2종과 정밀 통변을 받게 됩니다. 월운은 음력 달이 아니라 <b>절입(節入 · Solar Term Start · 24절기로 달이 바뀌는 날)</b> 기준입니다.</p>
+      <p>위 무료 진단은 타고난 원국(原局 · Natal Chart · 태어난 순간의 여덟 글자)까지입니다. 정식 리포트에는 여기에 <b>10년 흐름인 대운(大運 · Major Luck · 10년 흐름)</b>, <b>1년 흐름인 세운(歲運 · Annual Luck · 1년 흐름)</b>, <b>한 달 흐름인 월운(月運 · Monthly Luck · 한 달 흐름)</b>을 더해 — <b>언제 밀고 나가고, 언제 조심할지</b>를 한 표와 12칸 달력으로 정리한 <b>월운력 2종</b>이 들어갑니다. 아래는 가상 인물 <b>서연</b>(1992-04-12 10:30 서울)을 FIM Saju v426으로 실제 계산한 결과 그대로를 보여 드리는 샘플입니다. 대운·세운·월운 판정은 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>의 억부·통관·십신 격국에 <span class="cite">『궁통보감(窮通寶鑑)』</span> 조후를 더해 계산합니다.</p>
+      <p class="sample-warn">※ 가상 샘플 — 실제 인물이 아닌 예시 <b>서연</b>의 명식으로 계산한 정식 리포트의 일부입니다. 신청하시면 신청하신 분의 생년월일·태어난 시간으로 같은 형식의 월운력 2종과 정밀 통변을 받게 됩니다. 월운은 음력 달이 아니라 <b>절입(節入 · Solar Term Start · 24절기로 달이 바뀌는 날)</b> 기준입니다. 절입 시각은 <span class="cite">한국천문연구원(KASI)</span> 기준이고, 출생 도시의 경도 보정(평균태양시)을 적용합니다.</p>
     </div>
 
     <div class="ml-gloss" aria-label="월운력 용어 읽는 법">
@@ -540,7 +544,7 @@ footer .links a:hover{color:var(--gold)}
         <h2 id="ml1Title">① 현대 대세월운력 <small>Modern Luck Matrix</small></h2>
         <span class="mini">정식 리포트 · 서연 2026년 샘플</span>
       </div>
-      <p class="ml-lead">대운(大運 · Major Luck · 10년 흐름) → 세운(歲運 · Annual Luck · 1년 흐름) → 월운(月運 · Monthly Luck · 한 달 흐름) 순서로 펼쳐 보는 판정표입니다. 10년 중 지금 어느 흐름에 있고, 그해 12개월이 어떤 십신(十神 · Ten Gods · 나와 다른 기운의 관계)으로 들어와 어느 일에 힘이 실리는지 한 표로 봅니다.</p>
+      <p class="ml-lead">대운(大運 · Major Luck · 10년 흐름) → 세운(歲運 · Annual Luck · 1년 흐름) → 월운(月運 · Monthly Luck · 한 달 흐름) 순서로 펼쳐 보는 판정표입니다. 10년 중 지금 어느 흐름에 있고, 그해 12개월이 어떤 십신(十神 · Ten Gods · 나와 다른 기운의 관계)으로 들어와 어느 일에 힘이 실리는지 한 표로 봅니다. 판정은 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span> 억부·통관·십신 격국과 <span class="cite">『궁통보감(窮通寶鑑)』</span> 조후 기준입니다.</p>
 
       <div class="ml-sub">지금 흐르는 대운(大運 · Major Luck · 10년 흐름) 세 개</div>
       <div class="ml-dw-list">
@@ -4692,9 +4696,9 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
       var yongEl=document.getElementById('lifeYong');
       var bridge=document.getElementById('lifeBridge');
       if(lead){
-        lead.textContent = tu
-          ? '출생시간을 몰라 시주(時柱 · Hour Pillar · 자녀·결실 자리)를 뺀 원국(原局 · Natal Chart · 태어난 순간의 여섯 글자) 3주(6자) 기준입니다. 시주가 빠진 만큼 말년기 흐름은 단정하지 않았습니다. 년주(年柱 · Year Pillar · 초년 배경)·월주(月柱 · Month Pillar · 사회)·일주(日柱 · Day Pillar · 나와 생활)의 기둥과 십신(十神 · Ten Gods · 나와 관계된 열 가지 기운)·오행(五行 · Five Elements) 비율·원국 안의 합충(合沖 · Combination & Clash)·용희신(用喜神 · Favorable & Joyous Elements) 여부를 실제로 계산해 읽은 타고난 기질과 흐름입니다.'
-          : '원국(原局 · Natal Chart · 태어난 순간의 여덟 글자)의 네 기둥 — 년주(年柱 · Year Pillar · 초년 배경), 월주(月柱 · Month Pillar · 사회), 일주(日柱 · Day Pillar · 나와 생활), 시주(時柱 · Hour Pillar · 결실) — 과 십신(十神 · Ten Gods · 나와 관계된 열 가지 기운)·오행(五行 · Five Elements) 비율·원국 안의 합충(合沖 · Combination & Clash)·용희신(用喜神 · Favorable & Joyous Elements) 여부를 실제로 계산해 초년·청년·중년·말년의 기질과 흐름을 짚은 것입니다. 사건이나 시기를 단정하지 않습니다.';
+        lead.innerHTML = tu
+          ? '출생시간을 몰라 시주(時柱 · Hour Pillar · 자녀·결실 자리)를 뺀 원국(原局 · Natal Chart · 태어난 순간의 여섯 글자) 3주(6자) 기준입니다. 시주가 빠진 만큼 말년기 흐름은 단정하지 않았습니다. 년주(年柱 · Year Pillar · 초년 배경)·월주(月柱 · Month Pillar · 사회)·일주(日柱 · Day Pillar · 나와 생활)의 기둥과 십신(十神 · Ten Gods · 나와 관계된 열 가지 기운)·오행(五行 · Five Elements) 비율·원국 안의 합충(合沖 · Combination & Clash)·용희신(用喜神 · Favorable & Joyous Elements) 여부를 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>의 억부·통관·격국 원리로 실제로 계산해 읽은 타고난 기질과 흐름입니다.'
+          : '원국(原局 · Natal Chart · 태어난 순간의 여덟 글자)의 네 기둥 — 년주(年柱 · Year Pillar · 초년 배경), 월주(月柱 · Month Pillar · 사회), 일주(日柱 · Day Pillar · 나와 생활), 시주(時柱 · Hour Pillar · 결실) — 과 십신(十神 · Ten Gods · 나와 관계된 열 가지 기운)·오행(五行 · Five Elements) 비율·원국 안의 합충(合沖 · Combination & Clash)·용희신(用喜神 · Favorable & Joyous Elements) 여부를 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>의 억부·통관·격국 원리로 실제로 계산해 초년·청년·중년·말년의 기질과 흐름을 짚은 것입니다. 사건이나 시기를 단정하지 않습니다.';
       }
       if(yongEl){
         var roleTxt=[];
@@ -4895,6 +4899,7 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
     note.push('가운데 일주(나)의 위 글자가 일간입니다 — '+(p.d&&p.d[0]?han(p.d[0])+'('+read(p.d[0])+')':'—'));
     if(cal==='lunar') note.push('음력 생일은 양력 '+solar+'로 바꿔 계산했습니다.');
     if(unknown) note.push('출생시간을 몰라 시주를 비워 두고 년·월·일 3주로 계산했습니다.');
+    note.push('만세력 절입 시각은 한국천문연구원(KASI) 기준입니다.');
     $('boardNote').textContent=note.join(' · ');
 
     var rr=ratioOf(quant);
