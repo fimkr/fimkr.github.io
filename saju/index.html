@@ -226,6 +226,32 @@ footer .links a:hover{color:var(--gold)}
 .teaser.bridge{background:#faf4e8;border-color:rgba(169,136,90,.34)}
 .teaser.bridge b{color:#7a5a2b}
 .teaser.bridge p{color:#3a2c16;font-weight:600}
+/* 생애 4단계 흐름 (초년·청년·중년·말년) — PC FIM_Saju_v426 생애 4단계 로직 이식 */
+.life-stages{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.life-stage{min-width:0;border:1px solid var(--line-soft);border-left:3px solid var(--gold-2);border-radius:12px;padding:12px 13px;background:#fff}
+.life-stage.is-early{border-left-color:var(--sage)}
+.life-stage.is-youth{border-left-color:#8aa07a}
+.life-stage.is-mid{border-left-color:var(--gold-2)}
+.life-stage.is-late{border-left-color:var(--gold)}
+.ls-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 5px}
+.ls-no{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold-soft);color:#7a5a2b;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.ls-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.ls-age{font-size:11.5px;font-weight:700;color:var(--muted)}
+.ls-anchor{margin-left:auto;font-size:11px;font-weight:800;color:#7a5a2b;background:#faf4e8;border:1px solid rgba(169,136,90,.24);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ls-text{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+.ls-chips{display:flex;flex-wrap:wrap;gap:4px 5px;margin-top:7px}
+.ls-chip{display:inline-block;max-width:100%;padding:1px 8px;border-radius:999px;background:#f6f3ec;border:1px solid var(--line-soft);font-size:11px;font-weight:700;color:var(--ink-2);line-height:1.6}
+.life-yong-summary{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline;margin:10px 0 2px;padding:10px 12px;border-radius:12px;background:#f7f4ee;border:1px solid var(--line-soft);font-size:12px;line-height:1.55;color:var(--ink-2)}
+.life-yong-summary b{flex:0 0 100%;font-size:11.5px;letter-spacing:.04em;color:#7a5a2b}
+.life-yong-summary span{display:inline-block;max-width:100%;padding:2px 8px;border-radius:8px;background:#fff;border:1px solid var(--line-soft);font-weight:700;word-break:keep-all}
+.life-yong-summary span.life-yong-note{display:block;flex:0 0 100%;background:none;border:0;padding:0;font-weight:600;font-size:11px;color:var(--muted);word-break:keep-all}
+.life-connect .life-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;margin-top:2px;border-radius:12px;background:linear-gradient(180deg,#c2a273,#a9885a);color:#201a12;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px -12px rgba(20,16,10,.6);max-width:100%}
+.life-connect .life-cta:hover{filter:brightness(1.05)}
+@media(max-width:420px){
+  .life-stage{padding:11px}
+  .ls-anchor{margin-left:0}
+  .life-connect .life-cta{width:100%;padding:0 10px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -306,6 +332,14 @@ footer .links a:hover{color:var(--gold)}
       </div>
     </section>
 
+    <section class="card" id="lifeCard" aria-labelledby="lifeTitle">
+      <div class="panel-head"><h2 id="lifeTitle">생애 4단계 흐름</h2><span class="mini">초년·청년·중년·말년 원국 통변</span></div>
+      <p class="note" id="lifeLead" style="margin:0">원국(原局) 기둥이 맡는 자리와 십신(十神 · Ten Gods)·오행 비율·원국 안의 합충(合沖)·용희신(用喜神) 여부를 실제로 계산해 초년·청년·중년·말년의 기질과 흐름을 짚은 것입니다. 사건이나 시기를 단정하지 않습니다.</p>
+      <div class="life-yong-summary" id="lifeYong"></div>
+      <ol class="life-stages" id="lifeStages"></ol>
+      <div class="teaser bridge life-connect" id="lifeBridge"></div>
+    </section>
+
     <section class="card">
       <div class="panel-head"><h2>이 화면에서 보는 것 / 정식에서 채워지는 것</h2></div>
       <div class="two-col" id="scopeTable">
@@ -314,13 +348,15 @@ footer .links a:hover{color:var(--gold)}
           <ul class="tick">
             <li>원국 4주 명식표</li>
             <li>오행 분포 비율</li>
+            <li>생애 4단계(초년·청년·중년·말년) 원국 통변</li>
+            <li>원국 기준 용희신 1차 계산</li>
             <li>원국에서 걸리는 곳 2~3가지</li>
           </ul>
         </div>
         <div>
           <div class="title">정식 정밀 통변</div>
           <ul class="tick lockdot">
-            <li>용신·기신과 그 근거</li>
+            <li>용신·기신 상세 판정과 근거 표</li>
             <li>대운·세운·월운 6주 흐름</li>
             <li>한난조습 건강 리듬</li>
             <li>지금 해야 할 일과 조심할 달</li>
@@ -371,7 +407,8 @@ footer .links a:hover{color:var(--gold)}
 </div>
 
 <script>/* FIM free-level engine — 만세력(절입·일주·시주) + 원국 오행 분포 + 음력 변환.
-   정식 리포트의 용신·기신·대운·통변·PDF 코드는 들어 있지 않습니다. */
+   정식 리포트의 용신·기신 상세 판정·대운·통변·PDF 코드는 들어 있지 않습니다.
+   (무료 화면의 생애 4단계 통변은 원국 기준 용희신 1차 계산만 별도 블록에서 사용합니다.) */
 
 /* FIM 조후 정량분석 - 조후 기준표 독립 엔진 v12 (원국 4주 / 일반 6주 지원)
  * 범위: 온도/습도 원점수, 지지 계수, 합충 탐지 및 우선순위 처리.
@@ -3638,6 +3675,633 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
 })();
 
 </script>
+<script id="fim-life-stages-js">
+/* v422 생애 4단계(초년·청년·중년·말년) 원국 통변 — fim.kr/saju 무료 화면 이식.
+   PC FIM_Saju_v426.html의 생애 4단계 원국 통변 로직(buildEarlyNatal/Youth/Mid/Late)을 그대로 옮기고,
+   원국 4주(시간 모름이면 3주)만으로 십신·오행 비율·원국 합충·용희신 여부를 실제로 계산한다.
+   표시 전용: 기존 만세력·조후 정량 계산은 읽지도 바꾸지도 않는다.
+   용희신은 원국 기준 1차 판정이다 — 조후: 페이지 내장 궁통보감 조후 후보표(FIMClimateQuant6V11.getClimateCandidates),
+   억부: 일간을 돕는 기운(비겁·인성) 비율로 신강/신약을 가른 뒤 v426 eokbuElement 규칙,
+   기신: v426 fimGisinReview 원국 기준(합충 보정 후 오행 비율 32% 이상, 일간 오행 제외),
+   희신: 용신을 낳는 오행(GEN[용신], 용신·기신 제외). */
+(function(){
+  'use strict';
+  var ELS=['목','화','토','금','수'];
+  var E_HAN={목:'木',화:'火',토:'土',금:'金',수:'水'};
+  var EL_KO={목:'나무',화:'불',토:'흙',금:'쇠',수:'물'};
+  var STEM_HAN={갑:'甲',을:'乙',병:'丙',정:'丁',무:'戊',기:'己',경:'庚',신:'辛',임:'壬',계:'癸'};
+  var BR_HAN={자:'子',축:'丑',인:'寅',묘:'卯',진:'辰',사:'巳',오:'午',미:'未',신:'申',유:'酉',술:'戌',해:'亥'};
+  var MAIN_QI={자:'계',축:'기',인:'갑',묘:'을',진:'무',사:'병',오:'정',미:'기',신:'경',유:'신',술:'무',해:'임'};
+  var POL={갑:'양',을:'음',병:'양',정:'음',무:'양',기:'음',경:'양',신:'음',임:'양',계:'음'};
+  var GEN={목:'수',화:'목',토:'화',금:'토',수:'금'};
+  var LEAK={목:'화',화:'토',토:'금',금:'수',수:'목'};
+  var CONTROL={목:'토',화:'금',토:'수',금:'목',수:'화'};
+  var CONTROLLED_BY={목:'금',화:'수',토:'목',금:'화',수:'토'};
+  var GROUP_ORDER=['비겁','식상','재성','관성','인성'];
+  var GROUP_HAN={비겁:'比劫',식상:'食傷',재성:'財星',관성:'官星',인성:'印星'};
+  var GRP_EN={비겁:'Peers',식상:'Output',재성:'Wealth',관성:'Authority',인성:'Resource'};
+  var GRP_GLOSS={비겁:'나·동료·주체성 기운', 식상:'표현·재능·활동 기운',
+                 재성:'재물·현실 감각 기운', 관성:'직장·명예·책임 기운', 인성:'문서·배움·도움 기운'};
+  var GOD_HAN={비견:'比肩',겁재:'劫財',식신:'食神',상관:'傷官',편재:'偏財',정재:'正財',편관:'偏官',정관:'正官',편인:'偏印',정인:'正印'};
+  var GOD_EN={비견:'Peer',겁재:'Rival',식신:'Expression',상관:'Eloquence',편재:'Indirect Wealth',정재:'Direct Wealth',
+              편관:'Pressure',정관:'Authority',편인:'Intuition',정인:'Support'};
+  var GOD_GLOSS={비견:'나와 같은 기운·동료·자존심', 겁재:'경쟁·추진·나눠 갖는 기운',
+                 식신:'타고난 재능과 표현력', 상관:'재치 있게 드러내는 표현·비판',
+                 편재:'활동하며 벌어들이는 재물', 정재:'차곡차곡 모으는 재물',
+                 편관:'책임과 압박이 센 자리', 정관:'안정된 직장·명예 자리',
+                 편인:'직관·전문 지식의 기운', 정인:'배움·보호·문서의 기운'};
+  var GOD_GRP={비견:'비겁',겁재:'비겁',식신:'식상',상관:'식상',편재:'재성',정재:'재성',정관:'관성',편관:'관성',정인:'인성',편인:'인성'};
+  var POS_BR={년주:'년지',월주:'월지',일주:'일지',시주:'시지'};
+  var POS_ST={년주:'년간',월주:'월간',일주:'일간',시주:'시간'};
+  var SIX={자축:1,축자:1,인해:1,해인:1,묘술:1,술묘:1,진유:1,유진:1,사신:1,신사:1,오미:1,미오:1};
+  var SEMI={신자:1,자신:1,자진:1,진자:1,해묘:1,묘해:1,묘미:1,미묘:1,인오:1,오인:1,오술:1,술오:1,사유:1,유사:1,유축:1,축유:1};
+  var CLASH={자오:1,오자:1,축미:1,미축:1,인신:1,신인:1,묘유:1,유묘:1,진술:1,술진:1,사해:1,해사:1};
+  var PA={자유:1,유자:1,오묘:1,묘오:1,진축:1,축진:1,술미:1,미술:1,인해:1,해인:1};
+  var HAE={자미:1,미자:1,축오:1,오축:1,인사:1,사인:1,묘진:1,진묘:1,신해:1,해신:1,유술:1,술유:1};
+  var HYEONG_PAIR={자묘:1,묘자:1,진진:1,오오:1,유유:1,해해:1};
+  var HYEONG_HALF={인사:1,사인:1,인신:1,신인:1,축술:1,술축:1,술미:1,미술:1,미축:1,축미:1};
+  var TRIADS=[{key:['인','오','술'],to:'화'},{key:['사','유','축'],to:'금'},{key:['신','자','진'],to:'수'},{key:['해','묘','미'],to:'목'}];
+  var WONJIN=[['자','미'],['축','오'],['인','유'],['묘','신'],['진','해'],['사','술']];
+  var GUIMUN=[['자','유'],['축','오'],['인','미'],['묘','신'],['진','해'],['사','술']];
+  var STEM_COMB={갑기:1,기갑:1,을경:1,경을:1,병신:1,신병:1,정임:1,임정:1,무계:1,계무:1};
+  var STEM_CLASH={갑경:1,경갑:1,을신:1,신을:1,병임:1,임병:1,정계:1,계정:1};
+  var STEMS=['갑','을','병','정','무','기','경','신','임','계'];
+  var BRANCHES=['자','축','인','묘','진','사','오','미','신','유','술','해'];
+
+  function safe(v){ return String(v==null?'':v); }
+  function esc(v){ return safe(v).replace(/[&<>"']/g,function(c){ return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;'; }); }
+  function uniq(list){ var seen={}, out=[]; (list||[]).forEach(function(x){ if(x!=null&&x!==''&&!seen[x]){ seen[x]=1; out.push(x); } }); return out; }
+  function pct1(v){ var n=Number(v); return isFinite(n)?n.toFixed(1)+'%':'0.0%'; }
+  function lastHangul(word){ var t=safe(word); for(var i=t.length-1;i>=0;i--){ var c=t.charCodeAt(i); if(c>=0xAC00&&c<=0xD7A3) return t.charAt(i); } return ''; }
+  function josa2(word,withBat,withoutBat){ var ch=lastHangul(word); if(!ch) return withoutBat; return ((ch.charCodeAt(0)-0xAC00)%28!==0)?withBat:withoutBat; }
+  function jj(word,a,b){ return safe(word)+josa2(word,a,b); }
+  function isPair(list,a,b){ for(var i=0;i<list.length;i++){ if((list[i][0]===a&&list[i][1]===b)||(list[i][0]===b&&list[i][1]===a)) return true; } return false; }
+
+  function tenGod(dayStem, otherStem){
+    var de=SE[dayStem], oe=SE[otherStem]; if(!de||!oe) return '';
+    var same=POL[dayStem]===POL[otherStem];
+    if(oe===de) return same?'비견':'겁재';
+    if(LEAK[de]===oe) return same?'식신':'상관';
+    if(CONTROL[de]===oe) return same?'편재':'정재';
+    if(CONTROLLED_BY[de]===oe) return same?'편관':'정관';
+    if(GEN[de]===oe) return same?'편인':'정인';
+    return '';
+  }
+  function elGroup(dayEl, el){
+    if(!dayEl||!el) return '';
+    if(el===dayEl) return '비겁';
+    if(LEAK[dayEl]===el) return '식상';
+    if(CONTROL[dayEl]===el) return '재성';
+    if(CONTROLLED_BY[dayEl]===el) return '관성';
+    return '인성';
+  }
+  function elFull(e){ return e ? (e+'('+E_HAN[e]+' '+EL_KO[e]+')') : ''; }
+  function grpLab(g){ return g ? (g+'('+GROUP_HAN[g]+' · '+(GRP_EN[g]||'')+' · '+(GRP_GLOSS[g]||'')+')') : ''; }
+  function godLab(g){ return (g&&GOD_HAN[g]) ? (g+'('+GOD_HAN[g]+' · '+(GOD_EN[g]||'')+' · '+(GOD_GLOSS[g]||'')+')') : safe(g); }
+  function godPlain(g){ return (g&&GOD_HAN[g]) ? (g+'('+GOD_HAN[g]+' · '+(GOD_EN[g]||'')+')') : safe(g); }
+  function stemLab(ch){ return STEM_HAN[ch] ? (STEM_HAN[ch]+'('+ch+')') : safe(ch); }
+  function branchLab(ch){ return BR_HAN[ch] ? (BR_HAN[ch]+'('+ch+')') : safe(ch); }
+  function pillarElLab(stem,branch){ var sEl=SE[stem], bEl=BM[branch]; var elTxt=(sEl===bEl)?(EL_KO[sEl]+' '+E_HAN[sEl]):(EL_KO[sEl]+' '+E_HAN[sEl]+'·'+EL_KO[bEl]+' '+E_HAN[bEl]); return safe(stem)+safe(branch)+'('+(STEM_HAN[stem]||safe(stem))+(BR_HAN[branch]||safe(branch))+' · '+elTxt+')'; }
+  function typeLab(kind){
+    var map={충:'沖(충 · Clash)',형:'刑(형 · Punishment)',파:'破(파 · Break)',해:'害(해 · Harm)',합:'合(합 · Combination)',반합:'半合(반합 · Half Combination)',삼합:'三合(삼합 · Triple Combination)',방합:'方合(방합 · Directional Combination)',
+             삼형:'三刑(삼형 · Triple Punishment)',천간합:'天干合(천간합 · Stem Combination)',천간충:'天干沖(천간충 · Stem Clash)',원진:'怨嗔(원진 · Resentment)',귀문:'鬼門(귀문 · Ghost Gate)',공망:'空亡(공망 · Void)'};
+    return map[kind]||kind;
+  }
+  function isHard(kind){ return kind==='충'||kind==='형'||kind==='파'||kind==='해'||kind==='삼형'||kind==='천간충'; }
+  function isSoft(kind){ return kind==='합'||kind==='반합'||kind==='삼합'||kind==='방합'||kind==='천간합'; }
+
+  function gongmang(dayStem, dayBranch){
+    var si=STEMS.indexOf(dayStem), bi=BRANCHES.indexOf(dayBranch);
+    if(si<0||bi<0) return [];
+    var idx=-1;
+    for(var i=0;i<60;i++){ if(i%10===si && i%12===bi){ idx=i; break; } }
+    if(idx<0) return [];
+    var start=Math.floor(idx/10)*10%12, used={};
+    for(var k=0;k<10;k++) used[BRANCHES[(start+k)%12]]=1;
+    return BRANCHES.filter(function(b){ return !used[b]; });
+  }
+
+  function relChipTxt(c, r){
+    if(r.kind==='삼형') return (r.chars||[]).map(branchLab).join('·')+' '+typeLab('삼형');
+    if(r.kind==='삼합') return (r.chars||[]).map(branchLab).join('·')+' '+typeLab('삼합');
+    if(r.kind==='공망') return '일주 기준 '+typeLab('공망');
+    var op=r.otherPos||'';
+    var oc=r.otherChar||'';
+    var ocLab=(r.layer==='천간')?stemLab(oc):branchLab(oc);
+    return (op?op+' ':'')+ocLab+' '+typeLab(r.kind);
+  }
+  function yearRelInfo(c){
+    var all=(c.relsByPos['년주']||[]);
+    var br=all.filter(function(r){ return r.layer==='지지'; });
+    var st=all.filter(function(r){ return r.layer==='천간'; });
+    return {all:all, branch:br, stem:st,
+            hard:br.filter(function(r){ return isHard(r.kind); }),
+            soft:br.filter(function(r){ return isSoft(r.kind); }),
+            etc:br.filter(function(r){ return !isHard(r.kind)&&!isSoft(r.kind); }),
+            stemHard:st.filter(function(r){ return r.kind==='천간충'; }),
+            stemSoft:st.filter(function(r){ return r.kind==='천간합'; })};
+  }
+  function posRelSplit(c, pos){
+    var all=(c.relsByPos[pos]||[]);
+    var br=all.filter(function(r){ return r.layer==='지지'; });
+    var st=all.filter(function(r){ return r.layer==='천간'; });
+    return {
+      branch:br, stem:st,
+      hard:br.filter(function(r){ return isHard(r.kind)||r.kind==='원진'||r.kind==='귀문'||r.kind==='공망'; }),
+      soft:br.filter(function(r){ return isSoft(r.kind); }),
+      stemHard:st.filter(function(r){ return r.kind==='천간충'; }),
+      stemSoft:st.filter(function(r){ return r.kind==='천간합'; })
+    };
+  }
+
+  /* ── 원국 관계 — 원국 4주(또는 3주) 안의 지지 관계·삼합·원진·귀문·공망, 천간합·천간충 ── */
+  function buildRelationIndex(rows, dayStem, dayBranch){
+    var present=rows.filter(function(r){ return r.stem && r.branch; });
+    var branchRels=[], stemRels=[], completedTriads=[];
+    TRIADS.forEach(function(t){
+      var positions=[];
+      var ok=t.key.every(function(ch){
+        for(var i=0;i<present.length;i++){ if(present[i].branch===ch){ positions.push(present[i].pos); return true; } }
+        return false;
+      });
+      if(ok && uniq(positions).length===3) completedTriads.push({key:t.key.slice(), to:t.to, positions:uniq(positions)});
+    });
+    for(var i=0;i<present.length;i++){
+      for(var j=i+1;j<present.length;j++){
+        var A=present[i], B=present[j];
+        var ab=A.branch+B.branch, ba=B.branch+A.branch;
+        var kind='';
+        if(SIX[ab]||SIX[ba]) kind='합';
+        else if(SEMI[ab]||SEMI[ba]) kind='반합';
+        else if(CLASH[ab]||CLASH[ba]) kind='충';
+        else if(HYEONG_PAIR[ab]||HYEONG_PAIR[ba]) kind='형';
+        else if(HYEONG_HALF[ab]||HYEONG_HALF[ba]) kind='형';
+        else if(PA[ab]||PA[ba]) kind='파';
+        else if(HAE[ab]||HAE[ba]) kind='해';
+        if(kind==='반합'){
+          var inTriad=completedTriads.some(function(t){ return t.key.indexOf(A.branch)>=0 && t.key.indexOf(B.branch)>=0; });
+          if(inTriad) kind='';
+        }
+        if(kind) branchRels.push({kind:kind, a:A.branch, b:B.branch, left:POS_BR[A.pos], right:POS_BR[B.pos]});
+        var sab=A.stem+B.stem, sba=B.stem+A.stem;
+        if(STEM_COMB[sab]||STEM_COMB[sba]) stemRels.push({kind:'천간합', a:A.stem, b:B.stem, left:POS_ST[A.pos], right:POS_ST[B.pos]});
+        else if(STEM_CLASH[sab]||STEM_CLASH[sba]) stemRels.push({kind:'천간충', a:A.stem, b:B.stem, left:POS_ST[A.pos], right:POS_ST[B.pos]});
+      }
+    }
+    var gm=gongmang(dayStem, dayBranch);
+    var relsByPos={};
+    present.forEach(function(r0){
+      var bp=POS_BR[r0.pos], sp=POS_ST[r0.pos], list=[];
+      branchRels.forEach(function(rel){
+        if(rel.left===bp) list.push({kind:rel.kind, layer:'지지', otherPos:rel.right, otherChar:rel.b});
+        else if(rel.right===bp) list.push({kind:rel.kind, layer:'지지', otherPos:rel.left, otherChar:rel.a});
+      });
+      completedTriads.forEach(function(t){
+        if(t.positions.indexOf(r0.pos)>=0) list.push({kind:'삼합', layer:'지지', otherPos:'삼합', otherChar:'', chars:t.key.slice()});
+      });
+      present.forEach(function(o2){
+        if(o2.pos===r0.pos || !o2.branch || o2.branch===r0.branch) return;
+        if(isPair(WONJIN, r0.branch, o2.branch)) list.push({kind:'원진', layer:'지지', otherPos:POS_BR[o2.pos]||o2.pos, otherChar:o2.branch});
+        if(isPair(GUIMUN, r0.branch, o2.branch)) list.push({kind:'귀문', layer:'지지', otherPos:POS_BR[o2.pos]||o2.pos, otherChar:o2.branch});
+      });
+      if(gm.indexOf(r0.branch)>=0) list.push({kind:'공망', layer:'지지', otherPos:'일주 기준', otherChar:''});
+      stemRels.forEach(function(rel){
+        if(rel.left===sp) list.push({kind:rel.kind, layer:'천간', otherPos:rel.right, otherChar:rel.b});
+        else if(rel.right===sp) list.push({kind:rel.kind, layer:'천간', otherPos:rel.left, otherChar:rel.a});
+      });
+      relsByPos[r0.pos]=list;
+    });
+    return relsByPos;
+  }
+
+  function buildContext(opts){
+    opts=opts||{};
+    var natal=(opts.natal||[]).slice(0,4);
+    if(!natal[0]||!natal[1]||!natal[2]||!natal[2][0]||!natal[2][1]) return null;
+    var dayStem=safe(natal[2][0]), dayEl=SE[dayStem]; if(!dayEl) return null;
+    var dayBranch=safe(natal[2][1]);
+    var posNames=['년주','월주','일주','시주'];
+    var rows=[];
+    for(var i=0;i<4;i++){
+      var pil=natal[i];
+      if(!pil||!pil[0]||!pil[1]) continue;
+      var stem=safe(pil[0]), branch=safe(pil[1]);
+      if(!SE[stem]||!BM[branch]) continue;
+      var mq=MAIN_QI[branch]||'';
+      var hiddenStems=(typeof HIDDEN_STEMS!=='undefined' && HIDDEN_STEMS[branch]) || [];
+      var hidden=hiddenStems.map(function(st){ return {stem:st, tenGod:tenGod(dayStem, st)}; });
+      var bg='';
+      hidden.forEach(function(h){ if(h.stem===mq && h.tenGod) bg=h.tenGod; });
+      if(!bg){ hidden.forEach(function(h){ if(!bg && h.tenGod) bg=h.tenGod; }); }
+      var sg=tenGod(dayStem, stem);
+      rows.push({pos:posNames[i], stem:stem, branch:branch, stemGod:sg, branchGod:bg,
+                 stemGrp:GOD_GRP[sg]||'', branchGrp:GOD_GRP[bg]||'', hidden:hidden});
+    }
+    if(rows.length<3) return null;
+    var byPos={}; rows.forEach(function(r){ byPos[r.pos]=r; });
+    var timeUnknown=!!opts.timeUnknown || !byPos['시주'];
+    var ratio={}; ELS.forEach(function(e){ ratio[e]=Number((opts.ratio||{})[e])||0; });
+    var gr={}; GROUP_ORDER.forEach(function(g){ gr[g]=0; });
+    ELS.forEach(function(e){ if(ratio[e]>0) gr[elGroup(dayEl,e)]+=ratio[e]; });
+    var relsByPos=buildRelationIndex(rows, dayStem, dayBranch);
+
+    var sanggwanExposed=0, sanggwanHidden=0;
+    rows.forEach(function(r){
+      if(r.stemGod==='상관') sanggwanExposed+=1;
+      if(r.branchGod==='상관') sanggwanExposed+=1;
+      (r.hidden||[]).forEach(function(h){ if(h && h.tenGod==='상관') sanggwanHidden+=1; });
+    });
+
+    return {dayStem:dayStem, dayEl:dayEl, dayBranch:dayBranch, timeUnknown:timeUnknown,
+            monthBranch:byPos['월주']?byPos['월주'].branch:'',
+            rows:rows, byPos:byPos, ratio:ratio, gr:gr, relsByPos:relsByPos,
+            sanggwanExposed:sanggwanExposed, sanggwanHidden:sanggwanHidden};
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     원국 기준 용희신 1차 판정
+     - 기신(忌神): v426 fimGisinReview 원국 기준 — 합충 보정 후 오행 비율 32% 이상, 일간 오행 제외
+     - 조후(調候) 용신: 궁통보감 조후 후보표(페이지 내장 FIMClimateQuant6V11.getClimateCandidates)
+     - 억부(抑扶) 용신: 일간을 돕는 기운(비겁·인성) 비율로 신강/신약 구분 → v426 eokbuElement 규칙
+     - 희신(喜神): 용신을 낳는 오행(GEN[용신], 용신·기신 제외)
+     ══════════════════════════════════════════════════════════════════════════ */
+  function deriveRoles(c, natal){
+    var ratio=c.ratio, dayEl=c.dayEl, dayStem=c.dayStem;
+    var gisin=ELS.filter(function(e){ return e!==dayEl && Number(ratio[e]||0)>=32; });
+    var yong=[], yongReasons={}, hui=[];
+    function addYong(e, label){
+      if(!e) return;
+      if(yong.indexOf(e)<0){ yong.push(e); yongReasons[e]=[]; }
+      if(yongReasons[e].indexOf(label)<0) yongReasons[e].push(label);
+    }
+    /* 1) 조후 용신 — 궁통보감 조후 후보표 */
+    var climateEl='', climateGroup='', climateCandidates=[];
+    try{
+      var cc=(typeof FIMClimateQuant6V11!=='undefined' && FIMClimateQuant6V11.getClimateCandidates)
+        ? FIMClimateQuant6V11.getClimateCandidates(dayStem, c.monthBranch) : null;
+      if(cc && cc.status==='matched'){
+        climateGroup=cc.group||'';
+        climateCandidates=(cc.candidates||[]).slice();
+        var cEls=uniq(climateCandidates.map(function(ch){ return SE[ch]; }).filter(Boolean));
+        if(cEls.length===1) climateEl=cEls[0];
+        else if(cEls.length>1){
+          var present={};
+          c.rows.forEach(function(r){
+            if(r.pos!=='일주' && SE[r.stem]) present[SE[r.stem]]=1;
+            var mq=MAIN_QI[r.branch]; if(mq && SE[mq]) present[SE[mq]]=1;
+          });
+          var inNatal=cEls.filter(function(e){ return present[e]; });
+          if(inNatal.length===1) climateEl=inNatal[0];
+          else {
+            var temp=null;
+            try{
+              var cl=FIMClimateQuant6V11.applyCorrections((natal||[]).map(function(p){ return {stem:(p&&p[0])||'', branch:(p&&p[1])||''}; }));
+              if(cl && isFinite(cl.meanTemp)) temp=cl.meanTemp;
+            }catch(_e){}
+            if(temp!==null && temp<=50 && cEls.indexOf('화')>=0) climateEl='화';
+            else if(temp!==null && temp>50 && cEls.indexOf('수')>=0) climateEl='수';
+            else climateEl=cEls[0];
+          }
+        }
+        if(climateEl) addYong(climateEl, '조후(調候 · Climate Balance · 계절 균형) 용신');
+      }
+    }catch(_e2){}
+    /* 2) 억부 용신 — 일간을 돕는 기운(비겁·인성) 비율 */
+    var support=Number(c.gr['비겁']||0)+Number(c.gr['인성']||0);
+    var eokbuState = support>=55 ? '신강(身强 · Strong)' : (support<=35 ? '신약(身弱 · Weak)' : '중립(中立 · Balanced)');
+    var eokbuEl='', eokbuWhy='';
+    if(support>=55){
+      var order=[LEAK[dayEl], CONTROL[dayEl], CONTROLLED_BY[dayEl]].filter(Boolean).filter(function(x,i,arr){ return arr.indexOf(x)===i; });
+      var primary=order[0];
+      if(primary && gisin.indexOf(primary)<0 && Number(ratio[primary]||0)>0){ eokbuEl=primary; eokbuWhy='식상(洩氣 · 일간의 넘치는 힘을 흘려보내는 기운)'; }
+      else {
+        var usable=order.filter(function(e){ return gisin.indexOf(e)<0 && Number(ratio[e]||0)>0; });
+        usable.sort(function(a,b){ return Number(ratio[b]||0)-Number(ratio[a]||0); });
+        if(usable[0]){ eokbuEl=usable[0]; eokbuWhy='기신을 뺀 나머지 가운데 원국 비율이 가장 큰 기운'; }
+      }
+    } else if(support<=35){
+      var causes=[
+        {key:'관살(官殺 · 나를 누르는 책임·압박)', e:CONTROLLED_BY[dayEl], p:Number(ratio[CONTROLLED_BY[dayEl]]||0)},
+        {key:'재성(財星 · 나를 소모시키는 현실·성과)', e:CONTROL[dayEl], p:Number(ratio[CONTROL[dayEl]]||0)},
+        {key:'식상(食傷 · 나를 밖으로 흘려보내는 표현)', e:LEAK[dayEl], p:Number(ratio[LEAK[dayEl]]||0)}
+      ].sort(function(a,b){ return b.p-a.p; });
+      var cause=causes[0];
+      var primary2=(cause && (cause.key.indexOf('관살')===0 || cause.key.indexOf('식상')===0)) ? GEN[dayEl] : (cause && cause.key.indexOf('재성')===0 ? dayEl : '');
+      if(primary2 && gisin.indexOf(primary2)>=0){
+        var alt=(primary2===dayEl)?GEN[dayEl]:dayEl;
+        primary2=(alt && alt!==primary2 && gisin.indexOf(alt)<0) ? alt : '';
+      }
+      if(primary2){ eokbuEl=primary2; eokbuWhy='신약의 가장 큰 부담은 '+(cause?cause.key+' '+pct1(cause.p):'')+' → 이를 조절하는 기운'; }
+    }
+    if(eokbuEl) addYong(eokbuEl, '억부(抑扶 · Strength Balance · 일간 힘의 균형) 용신');
+    /* 3) 희신 — 용신을 낳아 돕는 오행 (v426: PREV = GEN[용신], 용신·기신 제외) */
+    yong.forEach(function(e){
+      var pv=GEN[e];
+      if(pv && yong.indexOf(pv)<0 && gisin.indexOf(pv)<0 && hui.indexOf(pv)<0) hui.push(pv);
+    });
+    return {yong:yong, hui:hui, gisin:gisin, yongReasons:yongReasons,
+            climateEl:climateEl, climateGroup:climateGroup, climateCandidates:climateCandidates,
+            eokbuEl:eokbuEl, eokbuState:eokbuState, eokbuWhy:eokbuWhy, support:support};
+  }
+
+  function roleOfEl(el, yg){
+    if(!el) return {key:'none', name:'', desc:''};
+    if(yg.yong.indexOf(el)>=0){
+      var reasons=yg.yongReasons[el]||[];
+      return {key:'yong', name:'용신(用神 · Favorable Element)', desc:reasons.join(' + ')};
+    }
+    if(yg.hui.indexOf(el)>=0) return {key:'hui', name:'희신(喜神 · Joyous Element · 용신을 낳아 돕는 기운)', desc:''};
+    if(yg.gisin.indexOf(el)>=0) return {key:'gisin', name:'기신(忌神 · Unfavorable Element · 과잉해 덜어 내야 하는 기운)', desc:''};
+    return {key:'none', name:'용신·희신·기신 어느 쪽도 아닌 기운', desc:''};
+  }
+  var ROLE_TAIL={
+    yong:'이 시기의 바탕을 밀어 주는 쪽으로 작용합니다',
+    hui:'이 시기를 뒤에서 받쳐 주는 쪽으로 작용합니다',
+    gisin:'이 시기에는 이 기운을 덜어 내는 쪽이 균형에 좋습니다',
+    none:'이 시기에는 다른 기둥들의 균형에 따라 작용이 달라집니다'
+  };
+  var ROLE_SHORT={yong:'용신', hui:'희신', gisin:'기신', none:'중립'};
+  /* items: [{label:'년간', layer:'천간', char:'계', el:'수'}, ...] */
+  function yongSentence(yg, items){
+    var bits=[], chips=[];
+    (items||[]).forEach(function(it){
+      if(!it || !it.el) return;
+      var info=roleOfEl(it.el, yg);
+      var cn=(it.layer==='천간')?STEM_HAN[it.char]:BR_HAN[it.char];
+      var who=it.label+' '+it.char+(cn?'('+cn+')':'')+'의 '+it.el+'('+E_HAN[it.el]+') 기운';
+      var roleTxt=info.name+(info.desc?' — '+info.desc:'');
+      bits.push(who+'은 '+roleTxt+'이고 '+ROLE_TAIL[info.key]);
+      chips.push(it.label+' '+it.el+'('+E_HAN[it.el]+') '+ROLE_SHORT[info.key]);
+    });
+    if(!bits.length) return {text:'', core:'', chips:[]};
+    return {text:'용희신(用喜神 · Favorable & Joyous Elements) 여부를 원국에 대입하면 — '+bits.join('. ')+'. ', core:bits.join('. ')+'. ', chips:chips};
+  }
+  function itemOf(row, layer){ return row ? {label:(row.pos==='년주'?'년':row.pos==='월주'?'월':row.pos==='일주'?'일':'시')+(layer==='천간'?'간':'지'), layer:layer, char:layer==='천간'?row.stem:row.branch, el:layer==='천간'?SE[row.stem]:BM[row.branch]} : null; }
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     생애 4단계 원국 통변 (원국 바탕) — 원국만 읽는다. 사건·시기 단정 없음.
+     ══════════════════════════════════════════════════════════════════════════ */
+  var GRP_EARLY={
+    비겁:'자기 뜻이 분명해 남이 정해 준 대로보다 내 방식대로 해 보려는 결',
+    식상:'호기심이 먼저 움직여 말하고 손으로 만들어 보려는 결',
+    재성:'물건·돈·생활 형편 같은 현실을 눈여겨보고 챙기려는 결',
+    관성:'어른의 기준과 기대를 먼저 살피고 그 틀에 맞추려는 결',
+    인성:'책·이야기·설명을 좋아하고 배우고 익히는 쪽에 오래 머무는 결'
+  };
+  var GRP_YOUTH={
+    비겁:'내 몫과 판단을 분명히 하고 자기 페이스로 밀고 나가는 결',
+    식상:'익힌 것을 말·기술·작품으로 꺼내 결과물로 바꾸는 결',
+    재성:'손익·마감·거래 조건을 현실적으로 챙겨 성과로 바꾸는 결',
+    관성:'역할·규칙·책임을 지키며 조직 안에서 신뢰를 쌓는 결',
+    인성:'배움·자격·문서를 쌓아 전문성으로 자리 잡는 결'
+  };
+  var GRP_MID_WORK={
+    비겁:'조직의 틀에 얹히기보다 내 판단과 몫을 세워 일하는 결',
+    식상:'맡은 일을 자기 방식으로 바꾸고 결과물로 증명하는 결',
+    재성:'현실의 돈·시간·사람을 결과로 바꾸는 감각이 강한 결',
+    관성:'책임과 역할을 맡아 사람의 신뢰를 쌓는 결',
+    인성:'배움·경험·문서를 바탕으로 판단의 폭을 넓히는 결'
+  };
+  var GRP_LIFE={
+    비겁:'내 기준과 생활 리듬이 뚜렷해 쉽게 양보하지 않는 결',
+    식상:'편안함과 자기 리듬을 소중히 여기며 재능을 써서 표현하는 결',
+    재성:'생활 조건과 책임을 현실적으로 따지고 마음을 쉽게 열지 않는 결',
+    관성:'체면과 책임을 무겁게 여겨 약한 모습을 잘 보여 주지 않는 결',
+    인성:'배우고 이해받고 싶은 마음이 커서 챙겨 준 사람을 오래 기억하는 결'
+  };
+  var GRP_LATE={
+    비겁:'후반에도 남이 정한 것보다 내가 세운 목표와 페이스에 힘이 실리는 결',
+    식상:'쌓아 둔 재능을 말하고 가르치고 나누는 쪽으로 결실을 맺는 결',
+    재성:'쌓아 둔 살림과 자산을 관리하며 결실을 지키는 결',
+    관성:'맡은 책임을 끝까지 지키고 후배·자녀에게 기준을 남기는 결',
+    인성:'배움·문서·휴식으로 채우며 조용한 결실을 맺는 결'
+  };
+  var GRP_LATE_IN={
+    비겁:'자기 페이스와 독립된 공간을 원하는 결', 식상:'취미·작품·가르침으로 발산하려는 결',
+    재성:'살림과 자산을 직접 챙기려는 결', 관성:'책임과 기준을 끝까지 놓지 않으려는 결',
+    인성:'조용히 배우고 정리하며 지내려는 결'
+  };
+  var SI_TAIL={
+    비겁:'자기 페이스와 독립된 생활', 식상:'쌓아 둔 재능을 말하고 가르치고 나누는 일',
+    재성:'쌓아 둔 살림과 자산을 챙겨 지키는 일', 관성:'맡은 책임과 기준을 끝까지 지키는 일',
+    인성:'배움·문서·휴식으로 채우는 일'
+  };
+
+  function buildEarlyNatal(c){
+    var r=c.byPos['년주']; if(!r) return null;
+    var sg=r.stemGod, bg=r.branchGod;
+    var s='';
+    s+='초년의 자리인 년주 '+pillarElLab(r.stem,r.branch)+' — 천간 '+godLab(sg)+', 지지 본기 '+godLab(bg)+'입니다. ';
+    if(sg==='상관'||bg==='상관') s+='상관(傷官 · Eloquence · 재치 있게 드러내는 기운)이 겉으로 드러나, 어릴 때부터 “왜요?”를 묻고 자기 방식으로 해 보려는 결이 먼저 자랍니다. ';
+    s+='천간 쪽은 '+(GRP_EARLY[r.stemGrp]||'자기 결을 세우는 결');
+    if(r.branchGrp && r.branchGrp!==r.stemGrp) s+='이고, 지지 본기 '+grpLab(r.branchGrp)+' 쪽은 '+GRP_EARLY[r.branchGrp]+'입니다. ';
+    else s+=' 그대로 이어집니다. ';
+
+    var ik=c.gr['인성'], sik=c.gr['식상'], jae=c.gr['재성'], gwan=c.gr['관성'], bi=c.gr['비겁'];
+    s+='원국 오행 비율을 보면 인성(印星 · Resource · 문서·배움) '+pct1(ik)+' · 식상(食傷 · Output · 표현·재능) '+pct1(sik)+' · 재성(財星 · Wealth · 재물·현실) '+pct1(jae)+' · 관성(官星 · Authority · 책임·직장) '+pct1(gwan)+' · 비겁(比劫 · Peers · 나·동료) '+pct1(bi)+'입니다. ';
+    if(ik>=25 && sik<33){
+      s+='배움·정리의 바탕(인성)이 받쳐 주고 표현·활동(식상)이 앞서지 않아, 앉아서 익히고 정리하는 쪽이 잘 붙는 기질입니다. ';
+    } else if(sik>=33){
+      s+='표현·활동(식상)이 '+pct1(sik)+'로 두터워, 앉아서 파고들기보다 관심 있는 것에 먼저 달려드는 기질입니다. ';
+    } else if(jae>=33){
+      s+='현실 감각(재성)이 '+pct1(jae)+'로 두터워, 보고 만지고 챙기는 쪽에서 빨리 눈을 뜨는 기질입니다. ';
+    } else if(gwan>=33){
+      s+='책임·규칙(관성)이 '+pct1(gwan)+'로 두터워, 어른의 기준과 역할을 먼저 익히는 기질입니다. ';
+    } else if(bi>=33){
+      s+='자기 기운(비겁)이 '+pct1(bi)+'로 두터워, 남의 속도보다 자기 페이스를 먼저 세우는 기질입니다. ';
+    } else {
+      s+='어느 한쪽으로 크게 치우치지 않아, 배움과 활동 사이를 오가는 균형형 기질입니다. ';
+    }
+    if(c.sanggwanExposed===0 && c.sanggwanHidden>0){
+      s+='상관(傷官 · Eloquence)은 겉으로 드러나지 않고 지지 속에만 '+c.sanggwanHidden+'개 숨어 있습니다. 말과 재치는 빠르지만 밖으로 크게 티를 내지는 않는 결입니다. ';
+    } else if(c.sanggwanExposed>0){
+      s+='상관(傷官 · Eloquence)이 원국에 '+c.sanggwanExposed+'개 드러나 있어, 생각을 곧바로 말로 꺼내고 틀을 따지려는 결이 함께 있습니다. ';
+    }
+    var yr=yearRelInfo(c);
+    if(yr.hard.length){
+      s+='년지 '+branchLab(r.branch)+'에 '+yr.hard.map(function(x){ return relChipTxt(c,x); }).join(', ')+'이 걸려 있어, 어린 시절에 환경이 바뀌는 자극이 섞이기 쉬운 기질입니다. ';
+    } else if(yr.soft.length){
+      s+='년지 '+branchLab(r.branch)+'는 '+yr.soft.map(function(x){ return relChipTxt(c,x); }).join(', ')+'으로 이어져, 주변과의 연결이 초년의 결을 받쳐 주는 기질입니다. ';
+    } else {
+      s+='원국에서 년지 '+branchLab(r.branch)+'에 직접 걸린 충·형·파·해는 없습니다. ';
+    }
+    if(yr.stemHard.length || yr.stemSoft.length){
+      var stParts=[];
+      yr.stemHard.concat(yr.stemSoft).forEach(function(x){ stParts.push(relChipTxt(c,x)); });
+      s+='천간 쪽은 년간 '+jj(stemLab(r.stem),'이','가')+' '+stParts.join(', ')+'으로 엮여 있습니다. ';
+    }
+    var yg=yongSentence(c.roles, [itemOf(r,'천간'), itemOf(r,'지지')]);
+    s+=yg.text;
+    s=s.replace(/\s+/g,' ').trim();
+    var chips=['년주 '+pillarElLab(r.stem,r.branch), '천간 '+godPlain(sg), '지지 본기 '+godPlain(bg)];
+    (yr.branch||[]).forEach(function(x){ chips.push(relChipTxt(c,x)); });
+    (yr.stem||[]).forEach(function(x){ chips.push(relChipTxt(c,x)); });
+    yg.chips.forEach(function(cl){ chips.push(cl); });
+    return {key:'early', no:1, name:'초년기', en:'Early Life', age:'0~19세', han:'年柱', anchor:'년주', text:s, chips:chips,
+            short:'초년(년주 '+safe(sg)+(bg&&bg!==sg?'·'+bg:'')+')'};
+  }
+
+  function buildYouthNatal(c){
+    var m=c.byPos['월주'], d=c.byPos['일주']; if(!m||!d) return null;
+    var s='';
+    s+='청년기 사회의 결은 월주 '+pillarElLab(m.stem,m.branch)+' — 천간 '+godLab(m.stemGod)+', 지지 본기 '+godLab(m.branchGod)+'입니다. ';
+    s+='일하는 자리(월지)의 십신(十神 · Ten Gods)이 '+grpLab(m.branchGrp||'')+' 쪽이라, '+(GRP_YOUTH[m.branchGrp]||'')+'이 받쳐 줍니다. ';
+    s+='배우자·가까운 사람과의 자리(일지) '+jj(pillarElLab(d.stem,d.branch),'은','는')+' 천간 '+godPlain(d.stemGod)+' 자리, 지지 본기 '+godPlain(d.branchGod)+' 자리입니다. ';
+    s+='그래서 '+(GRP_LIFE[d.branchGrp]||'자기 기준이 뚜렷한 결')+'입니다. ';
+    var il=posRelSplit(c,'일주');
+    if(il.hard.length){
+      s+='일지 '+branchLab(d.branch)+'에 '+il.hard.map(function(x){ return relChipTxt(c,x); }).join(', ')+'이 걸려 있습니다. 그래서 가까운 관계에서도 자기 영역을 지키려 하거나 거리 조절이 필요합니다. ';
+    } else if(il.soft.length){
+      s+='일지 '+jj(branchLab(d.branch),'은','는')+' '+il.soft.map(function(x){ return relChipTxt(c,x); }).join(', ')+'으로 이어져, 가까운 관계와의 연결을 중요하게 여깁니다. ';
+    } else {
+      s+='일지에 직접 걸린 충·형·파·해·원진·귀문은 없어, 가까운 관계에서 비교적 담담합니다. ';
+    }
+    if(il.stemHard.length || il.stemSoft.length){
+      var sp=[]; il.stemHard.concat(il.stemSoft).forEach(function(x){ sp.push(relChipTxt(c,x)); });
+      s+='천간 쪽은 일간 '+jj(stemLab(c.dayStem),'이','가')+' '+sp.join(', ')+'으로 엮여 있습니다. ';
+    }
+    var jae=c.gr['재성'], sik=c.gr['식상'], ik=c.gr['인성'], gwan=c.gr['관성'];
+    s+='재성 '+pct1(jae)+' · 식상 '+pct1(sik)+' · 인성 '+pct1(ik)+' · 관성 '+pct1(gwan)+'를 함께 보면 이렇습니다. ';
+    if(jae>=25 && (sik+ik)>=25){
+      s+='손익을 챙기는 현실 감각과 표현·배움의 힘이 함께 있어, 벌고 모으는 일과 기술을 쌓는 일 어느 쪽으로도 틀 수 있는 결입니다. ';
+    } else if(jae>=25){
+      s+='현실의 성과와 조건을 챙기는 쪽이 앞서는 결입니다. ';
+    } else if(gwan>=25){
+      s+='조직의 틀과 책임을 챙기는 쪽이 앞서는 결입니다. ';
+    } else if(sik>=25||ik>=25){
+      s+='기술·경험을 쌓아 몸값을 만드는 쪽이 앞서는 결입니다. ';
+    } else {
+      s+='어느 한쪽으로 치우치지 않아, 자리와 관계를 현실에 맞춰 가는 결입니다. ';
+    }
+    var yg=yongSentence(c.roles, [itemOf(m,'천간'), itemOf(m,'지지')]);
+    s+=yg.text;
+    s=s.replace(/\s+/g,' ').trim();
+    var chips=['월주 '+pillarElLab(m.stem,m.branch), '월지 '+godPlain(m.branchGod), '일지 '+godPlain(d.branchGod)];
+    (il.branch||[]).forEach(function(x){ chips.push(relChipTxt(c,x)); });
+    yg.chips.forEach(function(cl){ chips.push(cl); });
+    return {key:'youth', no:2, name:'청년기', en:'Youth', age:'20~39세', han:'月柱', anchor:'월주', text:s, chips:chips,
+            short:'청년(월주 '+safe(m.stemGod)+(m.branchGod&&m.branchGod!==m.stemGod?'·'+m.branchGod:'')+')'};
+  }
+
+  function buildMidNatal(c){
+    var m=c.byPos['월주'], d=c.byPos['일주']; if(!m||!d) return null;
+    var s='';
+    s+='중년기 일·생활의 결은 월주(月柱 · 職業宮 Career Palace · 직업궁) '+pillarElLab(m.stem,m.branch)+'와 일주(日柱 · Day Pillar) '+pillarElLab(d.stem,d.branch)+'를 함께 봅니다. ';
+    s+='직업궁인 월지의 십신은 '+grpLab(m.branchGrp||'')+' — '+(GRP_MID_WORK[m.branchGrp]||'')+'입니다. ';
+    s+='나·생활 자리인 일주는 '+godPlain(d.stemGod)+'·'+godPlain(d.branchGod)+'입니다. 그래서 '+(GRP_LIFE[d.branchGrp]||'자기 기준이 뚜렷한 결')+'입니다. ';
+    var gwan=c.gr['관성'], sik=c.gr['식상'], jae=c.gr['재성'], bi=c.gr['비겁'], ik=c.gr['인성'];
+    s+='관성 '+pct1(gwan)+' · 재성 '+pct1(jae)+' · 식상 '+pct1(sik)+' · 비겁 '+pct1(bi)+' · 인성 '+pct1(ik)+'의 분포로 보면 이렇습니다. ';
+    if(gwan>=30 && gwan>=sik && gwan>=jae){
+      s+='조직·직책·책임 자리에서 신뢰를 쌓는 쪽이 먼저 트이는 결입니다. ';
+    } else if(sik>=30 || jae>=30){
+      s+='내 이름으로 결과를 만들고 그것을 수입·성과로 바꾸는 쪽이 먼저 트이는 결입니다. ';
+    } else if(bi>=30){
+      s+='내 판단으로 밀고 나가며 자기 몫을 챙기는 쪽이 먼저 트이는 결입니다. ';
+    } else if(ik>=30){
+      s+='배움·경험·문서를 바탕으로 판단의 폭을 넓히는 쪽이 먼저 트이는 결입니다. ';
+    } else {
+      s+='조직과 자기 일 사이를 유연하게 오가는 결입니다. ';
+    }
+    var il=posRelSplit(c,'일주');
+    if(il.hard.length){
+      s+='다만 일지 '+branchLab(d.branch)+'에 '+il.hard.map(function(x){ return relChipTxt(c,x); }).join(', ')+'이 걸려 있습니다. 그래서 바깥 일의 성과와 집안·가까운 사이의 균형을 자주 맞춰야 합니다. ';
+    } else if(il.soft.length){
+      s+='일지 '+jj(branchLab(d.branch),'이','가')+' '+il.soft.map(function(x){ return relChipTxt(c,x); }).join(', ')+'으로 이어져, 가까운 사람과의 동반이 중년의 결을 받쳐 줍니다. ';
+    }
+    var yg=yongSentence(c.roles, [itemOf(m,'천간'), itemOf(m,'지지'), itemOf(d,'지지')]);
+    s+=yg.text;
+    s=s.replace(/\s+/g,' ').trim();
+    var chips=['월지 '+godPlain(m.branchGod), '일주 '+pillarElLab(d.stem,d.branch), '관성 '+pct1(gwan), '재성 '+pct1(jae)];
+    yg.chips.forEach(function(cl){ chips.push(cl); });
+    return {key:'mid', no:3, name:'중년기', en:'Midlife', age:'40~59세', han:'月柱·日柱', anchor:'월주·일주', text:s, chips:chips,
+            short:'중년(월지 '+safe(m.branchGod)+'·일지 '+safe(d.branchGod)+')'};
+  }
+
+  function buildLateNatal(c){
+    var s='';
+    if(c.timeUnknown){
+      var d=c.byPos['일주'];
+      s+='시주를 확인할 수 없어(생시 미상) 말년기는 3주(년·월·일) 기준으로만 조심스럽게 적습니다. ';
+      s+='시주(時柱 · 자녀·결실·개인 공간 자리)가 빠진 3주 기준이라 말년의 기질은 단정하지 않습니다. ';
+      if(d) s+='다만 일주 '+pillarElLab(d.stem,d.branch)+'의 '+godPlain(d.stemGod)+'·'+godPlain(d.branchGod)+' 결로 보면, 말년에도 '+(GRP_LIFE[d.branchGrp]||'자기 리듬을 지키려는 결')+'이 이어지는 쪽으로 봅니다. ';
+      var ild=posRelSplit(c,'일주');
+      if(ild.hard.length) s+='일지에 '+ild.hard.map(function(x){ return relChipTxt(c,x); }).join(', ')+'이 걸려 있어 가까운 사이의 거리 조절이 필요한 결은 말년까지 이어질 수 있습니다. ';
+      var yg0=d ? yongSentence(c.roles, [itemOf(d,'지지')]) : {text:'', core:'', chips:[]};
+      if(yg0.core) s+='시주가 없어 일지의 기운으로 대신 보면 — '+yg0.core;
+      var chips3=['시주 미상 · 3주 기준', '일주 '+pillarElLab(d.stem,d.branch)];
+      yg0.chips.forEach(function(cl){ chips3.push(cl); });
+      return {key:'late', no:4, name:'말년기', en:'Later Life', age:'60세+', han:'時柱 미상', anchor:'3주 한계 · 시주 없음', text:s.replace(/\s+/g,' ').trim(), chips:chips3, short:'말년(시주 미확인)'};
+    }
+    var t=c.byPos['시주']; if(!t) return null;
+    s+='말년기 결실의 결은 시주 '+pillarElLab(t.stem,t.branch)+' — 천간 '+godLab(t.stemGod)+', 지지 본기 '+godLab(t.branchGod)+'입니다. ';
+    s+='천간 쪽은 '+(GRP_LATE[t.stemGrp]||'')+'이고, 지지 속은 '+(GRP_LATE_IN[t.branchGrp]||'')+'입니다. ';
+    var si=posRelSplit(c,'시주');
+    if(si.hard.length || si.soft.length){
+      s+='시주에 '+(si.hard.concat(si.soft)).map(function(x){ return relChipTxt(c,x); }).join(', ')+' 관계가 겹쳐, 말년에는 가까운 사람과의 거리와 혼자만의 공간을 따로 두는 결이 필요합니다. ';
+    }
+    var yg=yongSentence(c.roles, [itemOf(t,'천간'), itemOf(t,'지지')]);
+    s+=yg.text;
+    s=s.replace(/\s+/g,' ').trim();
+    var chips=['시주 '+pillarElLab(t.stem,t.branch), '천간 '+godPlain(t.stemGod), '지지 본기 '+godPlain(t.branchGod)];
+    (si.branch||[]).forEach(function(x){ chips.push(relChipTxt(c,x)); });
+    yg.chips.forEach(function(cl){ chips.push(cl); });
+    return {key:'late', no:4, name:'말년기', en:'Later Life', age:'60세+', han:'時柱', anchor:'시주', text:s, chips:chips,
+            short:'말년(시주 '+safe(t.stemGod)+(t.branchGod&&t.branchGod!==t.stemGod?'·'+t.branchGod:'')+')'};
+  }
+
+  function buildStages(opts){
+    var c=buildContext(opts||{});
+    if(!c) return null;
+    c.roles=deriveRoles(c, (opts||{}).natal||[]);
+    return {c:c, yg:c.roles, stages:[buildEarlyNatal(c), buildYouthNatal(c), buildMidNatal(c), buildLateNatal(c)].filter(Boolean)};
+  }
+
+  function renderLife(opts){
+    try{
+      var built=buildStages(opts||{});
+      if(!built || !built.stages.length) return false;
+      var c=built.c, stages=built.stages, yg=built.yg, tu=c.timeUnknown;
+      var list=document.getElementById('lifeStages');
+      var lead=document.getElementById('lifeLead');
+      var yongEl=document.getElementById('lifeYong');
+      var bridge=document.getElementById('lifeBridge');
+      if(lead){
+        lead.textContent = tu
+          ? '출생시간을 몰라 시주(時柱 · Hour Pillar · 자녀·결실 자리)를 뺀 원국(原局 · Natal Chart · 태어난 순간의 여섯 글자) 3주(6자) 기준입니다. 시주가 빠진 만큼 말년기 흐름은 단정하지 않았습니다. 년주(年柱 · Year Pillar · 초년 배경)·월주(月柱 · Month Pillar · 사회)·일주(日柱 · Day Pillar · 나와 생활)의 기둥과 십신(十神 · Ten Gods · 나와 관계된 열 가지 기운)·오행(五行 · Five Elements) 비율·원국 안의 합충(合沖 · Combination & Clash)·용희신(用喜神 · Favorable & Joyous Elements) 여부를 실제로 계산해 읽은 타고난 기질과 흐름입니다.'
+          : '원국(原局 · Natal Chart · 태어난 순간의 여덟 글자)의 네 기둥 — 년주(年柱 · Year Pillar · 초년 배경), 월주(月柱 · Month Pillar · 사회), 일주(日柱 · Day Pillar · 나와 생활), 시주(時柱 · Hour Pillar · 결실) — 과 십신(十神 · Ten Gods · 나와 관계된 열 가지 기운)·오행(五行 · Five Elements) 비율·원국 안의 합충(合沖 · Combination & Clash)·용희신(用喜神 · Favorable & Joyous Elements) 여부를 실제로 계산해 초년·청년·중년·말년의 기질과 흐름을 짚은 것입니다. 사건이나 시기를 단정하지 않습니다.';
+      }
+      if(yongEl){
+        var roleTxt=[];
+        roleTxt.push('조후(調候 · Climate Balance · 계절 균형) 용신: '+(yg.climateEl ? elFull(yg.climateEl) : '없음'));
+        roleTxt.push('억부(抑扶 · Strength Balance · 일간 힘의 균형) 용신: '+(yg.eokbuEl ? elFull(yg.eokbuEl)+(yg.eokbuWhy?' ('+yg.eokbuWhy+')':'') : (yg.eokbuState.indexOf('중립')===0 ? '중립(따로 세우지 않음)' : '없음'))+' · 일간 돕는 기운 '+pct1(yg.support)+' → '+yg.eokbuState);
+        roleTxt.push('희신(喜神 · Joyous Element): '+(yg.hui.length ? yg.hui.map(elFull).join('·') : '없음'));
+        roleTxt.push('기신(忌神 · Unfavorable Element): '+(yg.gisin.length ? yg.gisin.map(elFull).join('·')+' (원국 비율 32% 이상)' : '없음'));
+        yongEl.innerHTML='<b>원국 '+(tu?'3주':'4주')+' 기준 용희신 1차 계산</b>'+roleTxt.map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'<span class="life-yong-note">원국 '+(tu?'3주':'4주')+'만으로 판정한 1차 계산입니다. 용신·기신의 상세 근거와 대운·세운에서의 작용은 정식 리포트에서 다룹니다.</span>';
+      }
+      if(list){
+        list.innerHTML=stages.map(function(st){
+          return '<li class="life-stage is-'+esc(st.key)+'" data-stage="'+esc(st.key)+'">'
+            +'<div class="ls-head"><span class="ls-no">'+esc('0'+st.no)+'</span><b class="ls-name">'+esc(st.name+'('+st.en+' · '+st.age+' · '+st.han+')')+'</b><span class="ls-anchor">'+esc(st.anchor)+'</span></div>'
+            +'<p class="ls-text">'+esc(st.text)+'</p>'
+            +'<div class="ls-chips">'+(st.chips||[]).map(function(cl){ return '<span class="ls-chip">'+esc(cl)+'</span>'; }).join('')+'</div></li>';
+        }).join('');
+      }
+      if(bridge){
+        var btxt = tu
+          ? '지금은 출생시간을 몰라 시주를 뺀 원국 3주(6자) 기준입니다. 원국만으로도 기본 흐름은 잡히지만, 실제 변곡점과 정확한 시기는 출생시간을 확인한 뒤 대운(大運 · Major Luck · 10년 환경)과 세운(歲運 · Annual Luck · 1년 운)을 더한 6주(12자 · Six Pillars)로 교차 풀이해야 정확합니다. 같은 기질도 어느 대운을 지나느냐에 따라 발현되는 모양과 때가 달라집니다.'
+          : '원국만으로도 기본 흐름은 잡히지만, 실제 변곡점과 정확한 시기는 대운(大運 · Major Luck · 10년 환경)과 세운(歲運 · Annual Luck · 1년 운)을 더한 6주(12자 · Six Pillars)로 교차 풀이해야 정확합니다. 같은 기질도 어느 대운을 지나느냐에 따라 발현되는 모양과 때가 달라집니다 — 같은 체질도 여름에는 시원한 옷, 겨울에는 따뜻한 옷이 필요한 것과 같습니다.';
+        bridge.innerHTML='<b>원국 통변을 넘어 — 실제 변곡점·시기는 6주(12자) 교차 풀이</b>'
+          +'<p>'+esc(btxt)+'</p>'
+          +'<a class="life-cta" href="/order/?item=saju">정식 리포트로 6주(12자) 교차 풀이 신청하기 →</a>';
+      }
+      return true;
+    }catch(e){ return false; }
+  }
+
+  window.fimLifeStagesModel=function(opts){ try{ var b=buildStages(opts||{}); if(!b) return null; return {stages:b.stages, roles:b.yg, timeUnknown:b.c.timeUnknown}; }catch(e){ return null; } };
+  window.fimLifeStagesRender=renderLife;
+})();
+</script>
 <script>
 (function(){
   'use strict';
@@ -3910,6 +4574,14 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
     $('issuesNote').textContent=more;
 
     $('tease2').textContent=ftModel?ftModel.blocks[2].text:'위 세 줄이 이 원국에서 실제로 걸리는 자리입니다. 그 자리를 어떻게 풀지(용신·개운 처방)는 정밀 통변에서 세웁니다.';
+
+    /* v422 생애 4단계 원국 통변 — 원국 4주(시간 모름이면 3주)만 계산해 표시한다. 실패해도 기존 무료 결과는 그대로 둔다. */
+    try{
+      if(typeof window.fimLifeStagesRender==='function'){
+        var lifeOk=window.fimLifeStagesRender({natal:[p.y,p.m,p.d,p.h], ratio:ratio, timeUnknown:unknown});
+        if(!lifeOk){ var lc=document.getElementById('lifeCard'); if(lc) lc.style.display='none'; }
+      }
+    }catch(e){ var lc2=document.getElementById('lifeCard'); if(lc2) lc2.style.display='none'; }
   }
 })();
 </script>
