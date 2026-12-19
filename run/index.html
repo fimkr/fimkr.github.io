@@ -1122,7 +1122,6 @@ function nativeUpdateQueue(){
 }
 function applyNativeState(st){
  if(!st||typeof st!=='object')return;
- const prev=nM.status;
  Object.assign(nM,st);
  if(nM.key){
   const i=list.findIndex(x=>x.uri===nM.key||x.key===nM.key);
@@ -1141,7 +1140,7 @@ function applyNativeState(st){
  }else if(nM.status==='idle'){
   $('pl').textContent='재생';
  }
- if(prev!==nM.status||true)refreshNativeAudio();
+ refreshNativeAudio();
 }
 window.__fimNativeMusicState=function(st){try{if(typeof st==='string')st=JSON.parse(st);applyNativeState(st)}catch(e){}};
 
