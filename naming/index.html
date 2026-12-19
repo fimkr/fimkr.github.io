@@ -7269,7 +7269,8 @@ return {compute:compute};
       '<small>FIM은 이름 글자의 자원오행이 확정 용신과 일치하는지만 최종 기준으로 봅니다. 수리오행·한글 발음오행(소리)은 작명 방식 참고 정보이며 최종 판정에 개입하지 않습니다. 비교 점수는 이 화면 참고용이고, 용신을 생조하는 글자(+1)는 점수를 올리지만 확정 용신과 같은 자원오행이 아니면 FIM 최종 감정은 개명을 권고합니다. 점수 규칙은 용신 +2 · 희신/용신 생조 +1 · 중립 0 · 용신 기운 뺌 -1 · 기신/용신 극제 -2 (이름 글자 기준 · 성씨 제외)입니다. 새 이름 후보 1~9위와 81수리 맞춤 작명은 정식 개명 리포트에서 이어집니다.</small>'+
       '</div>';
 
-    box.innerHTML=sumHtml+
+    var gloss='<p class="note" style="margin:0 0 8px">자원오행(字源五行 · 글자의 뿌리 오행)이 FIM 최종 감정의 기준이고, 소리(音靈五行 · 음령오행)는 이름을 부를 때 첫소리의 오행으로 참고 정보입니다.</p>';
+    box.innerHTML=gloss+sumHtml+
       (unknown?'<p class="note" style="margin:0 0 8px">출생시간을 몰라 3주 기준으로 비교했습니다 — 시주가 바뀌면 용신·희신·기신이 달라질 수 있습니다.</p>':'')+
       '<div class="cmp-rows">'+rowsHtml+'</div>'+
       (surNote?'<p class="note">'+escH(surNote)+'</p>':'')+
