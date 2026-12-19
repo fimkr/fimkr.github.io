@@ -96,6 +96,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,136,90,.35);o
 .still-note{background:#f7f0e2;border:1px solid rgba(176,138,82,.32);border-radius:16px;padding:14px 15px;margin:6px 0 0}
 .still-note b{display:block;font-size:13px;color:#7d5f30;letter-spacing:.02em;margin-bottom:4px}
 .still-note p{margin:0;font-size:13.5px;line-height:1.7;color:#243027}
+/* 프리미엄 원화 옵션 (가격 별도 문의 · 상담 후 결제) */
+.item .pr.consult{font-size:13px;color:#8a6b40}
+.item .pr.consult small{text-decoration:none;color:#8a6b40}
+.item .nm .pm{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#8a6b40;background:var(--gold-soft);border:1px solid rgba(201,172,127,.55);border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+.orig-opt b{display:block;font-size:13.5px;color:#7d5f30;letter-spacing:.01em}
+.orig-opt p{margin:4px 0 0;font-size:13px;line-height:1.65;color:#243027}
+.orig-opt a{color:#8a5a1e;text-decoration:underline;text-underline-offset:2px}
+.orig-note{display:none;background:#fbf6ea;border:1px solid rgba(201,172,127,.65);border-radius:14px;padding:15px 16px;margin:4px 0 0;color:#243027}
+.pay.consult .orig-note{display:block}
+.pay.consult .k,.pay.consult h3,.pay.consult .bank,.pay.consult .warnbox,.pay.consult .fine{display:none}
+.orig-note b{display:block;font-size:15px;color:#7d5f30;letter-spacing:.01em;margin-bottom:5px}
+.orig-note p{margin:0;font-size:13.5px;line-height:1.7;color:#243027}
+.orig-note .kakao{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin-top:11px;padding:0 16px;border-radius:12px;background:linear-gradient(180deg,#c2a273,#a9885a);color:#201a12;font-weight:800;font-size:14px;text-decoration:none}
+.orig-note .kakao:hover{filter:brightness(1.06)}
 @media(max-width:480px){.style-grid{grid-template-columns:1fr}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,#1d2a22,#131c18);color:#f6f3ec;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -14px rgba(19,28,24,.8);text-decoration:none}
 .btn:hover{filter:brightness(1.06)}
@@ -178,6 +192,7 @@ footer a{color:var(--ink-2)}
         <label class="item"><input type="radio" name="item" value="birthset"><span class="dot"></span><span class="body"><span class="nm">출산 + 신생아 작명 세트</span><span class="sub">출산 택일 리포트 + 신생아 FIM NAMING 작명</span></span><span class="pr">99,000원<small>138,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="art"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 인물+오행 풍경화 (디지털 3종)</span><span class="sub">폰·PC·인쇄용 디지털 3종 · 액자 제외 · 최근 3개월 이내 잘 나온 사진 1장(정면 또는 원하는 각도)</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="artwith"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 리포트에 추가</span><span class="sub">사주·궁합 리포트를 함께 신청할 때만 · 액자 제외</span></span><span class="pr">+19,900원<small>26,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="original"><span class="dot"></span><span class="body"><span class="nm">작가 직접 그린 원화 <span class="pm">프리미엄</span></span><span class="sub">사주 오행 처방에 맞춰 작가가 직접 붓으로 그린 한 점뿐인 실물 작품 · 크기·화풍 상담 후 제작 기간·금액 별도 안내</span></span><span class="pr consult">가격 별도 문의<small>상담 후 결제</small></span></label>
         <label class="item"><input type="radio" name="item" value="couple"><span class="dot"></span><span class="body"><span class="nm">부부 올인원 세트</span><span class="sub">부부 2인 사주 정식 + 정식 궁합 + 부부 침실 개운그림</span></span><span class="pr">89,000원<small>146,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="newname"><span class="dot"></span><span class="body"><span class="nm">새출발 개명 세트</span><span class="sub">사주 정식 + 개명·작명 + 개운그림 3종</span></span><span class="pr">99,000원<small>141,000원</small></span></label>
       </div>
@@ -226,6 +241,10 @@ footer a{color:var(--ink-2)}
           </div>
           <div class="hint">액자는 출력·액자·배송이 포함된 완제품입니다. 기본 상품은 액자 없는 디지털 파일 3종입니다.</div>
         </div>
+      </div>
+      <div class="opt orig-opt" id="optOrig">
+        <b>작가 직접 그린 원화 — 가격 별도 문의 · 상담 후 결제</b>
+        <p>사주 오행 처방에 맞춰 작가가 직접 붓으로 그린 <b>한 점뿐인 실물 작품</b>입니다. 크기와 화풍에 따라 제작 기간과 금액이 달라지므로, 신청서를 보내 주시거나 <a href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener"><b>카카오톡 1:1 문의</b></a>로 상담해 주세요. 상담 후 제작 기간과 금액을 안내해 드리고 결제를 진행합니다.</p>
       </div>
       <div class="err" id="err" role="alert"></div>
     </section>
@@ -379,9 +398,14 @@ footer a{color:var(--ink-2)}
       <p class="notice">복사한 내용을 <a href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener"><b>카카오톡 채널 ‘FIM 개운연구소’</b></a>나 문자로 보내셔도 됩니다. 이메일은 <b>imdkimmann@gmail.com</b> 으로 접수됩니다.</p>
     </section>
 
-    <section class="pay">
+    <section class="pay" id="paySection">
       <div class="k">입금 안내</div>
       <h3>아래 계좌로 입금해 주세요.</h3>
+      <div class="orig-note">
+        <b>원화 제작은 크기·화풍 상담 후 별도 안내 (상담 후 결제)</b>
+        <p>작가 직접 그린 원화는 <b>크기와 화풍에 따라 제작 기간과 금액이 달라집니다.</b> 카카오톡 1:1 문의로 상담해 주시면 제작 기간과 금액을 안내해 드린 뒤, 확정된 금액으로 결제를 진행합니다. 아래 <b>카카오톡 1:1 문의</b> 버튼으로 바로 연결됩니다.</p>
+        <a class="kakao" href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener">카카오톡 1:1 문의 · FIM 개운연구소</a>
+      </div>
       <div class="bank">
         <div class="line"><span>은행</span><b>신한은행</b></div>
         <div class="line"><span>계좌번호</span><b class="acct" id="acct">325-044-41006</b></div>
@@ -397,7 +421,7 @@ footer a{color:var(--ink-2)}
       <h2>다음 순서</h2>
       <ol style="margin:0;padding-left:18px;font-size:14px;line-height:1.8;color:var(--ink-2)">
         <li>신청서를 복사해 <a href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener">카카오톡 채널</a>·문자·이메일로 보내 주세요.</li>
-        <li>위 계좌로 신청자 성함과 같은 이름으로 입금해 주세요.</li>
+        <li id="step2">위 계좌로 신청자 성함과 같은 이름으로 입금해 주세요.</li>
         <li>입금 확인 후 남겨 주신 이메일로 진행 안내를 드립니다.</li>
         <li>개운그림은 신청 성함·상품명과 함께 사진을 보내 주시면 작업이 시작됩니다.</li>
       </ol>
@@ -429,6 +453,7 @@ footer a{color:var(--ink-2)}
     birthset:{name:'출산 + 신생아 작명 세트',price:99000,was:138000},
     art:{name:'개운그림 · 인물+오행 풍경화 (디지털 3종)',price:29000,was:38000},
     artwith:{name:'개운그림 · 리포트에 추가',price:19900,was:26000},
+    original:{name:'작가 직접 그린 원화 (가격 별도 문의 · 상담 후 결제)',price:0,was:0,consult:true},
     couple:{name:'부부 올인원 세트',price:89000,was:146000},
     newname:{name:'새출발 개명 세트',price:99000,was:141000}
   };
@@ -470,6 +495,7 @@ footer a{color:var(--ink-2)}
   function sync(){
     var it=picked();
     $('optArt').classList.toggle('on',NEEDS_ART.indexOf(it)>=0);
+    $('optOrig').classList.toggle('on',it==='original');
     $('photoCard').style.display=NEEDS_ART.indexOf(it)>=0?'block':'none';
     $('matchCard').style.display=NEEDS_B.indexOf(it)>=0?'block':'none';
     $('babyField').style.display=NEEDS_BABY.indexOf(it)>=0?'block':'none';
@@ -578,6 +604,7 @@ footer a{color:var(--ink-2)}
       hanSurname:$('hanSurname').value.trim(),hanName:$('hanName').value.trim(),hanWish:$('hanWish').value.trim(),
       phone:phone,email:email,memo:$('memo').value.trim()
     };
+    d.consult=!!ITEMS[it].consult;
     d.total=ITEMS[it].price;
     if(NEEDS_ART.indexOf(it)>=0&&frame()!=='none'){d.frame=frame();d.frameName=FRAME[frame()].name;d.total+=FRAME[frame()].price;}
     if(NEEDS_ART.indexOf(it)>=0){
@@ -609,13 +636,14 @@ footer a{color:var(--ink-2)}
     var out=[];
     out.push('[FIM 신청서]');
     out.push('상품: '+d.itemName);
+    if(d.consult) out.push('결제 안내: 원화 제작은 크기·화풍 상담 후 별도 안내 (카카오톡 1:1 문의)');
     if(d.styleName){
       out.push('화풍: '+d.styleName);
       out.push('인물 구도: '+d.poseName);
       out.push('낙관·이니셜: '+sealSummary(d));
     }
     if(d.frame) out.push('액자: '+d.frameName+' (+'+won(FRAME[d.frame].price)+')');
-    out.push('입금 금액: '+won(d.total));
+    out.push('입금 금액: '+(d.consult?'가격 별도 문의 (상담 후 결제)':won(d.total)));
     out.push('');
     out.push('성함: '+d.name+(d.gender?' ('+d.gender+')':''));
     out.push('생년월일: '+d.dob+' / '+(d.time==='시간 모름'?'시간 모름':d.time));
@@ -637,14 +665,19 @@ footer a{color:var(--ink-2)}
     out.push('이메일: '+d.email);
     if(d.memo) out.push('요청사항: '+d.memo);
     out.push('');
-    out.push('입금: 신한은행 325-044-41006 (예금주 김만)');
-    out.push('※ 반드시 신청자 성함과 동일한 이름으로 입금해 주세요.');
+    if(d.consult){
+      out.push('결제: 원화 제작은 크기·화풍 상담 후 별도 안내 · 확정 금액 안내 후 입금 (카카오톡 1:1 문의 https://pf.kakao.com/_iLXDX/chat)');
+    }else{
+      out.push('입금: 신한은행 325-044-41006 (예금주 김만)');
+      out.push('※ 반드시 신청자 성함과 동일한 이름으로 입금해 주세요.');
+    }
     return out;
   }
 
   function renderResult(d){
     var rows=[];
     rows.push(['상품',d.itemName]);
+    if(d.consult) rows.push(['결제 안내','원화 제작은 크기·화풍 상담 후 별도 안내 · 카카오톡 1:1 문의 연결']);
     if(d.styleName){
       rows.push(['화풍',d.styleName]);
       rows.push(['인물 구도',d.poseName]);
@@ -669,9 +702,11 @@ footer a{color:var(--ink-2)}
     rows.forEach(function(r){
       html+='<div class="r"><span class="k">'+r[0]+'</span><span class="v">'+String(r[1]).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'</span></div>';
     });
-    html+='<div class="r total"><span class="k">입금 금액</span><span class="v">'+won(d.total)+'</span></div>';
+    html+='<div class="r total"><span class="k">'+(d.consult?'입금 금액 (상담 후)':'입금 금액')+'</span><span class="v">'+(d.consult?'가격 별도 문의 · 상담 후 결제':won(d.total))+'</span></div>';
     $('summary').innerHTML=html;
-    $('payAmount').textContent=won(d.total);
+    $('payAmount').textContent=d.consult?'상담 후 별도 안내':won(d.total);
+    $('paySection').classList.toggle('consult',!!d.consult);
+    $('step2').textContent=d.consult?'카카오톡 1:1 상담으로 크기·화풍을 정하고, 안내받은 금액을 입금해 주세요.':'위 계좌로 신청자 성함과 같은 이름으로 입금해 주세요.';
     var body=encodeURIComponent(lines(d).join('\n'));
     var subj=encodeURIComponent('[FIM 신청] '+d.name+' · '+d.itemName);
     $('mailAll').href='mailto:imdkimmann@gmail.com?subject='+subj+'&body='+body;
