@@ -110,6 +110,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,136,90,.35);o
 .orig-note p{margin:0;font-size:13.5px;line-height:1.7;color:#243027}
 .orig-note .kakao{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin-top:11px;padding:0 16px;border-radius:12px;background:linear-gradient(180deg,#c2a273,#a9885a);color:#201a12;font-weight:800;font-size:14px;text-decoration:none}
 .orig-note .kakao:hover{filter:brightness(1.06)}
+/* 개업·사업 선물 & 대표님 사무실·매장 설치 (대표 사주 맞춤) */
+.space-opt{background:#f4f8f2;border:1px solid rgba(124,143,122,.4);border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65;color:#243027}
+.space-opt b{color:#3f5a44}
+.space-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#3f5a44;background:#e3eedf;border:1px solid rgba(124,143,122,.4);border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:1px}
 @media(max-width:480px){.style-grid{grid-template-columns:1fr}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,#1d2a22,#131c18);color:#f6f3ec;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -14px rgba(19,28,24,.8);text-decoration:none}
 .btn:hover{filter:brightness(1.06)}
@@ -190,7 +194,7 @@ footer a{color:var(--ink-2)}
         <label class="item"><input type="radio" name="item" value="pick"><span class="dot"></span><span class="body"><span class="nm">FIM PICK · 일반 택일</span><span class="sub">계약·이사·개업·혼례 4단계 용신 택일, 좋은 날과 시진</span></span><span class="pr">24,000원<small>31,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="birth"><span class="dot"></span><span class="body"><span class="nm">FIM PICK · 출산(제왕절개) 택일</span><span class="sub">일×시진 전수 계산, 유형별 1~2순위 날짜·시진과 근거</span></span><span class="pr">59,000원<small>79,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="birthset"><span class="dot"></span><span class="body"><span class="nm">출산 + 신생아 작명 세트</span><span class="sub">출산 택일 리포트 + 신생아 FIM NAMING 작명</span></span><span class="pr">99,000원<small>138,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="art"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 인물+오행 풍경화 (디지털 3종)</span><span class="sub">폰·PC·인쇄용 디지털 3종 · 액자 제외 · 최근 3개월 이내 잘 나온 사진 1장(정면 또는 원하는 각도)</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
+        <label class="item"><input type="radio" name="item" value="art"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 인물+오행 풍경화 (디지털 3종)</span><span class="sub">폰·PC·인쇄용 디지털 3종 · 액자 제외 · 최근 3개월 이내 잘 나온 사진 1장(정면 또는 원하는 각도) · 대표실·사무실·매장(개업·사업 선물) 가능</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="artwith"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 리포트에 추가</span><span class="sub">사주·궁합 리포트를 함께 신청할 때만 · 액자 제외</span></span><span class="pr">+19,900원<small>26,000원</small></span></label>
         <label class="item"><input type="radio" name="item" value="original"><span class="dot"></span><span class="body"><span class="nm">작가 직접 그린 원화 <span class="pm">프리미엄</span></span><span class="sub">사주 오행 처방에 맞춰 작가가 직접 붓으로 그린 한 점뿐인 실물 작품 · 크기·화풍 상담 후 제작 기간·금액 별도 안내</span></span><span class="pr consult">가격 별도 문의<small>상담 후 결제</small></span></label>
         <label class="item"><input type="radio" name="item" value="couple"><span class="dot"></span><span class="body"><span class="nm">부부 올인원 세트</span><span class="sub">부부 2인 사주 정식 + 정식 궁합 + 부부 침실 개운그림</span></span><span class="pr">89,000원<small>146,000원</small></span></label>
@@ -221,14 +225,19 @@ footer a{color:var(--ink-2)}
             </div>
             <div class="hint">풍경(85~93%)이 주인공이고 인물은 전신 약 10% · 상반신 약 7%(부부·2인 합산 12~15%) 비율로 작게 녹아듭니다. 고르지 않으시면 신강은 상반신(약 7%), 신약은 전신(약 10%) 구도로 추천해 드립니다. 부부·2인은 두 분 사진을 함께 보내 주세요.</div>
           </div>
-          <div class="notice" id="stillNote" style="display:none">정물화 선택 시 인물 사진 불필요 — 구도 선택 없이 성함 낙관과 오브제로 제작합니다.</div>
+          <div class="notice" id="stillNote" style="display:none">정물화 선택 시 인물 사진 불필요 — 구도 선택 없이 대표님 성함·상호 낙관과 오브제로 제작합니다.</div>
+        </fieldset>
+
+        <fieldset class="subfield" id="spaceField">
+          <legend>설치 공간 · 개업·사업 선물 <span class="space-tag">대표 사주 맞춤</span></legend>
+          <div class="space-opt"><b>대표실·사무실·매장(개업·사업 선물)</b>에 두는 그림도 <b>대표님 사주 오행·재물·안정 기운</b>에 맞춰 제작합니다. 인물 사진 없이 상징 오브제와 <b>상호·대표 성함 낙관</b>만 담는 <b>오행 정물화</b>나 풍경화 모두 가능하며, 공간 크기에 맞춘 <b>실물 액자(A3·A2·B2)</b>와 <b>작가 직접 그린 원화</b>까지 제작해 드립니다. 설치 공간(대표실·회의실·카운터 등)과 상호·대표 성함은 아래 <b>낙관·이니셜</b> 또는 추가 요청사항에 적어 주세요. 상대방의 생년월일시를 모르셔도 상담 가능합니다.</div>
         </fieldset>
 
         <fieldset class="subfield" id="sealField">
           <legend>낙관 · 이니셜</legend>
           <label class="check" style="min-height:36px"><input type="checkbox" id="sealOn" checked> 성함·아호 낙관 / 이니셜 넣기</label>
-          <input id="sealText" type="text" placeholder="예: 서연 / S.Y. (비워 두면 신청자 성함으로 반영)" maxlength="24" aria-label="낙관·이니셜 문구">
-          <div class="hint">그림에 넣을 성함·아호 낙관 또는 이니셜 문구를 적어 주세요. 비워 두시면 신청자 성함으로 반영합니다. 정물화는 오브제에 이니셜을 각인합니다.</div>
+          <input id="sealText" type="text" placeholder="예: 서연 / S.Y. / ○○상사·김만 (비워 두면 신청자 성함으로 반영)" maxlength="24" aria-label="낙관·이니셜 문구">
+          <div class="hint">그림에 넣을 성함·아호 낙관, <b>상호·대표 성함 낙관</b>, 이니셜 문구를 적어 주세요(예: ○○상사 · 김만). 비워 두시면 신청자 성함으로 반영합니다. 정물화는 오브제에 이니셜을 각인합니다. <b>대표실·사무실·매장(개업·사업 선물)</b>용은 <b>상호·대표 성함 낙관</b>으로 담아 드립니다.</div>
         </fieldset>
 
         <div class="field">
@@ -244,7 +253,7 @@ footer a{color:var(--ink-2)}
       </div>
       <div class="opt orig-opt" id="optOrig">
         <b>작가 직접 그린 원화 — 가격 별도 문의 · 상담 후 결제</b>
-        <p>사주 오행 처방에 맞춰 작가가 직접 붓으로 그린 <b>한 점뿐인 실물 작품</b>입니다. 크기와 화풍에 따라 제작 기간과 금액이 달라지므로, 신청서를 보내 주시거나 <a href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener"><b>카카오톡 1:1 문의</b></a>로 상담해 주세요. 상담 후 제작 기간과 금액을 안내해 드리고 결제를 진행합니다.</p>
+        <p>사주 오행 처방에 맞춰 작가가 직접 붓으로 그린 <b>한 점뿐인 실물 작품</b>입니다. 크기와 화풍에 따라 제작 기간과 금액이 달라지므로, 신청서를 보내 주시거나 <a href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener"><b>카카오톡 1:1 문의</b></a>로 상담해 주세요. 상담 후 제작 기간과 금액을 안내해 드리고 결제를 진행합니다. <b>대표님 사무실·매장(개업·사업 선물)</b>에 두는 그림도 대표님 사주 오행·재물·안정 기운에 맞춰 상담해 드립니다.</p>
       </div>
       <div class="err" id="err" role="alert"></div>
     </section>
@@ -359,7 +368,7 @@ footer a{color:var(--ink-2)}
       <h2><span class="step">6</span><span id="photoTitle">개운아트 사진 보낼 곳</span></h2>
       <div class="still-note" id="photoStillNote" style="display:none">
         <b>정물화를 고르셨습니다 — 인물 사진 불필요</b>
-        <p>정물화는 인물 사진 없이 <b>성함 낙관과 오브제 이니셜 각인</b>으로 제작합니다. 사진을 보내지 않으셔도 됩니다.</p>
+        <p>정물화는 인물 사진 없이 <b>성함·상호 낙관과 오브제 이니셜 각인</b>으로 제작합니다. 사진을 보내지 않으셔도 됩니다. 대표실·사무실·매장(개업·사업 선물)용은 <b>상호·대표 성함 낙관</b>으로 담아 드립니다.</p>
       </div>
       <div class="photo" id="photoBox">
         <b>사진은 최근 3개월 이내 · 정면이나 원하시는 각도의 잘 나온 사진 1장이면 충분합니다</b>
@@ -369,6 +378,7 @@ footer a{color:var(--ink-2)}
           <li>부부 그림은 두 분 사진을 함께 보내 주세요</li>
           <li>사진은 초상화처럼 크게 쓰지 않고, “어, 나구나!” 알아볼 수 있게 얼굴은 살리면서 고객님께 필요한 오행 풍경 속에 자연스럽게 녹입니다 — 사주 오행에 맞춰 색·구도·화풍을 맞춤 추천해 드리며, 원하시는 화풍·구도·성함 낙관도 직접 고르실 수 있습니다</li>
           <li>사진을 보내 주셔야 맞춤 풍경 작업이 시작됩니다</li>
+          <li><b>개업·사업 선물 / 대표님 사무실·매장(대표실·회의실·카운터)</b>용은 <b>상호·대표 성함 낙관</b>으로 담아 드립니다 — 추가 요청사항에 설치 공간과 상호·대표 성함을 적어 주세요</li>
         </ul>
         <div style="margin-top:8px;font-size:13.5px;color:#243027">사진 보내실 곳 — <a class="mail" href="mailto:imdkimmann@gmail.com?subject=FIM%20%EA%B0%9C%EC%9A%B4%EA%B7%B8%EB%A6%BC%20%EC%82%AC%EC%A7%84%20%EC%A0%84%EC%86%A1">imdkimmann@gmail.com</a></div>
         <div style="margin-top:6px;font-size:13.5px;color:#243027">또는 카카오톡 채널 — <a class="mail" href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener">FIM 개운연구소 채팅</a>으로 보내 주세요. 아래 신청이 끝나면 카톡 안내를 함께 드립니다.</div>
