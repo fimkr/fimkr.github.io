@@ -91,10 +91,6 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 }
 @media(max-width:420px){.rs-links a{font-size:10px;padding:6px 2px}}
 @media(max-width:330px){.rs-links a{font-size:9px}}
-
-.fim-home{position:fixed;left:10px;top:calc(6px + env(safe-area-inset-top,0px));z-index:50;font:600 12px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--mut);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;opacity:.92}
-.fim-home:hover{opacity:1}
-main{padding-top:34px}
 </style>
 
 <style>
@@ -261,6 +257,24 @@ input[type=range]{accent-color:var(--lime)}
  .stats b{font-size:clamp(18px,5.5vw,22px)}
 }
 @media(max-width:330px){.stats b{font-size:17px}}
+
+/* ---------- fim.kr 배포 패치: 고정 '← fim.kr' 알약 + 본문 상단 여백 ---------- */
+.fim-home{position:fixed;left:10px;top:calc(6px + env(safe-area-inset-top,0px));z-index:50;font:600 12px "IBM Plex Sans KR",system-ui,sans-serif;color:var(--mut);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;opacity:.92}
+.fim-home:hover{opacity:1}
+main{padding-top:34px}
+
+/* ---------- FIM RUN v1.4 업데이트 내역 ---------- */
+.upd-card{border-color:#4A6030;background:linear-gradient(150deg,#22331B,#111A14 70%)}
+.upd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;min-width:0}
+.upd-head h2{font:900 11px Inter,"IBM Plex Sans KR",system-ui,sans-serif!important;letter-spacing:.14em!important;color:var(--lime)!important;margin:0!important}
+.upd-ver{flex:0 0 auto;font:900 11px Inter,sans-serif;letter-spacing:.06em;color:#10170D;background:var(--lime);border-radius:99px;padding:4px 9px}
+.upd-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.upd-list li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:9px;row-gap:2px;align-items:start}
+.upd-n{grid-row:1/3;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#263B20;border:1px solid #526B31;color:var(--lime);font:900 12px Inter,sans-serif}
+.upd-list b{font:800 14px/1.35 "IBM Plex Sans KR",system-ui,sans-serif;color:#F3F8EF;letter-spacing:-.02em;word-break:keep-all}
+.upd-t{font-size:12px;line-height:1.55;color:#A7B5A8;word-break:keep-all}
+.upd-dl{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;border-radius:13px;background:var(--lime);color:#10170D;text-decoration:none;font:800 13.5px/1.3 Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.02em;text-align:center}
+.upd-dl:active{filter:brightness(.93)}
 </style>
 
 </head>
@@ -268,11 +282,21 @@ input[type=range]{accent-color:var(--lime)}
 <a class="fim-home" href="https://fim.kr/">← fim.kr</a>
 <main>
 <header class="app-head">
-  <div class="brand"><span class="brand-mark">F</span><div><strong>FIM RUN</strong><small>RUN YOUR RHYTHM</small></div></div>
+  <div class="brand"><span class="brand-mark">F</span><div><strong>FIM RUN</strong><small>RUN YOUR RHYTHM · v1.4</small></div></div>
   <span class="live-pill"><i></i> READY</span>
 </header>
 
 <a class="fim-topbar" href="https://fim.kr/saju/" aria-label="내 사주·이름·궁합·택일 무료 확인하기"><span class="ftb-bolt" aria-hidden="true">⚡</span><span class="ftb-txt"><b>내 사주·이름·궁합·택일</b> 무료 확인하기</span><span class="ftb-go" aria-hidden="true">→</span></a>
+
+<section class="card upd-card" aria-labelledby="updTitle">
+<div class="upd-head"><h2 id="updTitle">업데이트 내역</h2><span class="upd-ver">v1.4</span></div>
+<ol class="upd-list">
+ <li><span class="upd-n" aria-hidden="true">1</span><b>메트로놈 사용 시 음악·라디오 끊김 해결</b><span class="upd-t">메트로놈이 오디오 포커스를 빼앗지 않아 라디오·유튜브 뮤직·앱 음악이 끊기지 않고 함께 재생됩니다.</span></li>
+ <li><span class="upd-n" aria-hidden="true">2</span><b>음악 폴더 권한 재부팅 후에도 유지</b><span class="upd-t">한 번 고른 음악 폴더를 기억해 앱을 다시 열거나 재부팅해도 자동으로 불러옵니다.</span></li>
+ <li><span class="upd-n" aria-hidden="true">3</span><b>백그라운드 재생 안정화</b><span class="upd-t">화면을 꺼도 음악이 이어지고, 곡 넘김과 재생 실패 복구가 안정적으로 동작합니다.</span></li>
+</ol>
+<a class="upd-dl" href="https://fim.kr/run/FIM_RUN.apk" download>안드로이드 APK 다운로드 · v1.4 (약 1.0MB)</a>
+</section>
 
 <section class="card">
 <div class="run-kicker"><span>LIVE SESSION</span><span class="run-dot" id="gpsBadge">● GPS 대기 중</span></div>
@@ -412,14 +436,22 @@ const save=()=>{try{localStorage.setItem('rn',JSON.stringify(S))}catch(e){$('ms'
 let running=false,paused=false,t0=0,el=0,dist=0,last=null,spd=0,wid=null,tick=null,lock=null;
 let runStartedAt=null,runRecords=[],gpsFix=false,nextAnn=500,gpsN=0,anchor=null;
 let laps=[],nextLapM=1000,lastLapEl=0,goalHit=false;
+let ttsBusy=false;
 function duck(on){try{au.volume=on?.25:1;rd.volume=on?.25:1}catch(e){}}
+function finishDuck(){
+ ttsBusy=false;clearTimeout(window.__dk);duck(false);
+ // TTS 안내 때문에 음악이 멈췄다면 이어서 재생합니다(사용자가 직접 일시정지한 경우는 제외).
+ if(wantMusic&&au.paused&&!userPaused&&!radioLive&&!fatalStop){try{au.play().catch(()=>{})}catch(e){}}
+ refreshNativeAudio();
+}
 function speak(t){
  if(!S.voice)return;
- duck(true);clearTimeout(window.__dk);window.__dk=setTimeout(()=>duck(false),9000);
+ ttsBusy=true;duck(true);clearTimeout(window.__dk);window.__dk=setTimeout(finishDuck,9000);
+ refreshNativeAudio();
  if(window.AndroidApp&&typeof AndroidApp.speak==='function'){AndroidApp.speak(t);return}
- if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.onend=u.onerror=()=>duck(false);speechSynthesis.cancel();speechSynthesis.speak(u)}else duck(false);
+ if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.onend=u.onerror=finishDuck;speechSynthesis.cancel();speechSynthesis.speak(u)}else finishDuck();
 }
-window.__ttsDone=()=>duck(false);
+window.__ttsDone=()=>finishDuck();
 function distWords(m){const km=Math.floor(m/1000),r=m%1000;return km&&r?km+'킬로 '+r+'미터':km?km+'킬로미터':r+'미터'}
 function timeWords(sec){sec=Math.round(sec);const m=Math.floor(sec/60);return (m?m+'분 ':'')+(sec%60)+'초'}
 const activeEl=()=>paused?el:(running?(Date.now()-t0)/1000:el);
@@ -618,6 +650,9 @@ function onPos(p){
    받아 window.__fimNativePos(...) 로 넘겨 줍니다. 일반 브라우저에는
    window.AndroidBridge 가 없으므로 아래 훅은 아무 일도 하지 않습니다. */
 const androidBridge=()=>window.AndroidBridge||null;
+// Android 앱(v1.4+): 오디오 포커스를 뺏지 않는 네이티브 메트로놈·SAF 음악 폴더 브리지
+const nativeMetro=!!(window.AndroidBridge&&typeof window.AndroidBridge.startMetronome==='function');
+const nativeFolder=!!(window.AndroidBridge&&typeof window.AndroidBridge.pickMusicFolder==='function');
 function nativeTracking(on){const b=androidBridge();if(!b||typeof b.startTracking!=='function')return;try{on?b.startTracking():b.stopTracking()}catch(e){}}
 function nativeAudio(on){const b=androidBridge();if(!b||typeof b.startAudio!=='function')return;try{on?b.startAudio():b.stopAudio()}catch(e){}}
 window.__fimNativePos=function(lat,lon,acc,ts){
@@ -685,7 +720,7 @@ document.addEventListener('visibilitychange',()=>{
  if(window.__fimFlushNative)window.__fimFlushNative();
  resyncAfterReturn();
  // 메트로놈은 오디오 시계(ac.currentTime)로 다시 맞춰 밀린 박을 건너뜁니다.
- if(mOn){try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}q=q.filter(v=>v[0]>=ac.currentTime);loop()}
+ if(mOn&&!nativeMetro){try{if(ac&&ac.state==='suspended')ac.resume()}catch(e){}q=q.filter(v=>v[0]>=ac.currentTime);loop()}
  fitStats(true);
 });
 function renderRunHistory(){
@@ -746,6 +781,9 @@ $('exportRuns').onclick=()=>{
 const LEVEL_GAIN=[0,.45,.93,1.5],FR=[0,1000,1000,1000],NM=['끔','약','중','강'];
 // 화면의 1~4박 순서와 동일한 인덱스로 강약을 읽습니다. 0=끔, 1=약, 2=중, 3=강.
 let ac,mOn=false,beat=0,next=0,timer,q=[],out=null,limiter=null;
+const metroCfgJson=()=>JSON.stringify({bpm:S.bpm,pat:S.pat,vol:S.vol,off:S.off});
+function nativeMetroSync(){if(mOn&&nativeMetro){try{AndroidBridge.updateMetronome(metroCfgJson())}catch(e){}}}
+window.__metroBeat=function(i){if(mOn)mark(((Number(i)||0)%4+4)%4)};
 $('bt').innerHTML=[0,1,2,3].map(i=>`<div class="col">${i+1}<button class="pad" data-i="${i}"><i></i></button><span></span></div>`).join('');
 paintPresets();
 const pads=[...document.querySelectorAll('.pad')];
@@ -754,7 +792,7 @@ function paintM(){
  $('vol').value=S.vol;$('volv').textContent=S.vol+'%';$('off').checked=S.off;
  pads.forEach((b,i)=>{b.firstChild.style.height=S.pat[i]/3*100+'%';b.setAttribute('aria-label',`${i+1}박 ${NM[S.pat[i]]}`);b.parentNode.lastChild.textContent=NM[S.pat[i]]});save();
 }
-const setBpm=v=>{S.bpm=Math.max(40,Math.min(240,Math.round(v)));paintM()};
+const setBpm=v=>{S.bpm=Math.max(40,Math.min(240,Math.round(v)));paintM();nativeMetroSync()};
 const ctx=async()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error('이 브라우저는 오디오 기능을 지원하지 않습니다.');ac=ac||new C();if(ac.state==='suspended')await ac.resume();return ac};
 // 볼륨 조절용 출력단. 100%를 넘겨도 소리가 깨지지 않게 리미터를 거칩니다.
 function newOut(){
@@ -782,10 +820,17 @@ function sched(){
 const loop=()=>{clearTimeout(timer);sched();timer=setTimeout(loop,25)};
 // 블루투스 이어폰 등의 출력 지연만큼 화면 표시를 늦춥니다.
 function ui(){while(q.length&&q[0][0]<=ac.currentTime-(ac.outputLatency||0))mark(q.shift()[1]);if(mOn)requestAnimationFrame(ui)}
-document.addEventListener('visibilitychange',()=>{if(mOn){if(!document.hidden)q=q.filter(v=>v[0]>=ac.currentTime);loop()}});
-$('vol').oninput=e=>{S.vol=+e.target.value;if(out)out.gain.value=S.vol/100*2;paintM()};
-$('off').onchange=e=>{S.off=e.target.checked;save()};
+document.addEventListener('visibilitychange',()=>{if(mOn&&!nativeMetro){if(!document.hidden)q=q.filter(v=>v[0]>=ac.currentTime);loop()}});
+$('vol').oninput=e=>{S.vol=+e.target.value;if(out)out.gain.value=S.vol/100*2;paintM();nativeMetroSync()};
+$('off').onchange=e=>{S.off=e.target.checked;save();nativeMetroSync()};
 $('mg').onclick=async()=>{
+ if(nativeMetro){
+  // Android 앱(v1.4+): 오디오 포커스를 요청하지 않는 네이티브 AudioTrack 메트로놈.
+  // 라디오·유튜브 뮤직·앱 내장 음악을 끊지 않고 겹쳐서 재생됩니다.
+  if(mOn){mOn=false;mark(-1);$('mg').textContent='메트로놈 시작';try{AndroidBridge.stopMetronome()}catch(e){}return}
+  try{AndroidBridge.startMetronome(metroCfgJson());beat=0;mOn=true;$('mg').textContent='메트로놈 정지'}catch(err){$('mg').textContent='메트로놈 시작';$('mm').textContent='메트로놈을 시작하지 못했습니다: '+(err.message||err)}
+  return;
+ }
  if(mOn){mOn=false;clearTimeout(timer);if(out){out.disconnect();out=null}q=[];mark(-1);$('mg').textContent='메트로놈 시작';nativeAudio(false);return}
  try{await ctx();if(out)out.disconnect();newOut();beat=0;next=ac.currentTime+.06;mOn=true;nativeAudio(true);$('mg').textContent='메트로놈 정지';loop();ui()}catch(err){$('mg').textContent='메트로놈 시작';$('mm').textContent=err.message}
 };
@@ -826,7 +871,10 @@ $('modeSw').onclick=e=>{
 };
 paintMode();
 $('bt').onclick=async e=>{const b=e.target.closest('.pad');if(!b)return;const i=+b.dataset.i;S.pat[i]=(S.pat[i]+3)%4;paintM();
- if(!mOn&&S.pat[i]){try{await ctx();click(ac.currentTime+.01,S.pat[i])}catch(err){$('mm').textContent=err.message}}};
+ if(mOn){nativeMetroSync();return}
+ if(S.pat[i]){
+  if(nativeMetro){try{AndroidBridge.previewMetronomeClick(S.pat[i],S.vol)}catch(err){}return}
+  try{await ctx();click(ac.currentTime+.01,S.pat[i])}catch(err){$('mm').textContent=err.message}}};
 
 /* ---------- 외부 음악 서비스 앱 연결 ---------- */
 // Android 휴대폰에서는 설치된 앱을 바로 실행하고, 미설치 시 Chrome이
@@ -847,7 +895,8 @@ document.querySelectorAll('.service-launch').forEach(btn=>{
  });
 });
 /* ---------- 음악 ---------- */
-const au=$('au'),rd=$('rd');let list=[],ix=0;
+const au=$('au'),rd=$('rd');let list=[],ix=0,nativeFolderName='';
+let userPaused=false,switching=false,fatalStop=false,nativeMusicActive=false;
 let shuffleBag=[],shuffleHistory=[],shuffleForward=[],playOrder=[];
 function refillShuffleBag(){shuffleBag=Array.from({length:list.length},(_,i)=>i).filter(i=>i!==ix);for(let i=shuffleBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffleBag[i],shuffleBag[j]]=[shuffleBag[j],shuffleBag[i]];}}
 function resetShuffleTrail(){shuffleHistory=[];shuffleForward=[];refillShuffleBag();}
@@ -858,7 +907,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 renderRunHistory();
 let cur=-1,objUrl=null;
 const base=n=>String(n).replace(/\.[^.]+$/,'');
-const displayName=f=>f.webkitRelativePath||f.name;
+const displayName=f=>f.webkitRelativePath||f.path||f.name;
 // 파일명에 "가수 - 제목" 또는 "가수_제목" 형식이 있으면 자동 분리합니다.
 function trackMeta(file){
  const raw=base(file.name||displayName(file).split('/').pop()).trim();
@@ -887,16 +936,31 @@ function renderList(){
  if(!list.length)$('ml').innerHTML='<p class="hint" style="padding:10px">아직 불러온 음악이 없습니다.</p>';
 }
 
+function trackSrc(t){return (t&&t.native&&t.url)?t.url:null}
 function load(p,fromShuffle=false){
  if(!list.length)return;
  if(S.shuffle&&!fromShuffle&&cur>=0&&ix!==cur){shuffleHistory.push(cur);shuffleForward=[];shuffleBag=shuffleBag.filter(i=>i!==ix);}
+ if(p){switching=true;refreshNativeAudio()}
  au.pause();
- const old=objUrl;objUrl=URL.createObjectURL(list[ix]);au.src=objUrl;au.load();
- if(old)URL.revokeObjectURL(old);
+ const old=objUrl;
+ let src=trackSrc(list[ix]);
+ if(!src){objUrl=URL.createObjectURL(list[ix]);src=objUrl}else{objUrl=null}
+ au.src=src;au.load();
+ if(old&&old!==src)URL.revokeObjectURL(old);
  const meta=trackMeta(list[ix]);$('tt').textContent=(meta.artist==='가수 정보 없음'||meta.artist.trim().toLocaleLowerCase()===meta.title.trim().toLocaleLowerCase())?meta.title:meta.artist+' · '+meta.title;cur=ix;
  $('mm').textContent='현재 선곡 '+(ix+1)+' / '+list.length+'곡 · 재생 준비 완료';
- if(p)au.play().catch(e=>{setTimeout(()=>{if(wantMusic&&au.paused)au.play().catch(()=>{})},600);$('mm').textContent='재생을 시작하지 못했습니다. 재생 버튼을 다시 눌러 주세요. ('+e.name+')'});
+ if(p)playWithRetry(3);
+ setTimeout(()=>{if(switching&&au.paused){switching=false;refreshNativeAudio()}},2500);
  renderList();
+}
+function playWithRetry(n){
+ wantMusic=true;
+ au.play().then(()=>{switching=false;fatalStop=false;refreshNativeAudio()}).catch(e=>{
+  if(n>0){setTimeout(()=>{if(au.paused)playWithRetry(n-1)},500);return}
+  switching=false;fatalStop=true;refreshNativeAudio();
+  $('mm').textContent='재생을 시작하지 못했습니다. 재생 버튼을 다시 눌러 주세요. ('+(e&&e.name||'오류')+')';
+  scheduleAdvanceOrStop();
+ });
 }
 function addMusicFiles(fileList,source){
  const incoming=Array.from(fileList||[]);
@@ -914,6 +978,50 @@ function addMusicFiles(fileList,source){
 }
 $('fi').addEventListener('change',e=>{addMusicFiles(e.target.files,'files');e.target.value=''});
 $('folderFi').addEventListener('change',e=>{addMusicFiles(e.target.files,'folder');e.target.value=''});
+if(nativeFolder){$('folderFi').addEventListener('click',e=>{e.preventDefault();$('pickMusicFolder').click()})}
+
+/* ---------- Android 앱(v1.4) SAF 음악 폴더 ----------
+   MainActivity가 ACTION_OPEN_DOCUMENT_TREE + takePersistableUriPermission + SharedPreferences로
+   기억한 폴더를 다시 훑어 {folder, tracks:[{name,path,size,mtime,url}]} 로 넘겨 줍니다.
+   url 은 앱 안의 127.0.0.1 로컬 스트리밍 서버 주소입니다. */
+function refreshNativeAudio(){
+ const active=!!(radioLive||switching||ttsBusy||!au.paused||!rd.paused);
+ if(active!==nativeMusicActive){
+  nativeMusicActive=active;
+  if(window.AndroidBridge&&typeof AndroidBridge.setMusicActive==='function'){try{AndroidBridge.setMusicActive(active)}catch(e){}}
+ }
+}
+function applyNativeFolder(folder,tracks){
+ const incoming=Array.isArray(tracks)?tracks:[];
+ nativeFolderName=folder||'';
+ const currentFile=cur>=0?list[cur]:null;
+ const manual=list.filter(x=>!x.native);
+ const seen=new Set(manual.map(x=>[x.name,x.size,x.lastModified].join('|')));
+ let added=0;
+ for(const t of incoming){
+  if(!t||!t.name||!t.url)continue;
+  const item={name:t.name,size:Number(t.size)||0,lastModified:Number(t.mtime)||0,path:t.path||t.name,webkitRelativePath:t.path||t.name,url:t.url,native:true};
+  const key=[item.name,item.size,item.lastModified].join('|');
+  if(seen.has(key))continue;seen.add(key);manual.push(item);added++;
+ }
+ list=manual;
+ list.sort((a,b)=>displayName(a).localeCompare(displayName(b),'ko'));
+ let idx=currentFile?list.indexOf(currentFile):-1;
+ if(idx<0&&currentFile){const key=[currentFile.name,currentFile.size,currentFile.lastModified].join('|');idx=list.findIndex(x=>[x.name,x.size,x.lastModified].join('|')===key)}
+ if(idx>=0){ix=idx;cur=idx;renderList()}
+ else if(currentFile&&list.length){ix=0;cur=-1;load(wantMusic&&!userPaused)}
+ else if(list.length&&cur<0){ix=0;load(false)}
+ else if(list.length&&cur>=list.length){ix=0;load(false)}
+ resetShuffleTrail();renderList();
+ $('folderStatus').textContent=nativeFolderName?('저장된 음악 폴더 「'+nativeFolderName+'」에서 '+added+'곡을 불러왔습니다. 앱을 다시 열어도 이 폴더를 기억합니다.'):('음악 폴더에서 '+added+'곡을 불러왔습니다.');
+ $('mm').textContent=added?`${added}곡 추가, 총 ${list.length}곡. 목록에서 곡을 누르거나 재생을 누르세요.`:'저장된 폴더에 재생 가능한 음악 파일이 없습니다. MP3, M4A, AAC, FLAC, WAV, OGG 파일이 있는 폴더인지 확인해 주세요.';
+}
+window.__fimMusicFolderNative=function(payload){
+ try{
+  if(!payload){$('folderStatus').textContent='저장된 음악 폴더가 없습니다. 「① 음악 폴더 선택 · 지정/변경」을 누르면 다음 실행부터 자동으로 불러옵니다.';return}
+  applyNativeFolder(payload.folder,payload.tracks);
+ }catch(err){$('folderStatus').textContent='음악 폴더를 적용하지 못했습니다: '+(err.message||err)}
+};
 
 /* ---------- 저장 폴더 기억(Chrome File System Access API) ---------- */
 const DIR_DB='runningMusicFolderDB',DIR_STORE='handles',DIR_KEY='musicFolder';
@@ -974,6 +1082,10 @@ async function loadFromMusicFolder(handle,askPermission){
 }
 $('pickMusicFolder').addEventListener('click',async()=>{
  const status=$('folderStatus');
+ if(nativeFolder){
+  status.textContent='시스템 폴더 선택창을 엽니다. 선택한 폴더는 영구 권한으로 저장되어 앱을 다시 열어도 자동으로 불러옵니다…';
+  try{AndroidBridge.pickMusicFolder();return}catch(err){status.textContent='폴더 선택창을 열지 못했습니다: '+(err.message||err);return}
+ }
  if(!window.showDirectoryPicker){status.textContent='현재 Chrome 실행 환경에서 폴더 직접 연결 기능을 사용할 수 없습니다. 아래 「폴더 선택(호환용)」을 이용하세요.';return;}
  try{
   const handle=await window.showDirectoryPicker({id:'running-music-folder',mode:'read'});
@@ -983,10 +1095,19 @@ $('pickMusicFolder').addEventListener('click',async()=>{
  }catch(err){if(err.name!=='AbortError')status.textContent='폴더 지정 실패: '+(err.message||err);}
 });
 $('restoreMusicFolder').addEventListener('click',async()=>{
+ if(nativeFolder){
+  $('folderStatus').textContent='저장된 음악 폴더를 다시 불러오는 중…';
+  try{AndroidBridge.restoreMusicFolder();return}catch(err){}
+ }
  try{musicDirHandle=musicDirHandle||await getDirHandle();await loadFromMusicFolder(musicDirHandle,true);}
  catch(err){$('folderStatus').textContent='저장된 폴더 정보를 읽지 못했습니다. 폴더를 다시 지정해 주세요.';}
 });
 (async()=>{
+ if(nativeFolder){
+  // Android 앱: 네이티브가 저장된 트리 URI로 폴더를 다시 훑어 window.__fimMusicFolderNative로 넘겨 줍니다.
+  try{const n=AndroidBridge.getMusicFolderName&&AndroidBridge.getMusicFolderName();if(n)$('folderStatus').textContent='저장된 음악 폴더 「'+n+'」를 불러오는 중…';}catch(err){}
+  return;
+ }
  try{
   musicDirHandle=await getDirHandle();
   if(musicDirHandle){
@@ -995,21 +1116,57 @@ $('restoreMusicFolder').addEventListener('click',async()=>{
   }
  }catch(err){$('folderStatus').textContent='폴더 기억 정보를 읽지 못했습니다. 필요하면 폴더를 다시 지정해 주세요.';}
 })();
-$('ml').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){ix=Number(b.dataset.i);load(true)}};
+$('ml').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){ix=Number(b.dataset.i);userPaused=false;fatalStop=false;load(true)}};
 $('sf').oninput=renderList;
 $('playlistSort').onchange=()=>{resetShuffleTrail();renderList();};
-$('mx').onclick=()=>{wantMusic=false;au.pause();resetShuffleTrail();au.removeAttribute('src');au.load();if(objUrl)URL.revokeObjectURL(objUrl);objUrl=null;list=[];ix=0;cur=-1;$('tt').textContent='파일을 선택하세요';$('mm').textContent='음악 목록을 비웠습니다.';renderList()};
-$('pl').onclick=()=>{if(!list.length){$('mm').textContent='먼저 음악 파일 또는 폴더를 선택하세요.';return}if(!au.src)load(false);if(au.paused)au.play().catch(e=>{$('mm').textContent='재생 실패 ('+e.name+'). 파일 형식과 브라우저 지원 여부를 확인해 주세요.'});else{wantMusic=false;au.pause()}};
-$('pv').onclick=()=>{if(list.length){ix=previousTrackIndex();load(true,true)}};
-$('nx').onclick=()=>{if(list.length){const next=nextTrackIndex();if(S.shuffle&&ix!==next)shuffleHistory.push(ix);ix=next;load(true,true)}};
+$('mx').onclick=()=>{wantMusic=false;userPaused=true;switching=false;fatalStop=false;au.pause();resetShuffleTrail();au.removeAttribute('src');au.load();if(objUrl)URL.revokeObjectURL(objUrl);objUrl=null;list=[];ix=0;cur=-1;nativeFolderName='';$('tt').textContent='파일을 선택하세요';$('mm').textContent='음악 목록을 비웠습니다.';refreshNativeAudio();renderList()};
+$('pl').onclick=()=>{if(!list.length){$('mm').textContent='먼저 음악 파일 또는 폴더를 선택하세요.';return}
+ if(!au.src){userPaused=false;fatalStop=false;load(true);return}
+ if(au.paused){wantMusic=true;userPaused=false;fatalStop=false;errRun=0;lastFailAt=0;switching=true;refreshNativeAudio();au.play().then(()=>{switching=false;refreshNativeAudio()}).catch(e=>{$('mm').textContent='재생 실패 ('+(e&&e.name||'오류')+'). 파일 형식과 브라우저 지원 여부를 확인해 주세요.';scheduleAdvanceOrStop()})}
+ else{wantMusic=false;userPaused=true;au.pause();refreshNativeAudio()}};
+$('pv').onclick=()=>{if(list.length){ix=previousTrackIndex();userPaused=false;fatalStop=false;load(true,true)}};
+$('nx').onclick=()=>{if(list.length){const next=nextTrackIndex();if(S.shuffle&&ix!==next)shuffleHistory.push(ix);ix=next;userPaused=false;fatalStop=false;load(true,true)}};
 $('shuffleBtn').onclick=()=>{S.shuffle=!S.shuffle;resetShuffleTrail();save();paintShuffle();};
-let wantMusic=false,advAt=0,errRun=0;
+let wantMusic=false,advAt=0,errRun=0,lastResumeTry=0,lastFailAt=0;
+// 재생 실패 시: 다음 곡으로 넘겨 보고, 목록 전체가 실패하면 무한 재시도를 멈춥니다.
+function scheduleAdvanceOrStop(msg){
+ const now=Date.now();
+ if(now-lastFailAt<700)return;
+ lastFailAt=now;
+ if(list.length>1){
+  if(++errRun<=list.length){setTimeout(()=>{if(wantMusic)advance()},300);return}
+ }else if(++errRun<=1){setTimeout(()=>{if(wantMusic)advance()},800);return}
+ fatalStop=true;wantMusic=false;switching=false;refreshNativeAudio();
+ $('mm').textContent=msg||'곡을 재생하지 못했습니다. 재생 버튼을 누르면 다시 시도합니다.';
+}
 function advance(){const now=Date.now();if(now-advAt<800||!list.length)return;advAt=now;const next=nextTrackIndex();if(S.shuffle&&ix!==next)shuffleHistory.push(ix);ix=next;load(true,true)}
+// ended 이벤트를 직접 연결: 화면이 꺼져 타이머가 밀려도 곡이 끝나면 곧바로 다음 곡으로 넘어갑니다.
 au.onended=advance;
-au.addEventListener('play',()=>{wantMusic=true});
-au.addEventListener('playing',()=>{errRun=0});
-au.addEventListener('error',()=>{if(wantMusic&&list.length>1&&++errRun<=list.length)setTimeout(advance,300)});
-setInterval(()=>{if(wantMusic&&list.length&&au.ended)advance()},1500);
+au.addEventListener('ended',()=>{advance()});
+au.addEventListener('play',()=>{wantMusic=true;switching=false;refreshNativeAudio()});
+au.addEventListener('playing',()=>{errRun=0;fatalStop=false;switching=false;refreshNativeAudio()});
+au.addEventListener('pause',()=>{refreshNativeAudio()});
+au.addEventListener('error',()=>{
+ if(!wantMusic||!list.length)return;
+ scheduleAdvanceOrStop(list.length>1?'모든 곡을 재생하지 못했습니다. 재생 버튼을 누르면 다시 시도합니다.':'곡을 재생하지 못했습니다. 재생 버튼을 누르면 다시 시도합니다.');
+});
+// 화면 꺼짐·백그라운드에서도 곡 넘김과 재생 상태를 지켜봅니다(1.5초마다).
+setInterval(()=>{
+ if(!list.length)return;
+ if(wantMusic&&au.ended&&!switching)advance();
+ if(document.visibilityState==='visible'&&wantMusic&&!userPaused&&!radioLive&&!fatalStop&&!ttsBusy&&!switching&&au.paused&&!au.ended&&!au.error){
+  const now=Date.now();
+  if(now-lastResumeTry>3000){lastResumeTry=now;switching=true;au.play().then(()=>{switching=false;refreshNativeAudio()}).catch(()=>{switching=false;refreshNativeAudio()})}
+ }
+ refreshNativeAudio();
+},1500);
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState!=='visible')return;
+ // 화면에 돌아오면 플레이어가 멈춰 있을 때 이어서 재생합니다.
+ if(wantMusic&&!userPaused&&!radioLive&&!fatalStop&&!ttsBusy&&!switching&&au.paused&&!au.ended&&!au.error){switching=true;au.play().then(()=>{switching=false;refreshNativeAudio()}).catch(()=>{switching=false;refreshNativeAudio()})}
+ refreshNativeAudio();
+});
+window.__fimMediaControl=function(a){try{if(a==='play'){if(au.paused)$('pl').click()}else if(a==='pause'){if(!au.paused)$('pl').click()}}catch(e){}};
 au.onplay=()=>$('pl').textContent='일시정지';au.onpause=()=>$('pl').textContent='재생';
 au.onerror=()=>{const c=au.error&&au.error.code;$('mm').textContent='재생 오류 (코드 '+c+'): '+(c===4?'지원하지 않는 오디오 형식이거나 브라우저가 해당 코덱을 지원하지 않습니다.':c===3?'파일을 해석하지 못했습니다.':c===2?'파일을 읽지 못했습니다.':'재생이 중단되었습니다.')};
 
@@ -1053,13 +1210,13 @@ $('ro').onchange=e=>{
   let u=$('ru').value.trim();if(u&&!/^https?:/i.test(u))u='https://'+u;u=u.replace(/^(https?:)\/*/i,'$1//');$('ru').value=u;S.url=u;save();
   if(!u){rs.textContent='스트림 주소를 먼저 입력하세요.';e.target.checked=false;return}
   if(u.startsWith('http://')&&location.protocol==='https:'){rs.textContent='http 주소는 이 페이지에서 재생이 막힙니다. https 주소를 쓰세요.';e.target.checked=false;return}
-  if(!radioLive)resume=!au.paused;radioLive=true;au.pause();const attempt=++radioAttempt;
-  playRadio(u).then(()=>{if(attempt===radioAttempt&&$('ro').checked)rs.textContent='라디오 재생 중'}).catch(err=>{if(attempt!==radioAttempt)return;rs.textContent='재생 실패 ('+(err&&err.name||'오류')+'). 실제 오디오 스트림 주소인지, HTTPS인지 확인하세요. '+(hlsMsg||'방송사에서 외부 재생을 차단했을 수 있습니다.');e.target.checked=false;radioLive=false;stopHls();rd.pause();rd.removeAttribute('src');rd.load();if(resume)au.play().catch(()=>{})});
+  if(!radioLive)resume=!au.paused;radioLive=true;userPaused=false;au.pause();refreshNativeAudio();const attempt=++radioAttempt;
+  playRadio(u).then(()=>{refreshNativeAudio();if(attempt===radioAttempt&&$('ro').checked)rs.textContent='라디오 재생 중'}).catch(err=>{if(attempt!==radioAttempt)return;rs.textContent='재생 실패 ('+(err&&err.name||'오류')+'). 실제 오디오 스트림 주소인지, HTTPS인지 확인하세요. '+(hlsMsg||'방송사에서 외부 재생을 차단했을 수 있습니다.');e.target.checked=false;radioLive=false;stopHls();rd.pause();rd.removeAttribute('src');rd.load();if(resume&&wantMusic&&!fatalStop){userPaused=false;au.play().catch(()=>{})}refreshNativeAudio()});
  }else{
-  radioLive=false;radioAttempt++;stopHls();rd.pause();rd.removeAttribute('src');rd.load();rs.textContent='켜면 음악이 잠시 멈추고, 끄면 음악이 이어집니다.';if(resume)au.play().catch(()=>{});
+  radioLive=false;radioAttempt++;stopHls();rd.pause();rd.removeAttribute('src');rd.load();rs.textContent='켜면 음악이 잠시 멈추고, 끄면 음악이 이어집니다.';if(resume&&wantMusic&&!fatalStop){userPaused=false;au.play().catch(()=>{})}refreshNativeAudio();
  }
 };
-rd.onerror=()=>{if($('ro').checked){radioAttempt++;$('rs').textContent='스트림을 불러오지 못했습니다. '+(hlsMsg||'주소가 실제 스트림인지 확인하세요.');$('ro').checked=false;radioLive=false;stopHls();rd.removeAttribute('src');rd.load();if(resume)au.play().catch(()=>{})}};
+rd.onerror=()=>{if($('ro').checked){radioAttempt++;$('rs').textContent='스트림을 불러오지 못했습니다. '+(hlsMsg||'주소가 실제 스트림인지 확인하세요.');$('ro').checked=false;radioLive=false;stopHls();rd.removeAttribute('src');rd.load();if(resume&&wantMusic&&!fatalStop){userPaused=false;au.play().catch(()=>{})}refreshNativeAudio()}};
 paintM();paintGoal();paintRun();paintShuffle();renderRunHistory();
 </script>
 </body>
