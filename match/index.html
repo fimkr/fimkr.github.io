@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FIM 궁합 무료 진단 · 겉궁합 점수와 부딪히는 자리 | FIM</title>
-<meta name="description" content="두 사람의 생년월일과 태어난 시간을 넣으면 각자의 원국 4주와 겉궁합 1차 점수를 무료로 확인할 수 있습니다. 속궁합과 10년 흐름은 정식 궁합에서 이어집니다.">
+<meta name="description" content="두 사람의 생년월일과 태어난 시간을 넣으면 각자의 원국 4주와 겉궁합 1차 점수를 무료로 확인할 수 있습니다. 정식 궁합의 10년 애정도·속궁합 흐름 그래프와 리포트 구성은 가상 샘플로 미리 볼 수 있습니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fim.kr/match/">
 <style>:root{
@@ -217,6 +217,66 @@ footer .links a:hover{color:var(--gold)}
 .lock .price .was{font-family:var(--sans);font-size:13px;font-weight:600;color:rgba(242,239,231,.5);text-decoration:line-through;margin-right:6px;letter-spacing:0}
 .lock .price .deal-line{flex:0 0 100%;font-size:11.5px;font-weight:700;color:#e2c48c;letter-spacing:.01em}
 .lock .price .opt .was{font-size:12px;margin-right:3px}
+/* sample preview */
+.sample-sec{margin:26px 0 4px}
+.sec-head{margin:22px 2px 12px}
+.sec-head h2{font-family:var(--serif);font-size:24px;line-height:1.35;margin:6px 0 6px;letter-spacing:-.03em}
+.sec-head p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.7}
+.sec-head .sample-warn{margin-top:10px;font-size:12.5px;color:#7a6a52;background:#fdf8ec;border:1px solid rgba(201,172,127,.42);border-radius:12px;padding:10px 12px;line-height:1.6}
+.graph-card{padding:16px 14px 12px}
+.graph-card .panel-head{margin-bottom:10px}
+.graph-card .panel-head h2 small{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--muted);margin-left:4px;letter-spacing:0}
+.graph-fig{margin:0;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:#fff}
+.graph-fig img{display:block;width:100%;max-width:100%;height:auto}
+.versus{display:grid;gap:12px;margin-top:10px}
+.vs-box{border:1px solid var(--line-soft);border-radius:16px;padding:14px 14px 12px;background:#fbf9f5;min-width:0}
+.vs-box.aff{border-top:3px solid #3f6ea8;background:linear-gradient(180deg,#f5f8fd,#fbf9f5 72%)}
+.vs-box.int{border-top:3px solid #b23a52;background:linear-gradient(180deg,#fdf5f6,#fbf9f5 72%)}
+.vs-k{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.vs-k small{font-weight:700;letter-spacing:.02em}
+.vs-box h3{font-size:17px;margin:3px 0 8px;letter-spacing:-.02em}
+.vs-box p{margin:0 0 10px;font-size:13.5px;line-height:1.68;color:var(--ink-2)}
+.vs-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.vs-list li{font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.vs-list li b{color:var(--ink);font-weight:800;margin-right:5px}
+.flow-wrap{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
+.flow-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;table-layout:fixed}
+.flow-table th{background:#f7f4ee;font-size:11.5px;font-weight:800;color:var(--muted);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+.flow-table td{padding:8px 8px;border-top:1px solid var(--line-soft);vertical-align:middle}
+.flow-table tbody tr:first-child td{border-top:0}
+.flow-table td.yr b{display:block;font-weight:800;line-height:1.3}
+.flow-table .gj{display:block;font-family:var(--serif);font-size:13.5px;font-weight:700;white-space:nowrap;line-height:1.4}
+.flow-table .gj small{font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:600;margin-left:2px}
+.flow-table .sc{font-weight:800;white-space:nowrap}
+.flow-table .sc small{font-weight:700;color:var(--muted);font-size:10.5px;margin-left:1px}
+.flow-table tr.is-peak{background:#f0f6ef}
+.flow-table tr.is-warn{background:#fdf3f0}
+.flow-table .memo{font-size:12px;color:var(--ink-2)}
+.flow-table .tag{display:inline-block;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px;margin-right:3px;vertical-align:1px;white-space:nowrap}
+.flow-table .tag.peak{background:#dcebdc;color:#2f5a3a}
+.flow-table .tag.warn{background:#f9ddd6;color:#8f3b2a}
+.parts{list-style:none;margin:8px 0 0;padding:0;counter-reset:parts;display:grid;gap:9px}
+.parts li{counter-increment:parts;position:relative;padding:11px 12px 11px 40px;border:1px solid var(--line-soft);border-radius:12px;background:#fdfcfa}
+.parts li::before{content:counter(parts);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--gold-2);color:var(--gold);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.parts li b{display:block;font-size:14px;letter-spacing:-.01em;margin-bottom:2px}
+.parts li b small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:4px}
+.parts li span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.62}
+.biz-note{margin-top:10px;background:var(--sage-soft);border:1px solid rgba(124,143,122,.24);border-radius:14px;padding:12px 13px}
+.biz-note > b{display:block;font-size:12.5px;color:#3f5a44;margin-bottom:3px}
+.biz-note p{margin:0;font-size:12.5px;line-height:1.65;color:#243027}
+.biz-note p b{font-weight:800;color:#243027}
+@media(min-width:640px){.versus{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){
+  .sec-head h2{font-size:21px}
+  .graph-card{padding:13px 10px 10px}
+  .graph-card .panel-head{flex-wrap:wrap;gap:2px 8px}
+  .flow-table{font-size:12px}
+  .flow-table th,.flow-table td{padding:7px 5px}
+  .flow-table .gj{font-size:12.5px}
+  .flow-table .memo{font-size:11px}
+  .parts li{padding:10px 10px 10px 36px}
+  .parts li::before{left:9px;top:11px}
+}
 </style>
 </head>
 <body>
@@ -298,6 +358,118 @@ footer .links a:hover{color:var(--gold)}
       <p class="fine">무료 겉궁합은 천간과 년지·월지 관계만 계산한 1차 점수입니다. 정식 궁합의 겉궁합에는 두 사람의 용신·기신 보완이 더해져 몇 점 차이가 날 수 있습니다.</p>
     </section>
   </div>
+
+  <section class="sample-sec" id="sample" aria-labelledby="sampleTitle">
+    <div class="sec-head">
+      <div class="eyebrow">FIM MATCH · 정식 궁합 리포트 미리보기</div>
+      <h2 id="sampleTitle">정식 궁합 리포트, 이렇게 옵니다.</h2>
+      <p>위 무료 겉궁합은 밖에서 보이는 1차 점수까지입니다. 정식 궁합(FIM Match)은 두 사람이 가까운 자리에서 어떻게 맞는지, 앞으로 10년이 어떻게 흐르는지까지 봅니다. 아래는 정식 리포트의 실제 형식을 가상 커플 <b>서연 × 도현</b>으로 보여 드리는 샘플입니다.</p>
+      <p class="sample-warn">※ 가상 샘플 — 실제 인물이 아닌 예시 커플 <b>서연 × 도현</b>(가상 명식)을 FIM Match v1.6으로 실제 계산한 유료 리포트의 일부입니다. 신청하시면 두 분의 생년월일시로 같은 형식의 리포트를 받게 됩니다.</p>
+    </div>
+
+    <div class="card graph-card">
+      <div class="panel-head"><h2>향후 10년 애정도 흐름 <small>2026~2035</small></h2><span class="mini">원국 기본 53점 · 점선 = 기준</span></div>
+      <figure class="graph-fig">
+        <picture>
+          <source srcset="match-sample-affection.webp" type="image/webp">
+          <img src="match-sample-affection.png" width="1200" height="1009" loading="lazy" decoding="async" alt="서연 × 도현 가상 커플의 향후 10년 애정도 흐름 그래프. 원국 기본 53점을 기준으로 2026년 45점(주의), 2027년 48점, 2028년 49점, 2029년 46점, 2030년 60점, 2031년 61점(피크), 2032년 53점, 2033년 48점, 2034년 55점, 2035년 54점.">
+        </picture>
+      </figure>
+      <p class="note">파란 선은 해마다의 애정도(愛情度 · Affection, 일상 호흡·정서 교류) 점수, 회색 점선은 두 사람의 원국(原局, 태어난 순간의 사주 여덟 글자) 기본 점수 53점입니다. 2031년(辛亥)이 가장 좋은 해(61점), 2026년(丙午)이 조심할 해(45점)로 계산됐습니다.</p>
+    </div>
+
+    <div class="card graph-card">
+      <div class="panel-head"><h2>향후 10년 속궁합 흐름 <small>2026~2035</small></h2><span class="mini">속궁합 기본 81점 · 점선 = 기준</span></div>
+      <figure class="graph-fig">
+        <picture>
+          <source srcset="match-sample-intimacy.webp" type="image/webp">
+          <img src="match-sample-intimacy.png" width="1200" height="588" loading="lazy" decoding="async" alt="서연 × 도현 가상 커플의 향후 10년 속궁합·잠자리 케미 흐름 그래프. 속궁합 기본 81점을 기준으로 2026년 82점, 2027년 85점, 2028년 88점, 2029년 86점, 2030년 85점, 2031년 85점, 2032년 84점, 2033년 82점, 2034년 86점, 2035년 94점(무던한 해).">
+        </picture>
+      </figure>
+      <p class="note">붉은 선은 해마다의 속궁합(Intimacy, 둘만의 끌림·밀착 케미) 점수, 회색 점선은 속궁합 기본 점수 81점입니다. 2035년(乙卯) 94점이 가장 무던한 해(초록 점), 2026년(丙午) 82점이 식는 해(붉은 점)로 표시됐습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="panel-head"><h2>애정도 vs 속궁합, 무엇이 다른가요</h2><span class="mini">두 점수는 따로 움직입니다</span></div>
+      <div class="versus">
+        <div class="vs-box aff">
+          <div class="vs-k">애정도 <small>愛情度 · Affection</small></div>
+          <h3>일상 호흡 · 정서 교류</h3>
+          <p>같은 공간에서 기분과 생각을 얼마나 편하게 주고받는지 보는 점수입니다. 두 사람의 원국(原局, 태어난 순간의 사주 여덟 글자)에서 밖으로 드러나는 자리 — 일간(日干, 태어난 날의 하늘 글자)과 년지·월지(年支·月支, 해와 달의 땅 글자) — 의 관계를 기본으로 하고, 해마다 들어오는 세운(歲運, 1년 단위 해 흐름)·대운(大運, 10년 단위 큰 흐름)이 좋은 기운(용신 用神)인지 부담을 주는 기운(기신 忌神)인지, 합(合)·충(衝)을 이루는지에 따라 점수를 가감합니다.</p>
+          <ul class="vs-list">
+            <li><b>한 줄로</b> 같이 밥 먹고 대화하는 일상의 온도</li>
+            <li><b>보는 자리</b> 일간 · 년지 · 월지 (밖에서 보이는 호흡)</li>
+            <li><b>샘플</b> 원국 기본 53점 · 최고 2031년 61점 · 조심 2026년 45점</li>
+          </ul>
+        </div>
+        <div class="vs-box int">
+          <div class="vs-k">속궁합 <small>Intimacy</small></div>
+          <h3>둘만의 끌림 · 밀착 케미</h3>
+          <p>가까운 자리에서 몸과 마음이 얼마나 가깝게 붙는지 보는 점수입니다. 일지(日支, 태어난 날의 땅 글자 · 배우자 자리)와 시지(時支, 태어난 시각의 땅 글자)에 조후(調候, 사주의 온도·습도 균형)와 표현 에너지를 겹쳐, 6주(6柱, 원국 4주 + 대운·세운 2주) 온습(溫濕)으로 계산합니다. 서로 부족한 기운을 채워 주는지, 같은 방향으로 과열되는지도 함께 봅니다.</p>
+          <ul class="vs-list">
+            <li><b>한 줄로</b> 둘만 있을 때의 끌림과 밀착 케미</li>
+            <li><b>보는 자리</b> 일지 · 시지 · 조후(온도·습도) · 표현 에너지</li>
+            <li><b>샘플</b> 기본 81점 · 최고 2035년 94점 · 2026~2033년 82~88점</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">애정도가 낮은 해에도 속궁합은 높게 유지되기도 하고, 그 반대도 있습니다. 정식 리포트에서는 두 그래프를 나란히 놓고 같은 해의 결을 함께 읽습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="panel-head"><h2>10년 대세운 흐름표 <small>大運·歲運 · 2026~2035</small></h2><span class="mini">서연 × 도현 가상 샘플</span></div>
+      <div class="flow-wrap">
+        <table class="flow-table">
+          <colgroup><col style="width:25%"><col style="width:16%"><col style="width:16%"><col style="width:43%"></colgroup>
+          <thead><tr><th>해 · 간지</th><th>애정도</th><th>속궁합</th><th>흐름</th></tr></thead>
+          <tbody>
+            <tr class="is-warn"><td class="yr"><b>2026</b><span class="gj">丙午 <small>병오</small></span></td><td class="sc">45 <small>-8</small></td><td class="sc">82</td><td class="memo"><span class="tag warn">주의</span>속도가 어긋나기 쉬운 해</td></tr>
+            <tr><td class="yr"><b>2027</b><span class="gj">丁未 <small>정미</small></span></td><td class="sc">48 <small>-5</small></td><td class="sc">85</td><td class="memo">완만히 올라옴</td></tr>
+            <tr><td class="yr"><b>2028</b><span class="gj">戊申 <small>무신</small></span></td><td class="sc">49 <small>-4</small></td><td class="sc">88</td><td class="memo">속궁합 이 구간 최고</td></tr>
+            <tr><td class="yr"><b>2029</b><span class="gj">己酉 <small>기유</small></span></td><td class="sc">46 <small>-7</small></td><td class="sc">86</td><td class="memo">조금 흔들림</td></tr>
+            <tr><td class="yr"><b>2030</b><span class="gj">庚戌 <small>경술</small></span></td><td class="sc">60 <small>+7</small></td><td class="sc">85</td><td class="memo">기준(53) 위로 올라섬</td></tr>
+            <tr class="is-peak"><td class="yr"><b>2031</b><span class="gj">辛亥 <small>신해</small></span></td><td class="sc">61 <small>+8</small></td><td class="sc">85</td><td class="memo"><span class="tag peak">피크</span>가장 좋은 해</td></tr>
+            <tr><td class="yr"><b>2032</b><span class="gj">壬子 <small>임자</small></span></td><td class="sc">53 <small>0</small></td><td class="sc">84</td><td class="memo">기준선(53) 그대로</td></tr>
+            <tr><td class="yr"><b>2033</b><span class="gj">癸丑 <small>계축</small></span></td><td class="sc">48 <small>-5</small></td><td class="sc">82</td><td class="memo">애정도·속궁합 함께 낮아짐</td></tr>
+            <tr><td class="yr"><b>2034</b><span class="gj">甲寅 <small>갑인</small></span></td><td class="sc">55 <small>+2</small></td><td class="sc">86</td><td class="memo">다시 올라섬</td></tr>
+            <tr class="is-peak"><td class="yr"><b>2035</b><span class="gj">乙卯 <small>을묘</small></span></td><td class="sc">54 <small>+1</small></td><td class="sc">94</td><td class="memo"><span class="tag peak">무던한 해</span>속궁합 최고</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">점수 옆 증감은 애정도 원국 기본 53점 대비 차이입니다. 해마다 세운(歲運, 1년 단위 해 흐름)과 대운(大運, 10년 단위 큰 흐름)이 두 사람 원국에 들어와 용신(用神, 나에게 보탬이 되는 기운)에는 +, 기신(忌神, 부담을 주는 기운)에는 −, 천간(天干, 하늘 글자)·지지(地支, 땅 글자)의 합·충에는 ±를 가감해 계산합니다. 정식 리포트에는 해마다의 상세 근거와 주의할 해의 대처가 함께 실립니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="panel-head"><h2>정식 궁합 리포트 구성</h2><span class="mini">주요 항목 · 고객용 PDF 포함</span></div>
+      <ol class="parts">
+        <li><b>1. 겉궁합 점수 <small>밖에서 보이는 궁합 · Surface</small></b><span>무료 1차 점수(일간 日干 40% + 년지·월지 年支·月支 60%)에 두 사람의 용신(用神, 나에게 보탬이 되는 기운)·기신(忌神, 부담을 주는 기운) 보완을 더해 다시 계산한 점수와 근거</span></li>
+        <li><b>2. 속궁합 점수 <small>가까운 사이의 궁합 · Intimacy</small></b><span>일지(日支, 태어난 날의 땅 글자 · 배우자 자리)와 시지(時支, 태어난 시각의 땅 글자), 조후(調候, 사주의 온도·습도 균형), 표현 에너지를 겹친 6주 온습(6柱 溫濕) 점수와 근거</span></li>
+        <li><b>3. 일지 교차 공망·해공 <small>日支 交叉 空亡 · 解空</small></b><span>일지(배우자 자리)가 상대의 공망(空亡, 기운이 비어 거리감이 생기는 자리)에 드는지, 두 사람 지지의 합(合, 부드럽게 붙는 관계)·충(衝, 정면으로 부딪히는 관계)·형(刑, 서로 견제하는 관계)으로 그 빈자리가 풀리는지(해공 解空)를 나눠 정리</span></li>
+        <li><b>4. 원진·귀문 주의 <small>怨嗔 · 鬼門</small></b><span>지지가 서로 서운하게 부딪히는 자리(원진 怨嗔), 같은 기둥끼리(년↔년·월↔월·일↔일·시↔시) 정면으로 부딪히는 직방살(直方殺), 생각이 꼬이기 쉬운 귀문(鬼門)을 짚고 피해 가는 법을 안내</span></li>
+        <li><b>5. 10년 대세운 흐름표 <small>大運·歲運 · 해마다 겹치는 큰 흐름</small></b><span>해마다의 애정도·속궁합 점수, 피크의 해와 주의할 해, 대운·세운의 용신·기신·합충 가감 근거</span></li>
+        <li><b>6. 서로에게 채워 주는 기운 <small>用神 · 忌神</small></b><span>용신·기신 보완으로 본 서로에게 필요한 기운, 부부 침실 개운그림 처방, 두 원국 대조 근거 표, 고객용 PDF(4주·6주)</span></li>
+      </ol>
+      <div class="biz-note">
+        <b>사업·동업 모드는 따로 채점합니다</b>
+        <p>재성(財星, 돈·수익)·관성(官星, 계약·의무·책임)·식상(食傷, 실행·표현)·비겁(比劫, 주도권·경쟁) 네 가지를 나눠 보고, 두 사람 명식에 맞는 <b>동업 계약서 체크포인트 3가지</b>(대표 권한과 의사결정권 분리, 공동 통장·정산 주기, 지식재산 귀속과 중도 이탈 시 지분 정리 등)를 함께 정리합니다. 계약서 문구는 참고 진단이며 법률 자문은 아닙니다.</p>
+      </div>
+    </div>
+
+    <section class="lock" aria-labelledby="sampleCta">
+      <div class="k">FIM MATCH · 정식 궁합</div>
+      <h3 id="sampleCta">우리 두 사람의 10년 흐름도 이렇게 계산합니다</h3>
+      <p>신청서에 두 분의 생년월일시와 태어난 곳을 적어 주시면, 위 구성 그대로 계산한 고객용 PDF 리포트를 드립니다.</p>
+      <div class="price">
+        <span class="p"><span class="was">44,000원</span><b data-p="match">34,000원</b><small>정식 궁합 · 정가 44,000원</small></span>
+        <span class="deal-line">오픈 특가 · 2027.01.31까지 (정가는 특가보다 30% 높은 금액)</span>
+      </div>
+      <div class="cta">
+        <a class="primary" href="/order/?item=match">정식 궁합 신청하기</a>
+        <a class="secondary" href="https://fim.kr/#pricing">가격·포함 내용 보기</a>
+      </div>
+      <p class="fine">위 샘플은 가상의 예시 커플로 계산한 것입니다. 사주 풀이는 자기 이해와 생활 방향을 돕는 참고 자료이며, 질병·법률·재무 등 중요한 결정은 해당 분야 전문가와 상의하시기 바랍니다.</p>
+    </section>
+  </section>
 
   <nav class="next" aria-label="이어서 보기">
     <a href="/saju/">내 사주부터 보기 <span>FIM SAJU →</span></a>
