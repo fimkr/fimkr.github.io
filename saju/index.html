@@ -37,6 +37,13 @@ a{color:inherit}
 .hero h1{font-family:var(--serif);font-size:31px;line-height:1.32;margin:10px 0 8px;letter-spacing:-.03em;font-weight:700}
 .hero p{margin:0;color:var(--ink-2);font-size:15.5px}
 .hero .free-pill{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 12px;border-radius:999px;background:var(--sage-soft);color:#3f5a44;font-size:13px;font-weight:800;border:1px solid rgba(124,143,122,.28)}
+
+/* 특허출원(심사중) 신뢰 배지 — 독자 엔진 어필 */
+.pt-trust{margin-top:18px;padding:14px 16px 13px;border:1px solid rgba(169,136,90,.32);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(240,230,213,.42));box-shadow:var(--shadow-1);max-width:560px;text-align:left}
+.pt-badge{display:inline-block;margin:0 0 9px;padding:5px 12px 4px;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1.4;color:#a0452f;border:2px solid var(--fire);border-radius:7px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.92),inset 0 0 0 2.5px rgba(180,85,63,.30);white-space:nowrap}
+.pt-main{display:block;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.pt-sub{display:block;margin-top:3px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:420px){.pt-trust{padding:13px 13px 12px}.pt-badge{font-size:11.5px;padding:4px 9px 3px}.pt-main{font-size:16.5px}}
 /* cards */
 .card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:20px;margin:14px 0}
 .card h2{font-size:16px;margin:0 0 4px;letter-spacing:-.02em}
@@ -404,6 +411,11 @@ footer .links a:hover{color:var(--gold)}
     <h1>내 사주, 어디로<br>치우쳐 있는지부터.</h1>
     <p>생년월일과 태어난 시간만 넣으면 원국 4주와 오행 분포를 바로 보여 드립니다. 어려운 말 없이, 같은 입력이면 같은 답이 나오는 계산으로 확인하세요. 만세력 절입 시각은 <span class="cite">한국천문연구원(KASI)</span> 기준이고, 억부·통관·십신·격국은 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span> 원리를 따릅니다.</p>
     <div class="free-pill">무료 · 결제 정보 없이 시작</div>
+          <div class="pt-trust">
+            <span class="pt-badge">특허출원(심사중) 제10-2026-0267727호</span>
+            <b class="pt-main">계산이 먼저, 해석은 그 다음</b>
+            <span class="pt-sub">원국 4주와 대운·세운 6주(六柱) 정량연산 → 일진(.ics) → 달력 조판까지, 독자 엔진으로 계산합니다.</span>
+          </div>
   </header>
 
   <section class="card" aria-labelledby="formTitle">
@@ -828,6 +840,7 @@ footer .links a:hover{color:var(--gold)}
   <footer>
     <b>휨 (FIM · Fortune Improvement Method)</b><br>
     대표 김만 · 사업자등록번호 412-27-02120<br>
+    FIM 개운연구소 · 특허출원(심사중) 제10-2026-0267727호<br>
     경기도 고양시 덕양구 은빛로29번길 47-7, 비02호(화정동)<br>
     문의 imdkimmann@gmail.com
     <div class="links"><a href="/">fim.kr 홈</a><a href="https://fim.kr/#pricing">가격안내</a><a href="https://fim.kr/#faq">자주 묻는 질문</a></div>

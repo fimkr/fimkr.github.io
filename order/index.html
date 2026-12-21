@@ -34,6 +34,13 @@ a{color:inherit}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
 .hero h1{font-family:var(--serif);font-size:29px;line-height:1.32;margin:10px 0 8px;letter-spacing:-.03em;font-weight:700}
 .hero p{margin:0;color:var(--ink-2);font-size:15px}
+
+/* 특허출원(심사중) 신뢰 배지 — 독자 엔진 어필 */
+.pt-trust{margin-top:18px;padding:14px 16px 13px;border:1px solid rgba(169,136,90,.32);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(240,230,213,.42));box-shadow:var(--shadow-1);max-width:560px;text-align:left}
+.pt-badge{display:inline-block;margin:0 0 9px;padding:5px 12px 4px;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1.4;color:#a0452f;border:2px solid var(--fire);border-radius:7px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.92),inset 0 0 0 2.5px rgba(180,85,63,.30);white-space:nowrap}
+.pt-main{display:block;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.pt-sub{display:block;margin-top:3px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:420px){.pt-trust{padding:13px 13px 12px}.pt-badge{font-size:11.5px;padding:4px 9px 3px}.pt-main{font-size:16.5px}}
 .card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:20px;margin:14px 0}
 .card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.02em}
 .card .lead{font-size:13px;color:var(--muted);margin:0 0 14px}
@@ -178,6 +185,11 @@ footer a{color:var(--ink-2)}
     <div class="eyebrow">FIM ORDER · 신청서</div>
     <h1>상품을 고르고,<br>받으실 곳을 남겨 주세요.</h1>
     <p>무료 진단에서 넣은 정보는 이 신청서에 그대로 채워집니다. 신청서를 보내고 아래 계좌로 입금하시면 접수 순서대로 진행합니다.</p>
+          <div class="pt-trust">
+            <span class="pt-badge">특허출원(심사중) 제10-2026-0267727호</span>
+            <b class="pt-main">계산이 먼저, 해석은 그 다음</b>
+            <span class="pt-sub">원국 4주와 대운·세운 6주(六柱) 정량연산 → 일진(.ics) → 달력 조판까지, 독자 엔진으로 계산합니다.</span>
+          </div>
   </header>
 
   <form id="orderForm" novalidate>
@@ -441,6 +453,7 @@ footer a{color:var(--ink-2)}
   <footer>
     <b>휨 (FIM · Fortune Improvement Method)</b><br>
     대표 김만 · 사업자등록번호 412-27-02120<br>
+    FIM 개운연구소 · 특허출원(심사중) 제10-2026-0267727호<br>
     경기도 고양시 덕양구 은빛로29번길 47-7, 비02호(화정동)<br>
     문의 imdkimmann@gmail.com · <a href="https://pf.kakao.com/_iLXDX" target="_blank" rel="noopener">카카오톡 채널 FIM 개운연구소</a><br>
     <div style="margin-top:8px"><a href="/">fim.kr 홈</a> · <a href="/#pricing">가격안내</a> · <a href="/#faq">자주 묻는 질문</a></div>

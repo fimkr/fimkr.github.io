@@ -482,6 +482,14 @@
   .start-btn span{font-size:11px;color:var(--muted)}
   .start-btn .go{margin-top:8px;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--gold)}
 
+
+/* 특허출원(심사중) 신뢰 배지 — 독자 엔진 어필 */
+.pt-trust{margin-top:18px;padding:14px 16px 13px;border:1px solid rgba(169,136,90,.32);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(240,230,213,.42));box-shadow:var(--shadow-1);max-width:560px;text-align:left}
+.pt-badge{display:inline-block;margin:0 0 9px;padding:5px 12px 4px;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1.4;color:#a0452f;border:2px solid var(--fire);border-radius:7px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.92),inset 0 0 0 2.5px rgba(180,85,63,.30);white-space:nowrap}
+.pt-main{display:block;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.pt-sub{display:block;margin-top:3px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:420px){.pt-trust{padding:13px 13px 12px}.pt-badge{font-size:11.5px;padding:4px 9px 3px}.pt-main{font-size:16.5px}}
+
   /* footer */
   footer{background:#101216;color:#a8a49c;padding:clamp(44px,6vw,68px) 0 30px;font-size:13px}
   .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -497,6 +505,7 @@
   .foot-bot .biz{display:flex;flex-wrap:wrap;gap:4px 14px}
   .foot-bot .biz span{white-space:nowrap}
   .foot-bot .biz span.biz-addr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+  .foot-bot .biz span.biz-patent{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;color:#c9ac7f}
   .foot-bot .todo{color:#8a7a62}
 
   /* mobile sticky cta */
@@ -770,6 +779,11 @@
           </div>
           <p class="hero-core">챗GPT가 지어내는 소설이 아닙니다. 같은 입력이면 같은 답이 나오는 계산으로, <b>근거 표</b>까지 드립니다.</p>
           <p class="hero-note"><span><i class="dot-ok"></i>무료 맛보기부터</span><span><i class="dot-ok"></i>결제 정보 없이 시작</span><span><i class="dot-ok"></i>정식 리포트는 PDF로</span><span><i class="dot-ok"></i>오픈 특가 2027.01.31까지</span></p>
+          <div class="pt-trust">
+            <span class="pt-badge">특허출원(심사중) 제10-2026-0267727호</span>
+            <b class="pt-main">계산이 먼저, 해석은 그 다음</b>
+            <span class="pt-sub">원국 4주와 대운·세운 6주(六柱) 정량연산 → 일진(.ics) → 달력 조판까지, 독자 엔진으로 계산합니다.</span>
+          </div>
         </div>
 
         <figure class="hero-shot">
@@ -1872,6 +1886,7 @@
         <span>상호 휨 (FIM)</span>
         <span>대표 김만</span>
         <span>사업자등록번호 412-27-02120</span>
+        <span class="biz-patent">FIM 개운연구소 · <span>특허출원(심사중) 제10-2026-0267727호</span></span>
         <span class="biz-addr">사업장 소재지 경기도 고양시 덕양구 은빛로29번길 47-7, 비02호(화정동)</span>
         <span>통신판매업 신고번호 신고 진행 예정</span>
         <span>문의 imdkimmann@gmail.com</span>
