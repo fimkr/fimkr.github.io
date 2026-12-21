@@ -1042,9 +1042,20 @@ footer .links a:hover{color:var(--gold)}
       strengthComparisonAudit:{basis:'충 보정 후 6주 기본점수 기준: 화신 오행 전체 점유율 vs 참여 지지의 비화신 오행 실제 기여분(동일 6주 총점 환산)',transformShare,originalParticipantScore,originalParticipantShare,participantElementsReady,transformShareWithinComparison,threshold:'4:6~6:4'},
       ruleVersion:'FIM 공통 합화 판정 v1.5',commonEvaluator:'FIMStemCombinationEngine.evaluateTransformation',strengthComparisonBasis:'천간합·지지합 공통 6주 총점 기준'};
   }
+  // [v428 · 안 A 자리 가중치] 월지 2.0 · 일지 1.5 · 월간 1.2 · 일간 1.2 · 년주·시주·대운·세운 1.0.
+  // 판정 평균 = Σ w·점수 / Σ w + Δ/(주수×2). (w=1 이면 기존 공식과 정확히 같다.)
+  const POSITION_WEIGHTS=[
+    {position:'년주',stem:1.0,branch:1.0},
+    {position:'월주',stem:1.2,branch:2.0},
+    {position:'일주',stem:1.2,branch:1.5},
+    {position:'시주',stem:1.0,branch:1.0},
+    {position:'대운',stem:1.0,branch:1.0},
+    {position:'세운',stem:1.0,branch:1.0}
+  ];
+  const WEIGHT_SCHEME='v428 안 A — 월지 2.0 · 일지 1.5 · 월간 1.2 · 일간 1.2 · 년주·시주·대운·세운 1.0';
   function scoreSix(pillars) {
     if (!Array.isArray(pillars) || ![4,6].includes(pillars.length)) return {status:'invalid',error:'원국 4주 또는 전체 6주 배열이 필요합니다.'};
-    const rows=[]; let t=0,h=0;
+    const rows=[]; let t=0,h=0,wt=0,wh=0,wsum=0;
     const elements={목:{temp:0,humidity:0},화:{temp:0,humidity:0},토:{temp:0,humidity:0},금:{temp:0,humidity:0},수:{temp:0,humidity:0}};
     for (let i=0;i<pillars.length;i++) {
       const p=pillars[i]||{}; const stem=p.stem||'', branch=p.branch||'';
@@ -1053,8 +1064,12 @@ footer .links a:hover{color:var(--gold)}
       const s=STEM[stem], b=BRANCH[branch];
       if (!s || !b) return {status:'invalid',error:`${i+1}주 천간·지지를 확인할 수 없습니다.`};
       const bt=b.t*b.k, bh=b.h*b.k;
-      rows.push({position:['년주','월주','일주','시주','대운','세운'][i],stem,branch,stemTemp:s.t,stemHumidity:s.h,branchTemp:bt,branchHumidity:bh,branchCoefficient:b.k,elementStem:s.e,elementBranch:b.e});
+      const pw=POSITION_WEIGHTS[i]||{position:['년주','월주','일주','시주','대운','세운'][i],stem:1.0,branch:1.0};
+      const wStem=Number(pw.stem), wBranch=Number(pw.branch);
+      rows.push({position:['년주','월주','일주','시주','대운','세운'][i],stem,branch,stemTemp:s.t,stemHumidity:s.h,branchTemp:bt,branchHumidity:bh,branchCoefficient:b.k,elementStem:s.e,elementBranch:b.e,
+        stemWeight:wStem,branchWeight:wBranch,weightedStemTemp:s.t*wStem,weightedBranchTemp:bt*wBranch,weightedStemHumidity:s.h*wStem,weightedBranchHumidity:bh*wBranch});
       t += s.t+bt; h += s.h+bh;
+      wt += s.t*wStem + bt*wBranch; wh += s.h*wStem + bh*wBranch; wsum += wStem + wBranch;
       elements[s.e].temp += s.t; elements[s.e].humidity += s.h;
       elements[b.e].temp += bt; elements[b.e].humidity += bh;
     }
@@ -1062,7 +1077,11 @@ footer .links a:hover{color:var(--gold)}
       elements[el].tempShare=t?elements[el].temp/t*100:0;
       elements[el].humidityShare=h?elements[el].humidity/h*100:0;
     }
-    return {status:'scored_base_only',rows,totalTemp:t,totalHumidity:h,meanTemp:rows.length?t/(rows.length*2):0,meanHumidity:rows.length?h/(rows.length*2):0,elements,note:rows.length<pillars.length?'미상 기둥은 위치를 보존하고 점수에서 제외했습니다. 합충 보정과 완전 합화 재산정은 별도 단계.':'천간+지지 원점수와 오행별 비율 산출 완료. 합충 보정과 완전 합화 재산정은 별도 단계.'};
+    return {status:'scored_base_only',rows,totalTemp:t,totalHumidity:h,
+      meanTemp:wsum?wt/wsum:0,meanHumidity:wsum?wh/wsum:0,
+      unweightedMeanTemp:rows.length?t/(rows.length*2):0,unweightedMeanHumidity:rows.length?h/(rows.length*2):0,
+      weightedTotalTemp:wt,weightedTotalHumidity:wh,weightSum:wsum,weightScheme:WEIGHT_SCHEME,
+      elements,note:rows.length<pillars.length?'미상 기둥은 위치를 보존하고 점수에서 제외했습니다. 합충 보정과 완전 합화 재산정은 별도 단계.':'천간+지지 원점수와 오행별 비율 산출 완료. 합충 보정과 완전 합화 재산정은 별도 단계.'};
   }
   // [확정 · 임의 변경 금지] 동일한 실제 지지 3글자 조합은 위치 순서와 무관하게 하나의 삼합 조합으로 본다.
   // 주 삼합 우선순위: 월지 포함 > 세 위치 연속 > 세 지지의 기존 본기 세력 합 > 일주(일간)와의 거리.
@@ -1431,6 +1450,12 @@ footer .links a:hover{color:var(--gold)}
     }
 
     const totalTemp=base.totalTemp+tempDelta, totalHumidity=base.totalHumidity+humidityDelta;
+    // [v428] 판정 평균: 가중 평균(원점수) + 보정 Δ/(주수×2). 총점(totalTemp)·오행별 elements 는 기존 값 그대로.
+    const weightedBaseMeanTemp=base.weightSum?base.weightedTotalTemp/base.weightSum:0;
+    const weightedBaseMeanHumidity=base.weightSum?base.weightedTotalHumidity/base.weightSum:0;
+    const slots=(base.rows||[]).length*2;
+    const meanTemp=weightedBaseMeanTemp+(slots?tempDelta/slots:0);
+    const meanHumidity=weightedBaseMeanHumidity+(slots?humidityDelta/slots:0);
     const sumElementTemp=Object.values(elements).reduce((a,x)=>a+x.temp,0);
     const sumElementHumidity=Object.values(elements).reduce((a,x)=>a+x.humidity,0);
     const tempShareConsistent=Math.abs(sumElementTemp-totalTemp)<1e-8;
@@ -1446,9 +1471,11 @@ footer .links a:hover{color:var(--gold)}
     
     const positionDiagnostics=(base.rows||[]).map((r,idx)=>({index:idx,position:r.position,stem:r.stem,branch:r.branch,stemTemp:r.stemTemp,stemHumidity:r.stemHumidity,branchTemp:r.branchTemp,branchHumidity:r.branchHumidity,branchCoefficient:r.branchCoefficient,elementStem:r.elementStem,elementBranch:r.elementBranch,correctionAttribution:'aggregate-only',note:'자리별 원점수는 확인 가능하나 관계 보정의 자리별 배분 공식은 확정되지 않아 개별 귀속하지 않음'}));
     const relationDiagnostics={clashes:(rel.clashes||[]).map(x=>({name:x.name,indexes:[x.i,x.j],branches:x.branches})),sixCombinations:(rel.sixCombinations||[]).map(x=>({name:x.name,indexes:[x.i,x.j],branches:x.branches,strong:x.strong,relationEstablished:x.relationEstablished,relationStatus:x.relationStatus,transformation:x.transformation,transformTo:x.transformTo||x.to,evidenceSource:x.transformationEvidenceSource||'preliminary-only'})),triads:(rel.triads||[]).map(x=>({name:x.name,indexes:x.indexes,branches:x.branches,strong:x.strong,to:x.to})),partialTriads:(rel.partialTriads||[]).map(x=>({name:x.name,indexes:x.indexes,branches:x.branches,strong:x.strong,to:x.to}))};
-    return {status:unresolved.length?'partially_corrected':'corrected',baseStatus:base.status,rows:base.rows,positionDiagnostics,relationDiagnostics,relations:rel,elements,totalTemp,totalHumidity,meanTemp:base.rows.length?totalTemp/(base.rows.length*2):0,meanHumidity:base.rows.length?totalHumidity/(base.rows.length*2):0,tempShareConsistent,humidityShareConsistent,duplicatePolicy:options.duplicatePolicy||'average',appliedCorrections:applied,unresolved,specialMingheEvidenceRefresh,summary:'조후 전용 기준표의 충 및 확정된 강한 일반 합 온도·습도 보정을 적용. 약한 일반 육합·반합·부분 삼합의 확정 계수 ×0.6은 오행 정량점수용이며 온도·습도 변화량에는 적용하지 않는다. 특수 오미합(special-minghe)은 일반 육합 정량 가산·중첩 배분에서 제외하고 합 성립과 합화를 별도 판정한다. 오미합은 실제 세력·생조·통근·제어·설기·충의 정량손실 및 구조적 간섭 근거를 수집하되, 단순 월지·충 유무만으로 합화를 자동 확정하지 않는다. 검증된 합화 판정이 연결된 경우에만 온도 -5·습도 +5를 적용하며, 합화 후 오행 정량점수 교체 산식은 별도 미확정 항목으로 유지한다.'};
+    return {status:unresolved.length?'partially_corrected':'corrected',baseStatus:base.status,rows:base.rows,positionDiagnostics,relationDiagnostics,relations:rel,elements,totalTemp,totalHumidity,meanTemp,meanHumidity,
+      unweightedMeanTemp:base.rows.length?totalTemp/(base.rows.length*2):0,unweightedMeanHumidity:base.rows.length?totalHumidity/(base.rows.length*2):0,
+      weightedBaseMeanTemp,weightedBaseMeanHumidity,weightSum:base.weightSum,weightScheme:WEIGHT_SCHEME,tempDelta,humidityDelta,tempShareConsistent,humidityShareConsistent,duplicatePolicy:options.duplicatePolicy||'average',appliedCorrections:applied,unresolved,specialMingheEvidenceRefresh,summary:'조후 전용 기준표의 충 및 확정된 강한 일반 합 온도·습도 보정을 적용. 약한 일반 육합·반합·부분 삼합의 확정 계수 ×0.6은 오행 정량점수용이며 온도·습도 변화량에는 적용하지 않는다. 특수 오미합(special-minghe)은 일반 육합 정량 가산·중첩 배분에서 제외하고 합 성립과 합화를 별도 판정한다. 오미합은 실제 세력·생조·통근·제어·설기·충의 정량손실 및 구조적 간섭 근거를 수집하되, 단순 월지·충 유무만으로 합화를 자동 확정하지 않는다. 검증된 합화 판정이 연결된 경우에만 온도 -5·습도 +5를 적용하며, 합화 후 오행 정량점수 교체 산식은 별도 미확정 항목으로 유지한다.'};
   }
-  root.FIMClimateQuant6V11={scoreSix,detectRelations,scanPairRelations,applyCorrections,resolveTriadDuplicates,evaluateSpecialMingheTransformation,STEM,BRANCH,CLASH,SIX,TRI,TRANSFORM_ELEMENT,getTransformationElement,CLIMATE_MONTHS,CLIMATE_TABLE,getClimateCandidates,APPROVED_WEAK_ELEMENT_QUANT_FACTOR:0.6,APPROVED_DUPLICATE_TRIAD_STRENGTH_FACTOR:0.4};
+  root.FIMClimateQuant6V11={scoreSix,detectRelations,scanPairRelations,applyCorrections,resolveTriadDuplicates,evaluateSpecialMingheTransformation,STEM,BRANCH,CLASH,SIX,TRI,TRANSFORM_ELEMENT,getTransformationElement,CLIMATE_MONTHS,CLIMATE_TABLE,POSITION_WEIGHTS,WEIGHT_SCHEME,getClimateCandidates,APPROVED_WEAK_ELEMENT_QUANT_FACTOR:0.6,APPROVED_DUPLICATE_TRIAD_STRENGTH_FACTOR:0.4};
   if(typeof module!=='undefined'&&module.exports) module.exports=root.FIMClimateQuant6V11;
 })(typeof globalThis!=='undefined'?globalThis:this);
 
@@ -4386,7 +4413,7 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
             var temp=null;
             try{
               var cl=FIMClimateQuant6V11.applyCorrections((natal||[]).map(function(p){ return {stem:(p&&p[0])||'', branch:(p&&p[1])||''}; }));
-              if(cl && isFinite(cl.meanTemp)) temp=cl.meanTemp;
+              if(cl && isFinite(cl.unweightedMeanTemp!=null?cl.unweightedMeanTemp:cl.meanTemp)) temp=(cl.unweightedMeanTemp!=null?cl.unweightedMeanTemp:cl.meanTemp);
             }catch(_e){}
             if(temp!==null && temp<=50 && cEls.indexOf('화')>=0) climateEl='화';
             else if(temp!==null && temp>50 && cEls.indexOf('수')>=0) climateEl='수';
@@ -4858,7 +4885,10 @@ function fimCalculateSixPillarGenerationControl(graph={},pillars=[]){
     try{
       var cl=FIMClimateQuant6V11.applyCorrections(natal.map(function(x){return {stem:x[0],branch:x[1]};}));
       if(!cl||!cl.rows||!cl.rows.length) return null;
-      return {temp:cl.meanTemp,hum:cl.meanHumidity,rows:cl.rows.length};
+      /* v428 엔진 동기화 후: 홈피는 총점/(기둥수×2) 평균(비가중)으로 조후 문구를 고른다 — FIM_Saju_v435 무료 PDF(fimV431HomeFreeHtml.climateOf)와 같은 판정을 낸다. */
+      var t=(cl.unweightedMeanTemp!=null&&isFinite(cl.unweightedMeanTemp))?cl.unweightedMeanTemp:cl.meanTemp;
+      var h=(cl.unweightedMeanHumidity!=null&&isFinite(cl.unweightedMeanHumidity))?cl.unweightedMeanHumidity:cl.meanHumidity;
+      return {temp:t,hum:h,rows:cl.rows.length};
     }catch(e){return null;}
   }
 
