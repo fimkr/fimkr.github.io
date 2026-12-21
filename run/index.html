@@ -291,136 +291,139 @@ input[type=range]{accent-color:var(--lime)}
 </style>
 
 <style>
-/* ===== FIM RUN v1.6 =====
-   · 고대비 중립색 기능 UI / 골드는 시작 버튼·완주 카드·FIM CTA에만
+/* ===== FIM RUN v1.6.1 =====
+   · 다크 그린 + 네온 라임(v1.5 색감 복원) — 기능 UI는 라임 포인트, 골드는 시작 버튼·완주 카드·FIM CTA에만
    · LIVE SESSION: 현재 페이스만 크게, 거리·평균 페이스는 보조(고정폭 숫자)
    · 터치 영역 48px 이상 · 종료는 1.2초 길게 누르기
    · 원탭 프리셋 · 볼륨 3종 · 1km 페이스 코칭 토글 · 웹 화면 꺼짐 안내 */
-:root{--ac:#F3F7F1;--lime:#F3F7F1}
+:root{--ac:#C8F238;--lime:#C8F238}
 html{color-scheme:dark}
-body{background:radial-gradient(ellipse at 85% -10%,#1B2A21 0%,transparent 38%),#0A0F0C}
-button{border-color:#465247;background:#1A231E;min-height:48px}
+body{background:radial-gradient(ellipse at 85% -10%,#263D25 0%,transparent 38%),#080D0B}
+button{border-color:#34483A;background:#1A281F;min-height:48px}
 select{min-height:48px}
-input[type=range],.sw input{accent-color:#EAF1E6}
-:focus-visible{outline:3px solid #F3F7F1}
+input[type=range],.sw input{accent-color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime)}
 
-/* --- 상단 상태·전환: 중립 고대비 --- */
-.brand-mark{background:#F3F7F1;color:#0B120E}
-.live-pill{color:#EAF1E6;border-color:#4A574C}
-.live-pill i{background:#EAF1E6;box-shadow:0 0 8px rgba(234,241,230,.45)}
-.live-pill[data-state="RUNNING"]{color:#FFFFFF;border-color:#8D9B8F;background:#FFFFFF14}
-.live-pill[data-state="PAUSED"]{color:#FFD9A0;border-color:#7A6336;background:#FFD9A01A}
-.live-pill[data-state="PAUSED"] i{background:#FFD9A0;box-shadow:0 0 8px #FFD9A0}
-section.card:first-of-type{background:linear-gradient(145deg,#1E2A22 0%,#141C17 58%,#101712 100%);border-color:#3E4C41}
-section.card:first-of-type:after{border-color:#FFFFFF14;box-shadow:0 0 0 22px #FFFFFF08,0 0 0 44px #FFFFFF05}
-.run-dot{color:#E6EFE6}
-.run-dot:before{background:#EAF1E6;box-shadow:0 0 7px rgba(234,241,230,.45)}
-.run-substats b{color:#F3F7F1}
-#gpsStatus{color:#EAF1E6}
-.modesw button{border-color:#515F54;background:#18211C;color:#EAF1E6}
-.modesw button.on{background:#F3F7F1;color:#0B120E;border-color:#F3F7F1}
+/* --- 상단 상태·전환: 다크 그린 + 네온 라임 --- */
+.brand-mark{background:var(--lime);color:#10170D}
+.live-pill{color:var(--lime);border-color:#465A2B}
+.live-pill i{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.live-pill[data-state="RUNNING"]{color:#D8F77A;border-color:#7B9A40;background:#C8F23814}
+.live-pill[data-state="PAUSED"]{color:#F2CE6A;border-color:#6E5C2C;background:#F2CE6A12}
+.live-pill[data-state="PAUSED"] i{background:#F2CE6A;box-shadow:0 0 10px #F2CE6A}
+section.card:first-of-type{background:linear-gradient(145deg,#263C24 0%,#142018 58%,#101712 100%);border-color:#4A6030}
+section.card:first-of-type:after{border-color:#D4F36A22;box-shadow:0 0 0 22px #D4F36A0B,0 0 0 44px #D4F36A08}
+.run-dot{color:#D1F36C}
+.run-dot:before{background:var(--lime);box-shadow:0 0 9px var(--lime)}
+.run-substats b{color:#D5F77C}
+#gpsStatus{color:var(--lime)}
+.modesw button{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#EAF1E6}
+.modesw button.on{background:var(--lime);color:#06100b;border-color:var(--lime)}
 
-/* --- 원탭 프리셋 --- */
+/* --- 원탭 프리셋: 비활성처럼 보이지 않게 대비·테두리 강화 --- */
 .preset-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:10px 0 12px;min-width:0}
-.preset-start{width:100%;min-height:48px;padding:10px 13px;border-radius:13px;border:1px solid #5A6960;background:#1C2620;color:#F7FAF4;font:800 13px Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;text-align:center}
-.preset-start:not(.is-empty){border-color:var(--fim-gold-line);background:linear-gradient(180deg,#2A2414,#1A1F16);color:var(--fim-gold-hi)}
-.preset-start.is-empty{opacity:.55}
+.preset-start{width:100%;min-height:48px;padding:10px 13px;border-radius:13px;border:1px solid #6E8D3C;background:linear-gradient(180deg,#23351C,#142019);color:#E9F6C9;font:800 13px Inter,"IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;text-align:center}
+.preset-start:not(.is-empty){border-color:var(--lime);background:linear-gradient(180deg,#314B1F,#17271A);color:#D5F77C;font-weight:900;box-shadow:0 0 0 1px rgba(200,242,56,.22),0 6px 16px rgba(0,0,0,.25)}
+.preset-start.is-empty{opacity:.86}
 .preset-info{font-size:11px;line-height:1.45;color:#B9C6BB;font-weight:600;min-width:0;word-break:keep-all;text-align:center}
 
 /* --- LIVE SESSION: 현재 페이스 hero (고정폭 숫자) --- */
 .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;text-align:left;align-items:stretch}
-.stats>div.stat-pace{grid-column:1/-1;display:flex;flex-direction:column;background:#0C140F;border:1px solid #4E5E52;border-radius:16px;padding:13px 14px 11px;min-width:0;overflow:hidden}
-.stats>div.stat-pace span{font-size:11px!important;letter-spacing:.14em!important;color:#CBD7CD;margin-bottom:2px}
-.stats>div.stat-pace b{display:inline-block;width:100%;font:800 clamp(58px,17vw,86px)/.92 Inter,"Arial Narrow",Arial,sans-serif;letter-spacing:-.055em;color:#FFFFFF;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stats>div.stat-pace i{margin-top:3px;font-size:12px;color:#C4D0C6}
-.stats>div.stat-sub{display:flex;flex-direction:column;background:#0B120E80;border:1px solid #2E3B32;border-radius:14px;padding:10px 11px;min-width:0;overflow:hidden}
+.stats>div.stat-pace{grid-column:1/-1;display:flex;flex-direction:column;background:#C8F23814;border:1px solid #C8F23845;border-radius:16px;padding:13px 14px 11px;min-width:0;overflow:hidden}
+.stats>div.stat-pace span{font-size:11px!important;letter-spacing:.14em!important;color:#D6E4B8;margin-bottom:2px}
+.stats>div.stat-pace b{display:inline-block;width:100%;font:800 clamp(58px,17vw,86px)/.92 Inter,"Arial Narrow",Arial,sans-serif;letter-spacing:-.055em;color:#D5F77C;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats>div.stat-pace i{margin-top:3px;margin-left:2px;font-size:12px;color:#C8D7B4;line-height:1.2}
+.stats>div.stat-sub{display:flex;flex-direction:column;background:#09110C80;border:1px solid #2A3A2F;border-radius:14px;padding:10px 11px;min-width:0;overflow:hidden}
 .stats>div.stat-sub span{font-size:10px!important;letter-spacing:.12em!important;color:#B6C4B6;margin-bottom:5px}
 .stats>div.stat-sub b{display:inline-block;width:100%;font:800 clamp(20px,5.8vw,26px)/1.05 Inter,"Arial Narrow",Arial,sans-serif;letter-spacing:-.04em;color:#EAF3E7;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stats>div.stat-sub i{margin-top:4px;font-size:10px;color:#A8B6AA}
+.stats>div.stat-sub i{margin-top:4px;margin-left:2px;font-size:10px;color:#A8B6AA}
 #sd,#sp,#sa{font-variant-numeric:tabular-nums}
 @media(max-width:370px){.stats>div.stat-pace{padding:11px 11px 9px}.stats>div.stat-pace b{font-size:clamp(50px,16vw,70px)}}
 
-/* --- 버튼: 56~60px · 일시정지는 흰색 고대비 · 시작/종료는 골드(대기) --- */
+/* --- 버튼: 56~60px · 일시정지는 라임 · 시작/종료는 골드(대기) --- */
 .big{min-height:56px;border-radius:16px}
 .action-row .big{min-height:60px}
-.big.pause{background:#F3F7F1;color:#0B120E;border:0;box-shadow:0 6px 18px rgba(243,247,241,.14);font-weight:900}
-.big.pause:active{background:#DDE6DD}
+.big.pause{background:#22331F;color:var(--lime);border:1px solid #526B31;font-weight:900}
+.big.pause:active{background:#2C4227}
 #runActions #go{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:60px}
 #runActions #go .hold-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22);pointer-events:none;transition:width .04s linear}
 #runActions #go .go-label{position:relative;z-index:1}
 body:not(.is-running) #runActions #go{background:linear-gradient(180deg,var(--fim-gold-hi),var(--fim-gold));color:var(--fim-gold-ink);border:0;font-weight:900;box-shadow:0 7px 22px rgba(232,184,75,.24)}
 body.is-running #runActions #go{background:#2A1714;color:#FFC7BC;border:1px solid #6E3F36;font-weight:800;box-shadow:none}
 #runActions #go.holding{transform:scale(.985)}
-.hold-hint{text-align:center;color:#D8E2D9;margin:9px 0 0!important;font-weight:700}
-.hold-hint.shake{animation:holdShake .32s linear 1;color:var(--fim-gold-hi)}
+.hold-hint{text-align:center;color:#B9C9A8;margin:9px 0 0!important;font-weight:700}
+.hold-hint.shake{animation:holdShake .32s linear 1;color:#D5F77C}
 @keyframes holdShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
-/* --- 기능 UI: 중립색 --- */
-#mg{background:#1C2620;color:#F7FAF4;border-color:#4F5E52}
-.bpm b{color:#F7FAF4}
-.adj button{min-height:48px;height:48px;color:#F3F7F1}
+/* --- 기능 UI: 네온 라임 포인트 --- */
+#mg{background:#263B22;color:var(--lime);border-color:#526B31}
+.bpm b{color:var(--lime)}
+.adj button{min-height:48px;height:48px;color:var(--lime)}
 .chips button{min-height:48px;padding:8px 15px}
-.pad i{background:linear-gradient(0deg,#8C998F,#F3F7F1)}
-.pad.on{outline-color:#F3F7F1}
-.goal-box select,.goal-box input{min-height:48px;background:#0B120E;border-color:#3D4A40}
-.goal-status.hit{color:#F7FAF4}
-.lap-list .lap b,.run-detail .lap b,.run-detail .rd-head b{color:#F7FAF4}
-#rch button{border-color:#515F54;background:#18211C}
-#rch button.cur{background:#F3F7F1;color:#0B120E;border-color:#F3F7F1}
+.pad i{background:linear-gradient(0deg,#A4D52A,var(--lime))}
+.pad.on{outline-color:var(--lime)}
+.goal-box select,.goal-box input{min-height:48px;background:#0B120E;border-color:#304035}
+.goal-status.hit{color:#D5F77C}
+.lap-list .lap b,.run-detail .lap b,.run-detail .rd-head b{color:#D6F77E}
+#rch button{border-color:#526B31;background:#1A281F}
+#rch button.cur{background:var(--lime);color:#06100b;border-color:var(--lime)}
+#rch .hint{margin:2px 0;padding:4px 2px}
 
-/* 음악 카드 중립화 */
-.service-launch{background:#1C2620!important;border-color:#5B6A5E!important;color:#F7FAF4!important}
-.music-card .player-hero{border-color:#4E5D51;background:linear-gradient(115deg,#1E2822,#111A14);box-shadow:none}
-.album-art{background:radial-gradient(circle at 30% 25%,#DDE6DD,#67756B 35%,#1A241E 72%)}
-.music-card .player-label{color:#EAF1E6;background:#1C2620;border-color:#4F5E52}
-.player-controls .player-play{background:#F3F7F1;color:#0B120E}
-.music-card .primary-action{background:#F3F7F1;color:#0B120E;border-color:#F3F7F1}
-.radio-icon{background:#F3F7F1;color:#0B120E}
-.radio-wave{color:#EAF1E6}
-.radio-banner{border-color:#3E4C41;background:linear-gradient(110deg,#1A241E,#111A14)}
-.music-card .ml button.cur{background:#243029!important;color:#F7FAF4!important;border-left-color:#F3F7F1!important}
-.music-card .ml button.cur .track-artist{color:#C9D4CB}
-.music-card .ml button.cur .track-title{color:#FFFFFF}
-.ml-toggle{min-height:48px;background:#151D18;border-color:#465247;color:#EAF1E6}
-.ml-toggle .ml-n{color:#B7C4B9}
-.ml-toggle[aria-expanded="true"]{border-color:#8A978B;background:#1E2822;color:#FFFFFF}
-.ml-toggle[aria-expanded="true"] .ml-n{color:#C9D4CB}
+/* 음악 카드: 다크 그린 + 라임 */
+.service-launch{background:#263B20!important;border-color:#78943A!important;color:#EAF1E6!important}
+.music-card .player-hero{border-color:#78943A;background:linear-gradient(115deg,#263B20,#111A14);box-shadow:inset 0 0 0 1px #C8F23818}
+.album-art{background:radial-gradient(circle at 30% 25%,#D5F77C,#567A27 35%,#17261A 72%)}
+.music-card .player-label{color:#C8F238;background:#263B20;border-color:#526B31}
+.player-controls .player-play{background:var(--lime);color:#10170D}
+.music-card .primary-action{background:var(--lime);color:#10170D;border-color:var(--lime)}
+.radio-icon{background:var(--lime);color:#11180D}
+.radio-wave{color:var(--lime)}
+.radio-banner{border-color:#314535;background:linear-gradient(110deg,#1B2B20,#111A14)}
+.music-card .ml button.cur{background:#263B20!important;color:#D8F77A!important;border-left-color:var(--lime)!important}
+.music-card .ml button.cur .track-artist{color:#D6E9A0}
+.music-card .ml button.cur .track-title{color:#D8F77A}
+.ml-toggle{min-height:48px;background:#101A14;border-color:#34483A;color:#E4EDE0}
+.ml-toggle .ml-n{color:#9FB0A2}
+.ml-toggle[aria-expanded="true"]{border-color:#78943A;background:#18271B;color:#D8F77A}
+.ml-toggle[aria-expanded="true"] .ml-n{color:#B9C9A8}
 .music-card .ml button{min-height:48px}
 .music-card #sf,.music-card #playlistSort{min-height:48px}
-.music-card #shuffleBtn{min-height:48px;background:#1A231E;border-color:#465247;color:#EAF1E6}
-.music-card #shuffleBtn.active{background:#F3F7F1;color:#0B120E;border-color:#F3F7F1}
+.music-card #shuffleBtn{min-height:48px;background:#1A281F;border-color:#34483A;color:#E4EDE0}
+.music-card #shuffleBtn.active{background:var(--lime);color:#10170D;border-color:var(--lime)}
 #sf{min-height:48px}
 #ru,.row2 input,.row2 select{min-height:48px}
 #rsv,#rdl{min-height:48px}
 
 /* 기록 */
-#exportRuns{border-color:#465247;background:#1A231E;color:#EAF1E6;min-height:48px}
+#exportRuns{border-color:#465D2D;background:#1A281C;color:#D6F77E;min-height:48px}
 #clearRuns{min-height:48px}
 #runHistory button{min-height:48px}
-#runHistory button b{color:#F7FAF4}
+#runHistory button b{color:#D6F77E}
 
 /* 완주 요약 하단 카피(든든이) */
 .rs-quote{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(232,184,75,.34);text-align:center}
 .rs-quote-main{margin:0;font:800 14px/1.45 "IBM Plex Sans KR",system-ui,sans-serif;color:var(--fim-gold-hi);letter-spacing:-.02em;word-break:keep-all}
 .rs-quote-sub{margin:4px 0 0;font-size:11px;font-weight:700;color:#C7B78E;letter-spacing:.01em}
+.rs-links a{min-height:44px;line-height:1.25}
 
 /* 음성 안내 박스 */
 .voice-box{display:grid;gap:8px;margin-top:12px}
 .voice-box .sw{margin-top:0}
-.voice-box .sw small{font-weight:600;color:#A9B7AB;font-size:10px}
-.voice-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 13px;background:#0B120E;border:1px solid #334037;border-radius:13px;font-size:14px;font-weight:600;color:#EAF1E6}
-.voice-row select{min-height:48px;padding:6px 10px;border:1px solid #3D4A40;border-radius:10px;background:#111A15;color:#F3F7F1;font:700 13px Inter,"IBM Plex Sans KR",system-ui,sans-serif}
+.voice-box .sw small{font-weight:600;color:#9FB0A0;font-size:10px}
+.voice-box .voice-note{margin:0;padding:0 2px;font-size:11px;line-height:1.5;color:#9FB0A0}
+.voice-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 13px;background:#0B120E;border:1px solid #2A3A2F;border-radius:13px;font-size:14px;font-weight:600;color:#EAF1E6}
+.voice-row select{min-height:48px;padding:6px 10px;border:1px solid #304035;border-radius:10px;background:#111A15;color:var(--fg);font:700 13px Inter,"IBM Plex Sans KR",system-ui,sans-serif}
 .voice-row select:disabled{opacity:.45}
 
 /* 소리 볼륨 */
 .volume-card .vol-row{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;align-items:center;gap:10px;min-height:48px;margin:0;font-size:13px;font-weight:700;color:#EAF1E6}
 .volume-card .vol-row+.vol-row{border-top:1px solid #223127}
 .volume-card .vol-row input[type=range]{min-height:40px}
-.volume-card .vol-row b{font:800 12px Inter,sans-serif;color:#C9D5CB;text-align:right;font-variant-numeric:tabular-nums}
+.volume-card .vol-row b{font:800 12px Inter,sans-serif;color:#D5F77C;text-align:right;font-variant-numeric:tabular-nums}
 
 /* 웹 버전 화면 꺼짐 안내 (안드로이드 앱에서는 숨김) */
 .web-only-notice{display:none}
-html.is-web .web-only-notice{display:block;margin-top:10px;padding:10px 12px;border:1px solid #5A6960;border-radius:12px;background:#141C17;color:#E6EEE6;font-size:12px;line-height:1.6;font-weight:600}
+html.is-web .web-only-notice{display:block;margin-top:10px;padding:10px 12px;border:1px solid #465A2B;border-radius:12px;background:#141E17;color:#DCE6CC;font-size:12px;line-height:1.6;font-weight:600}
 #folderStatus.warn{color:#FFD9A0!important;font-weight:700}
 
 /* ---------- fim.kr 배포 패치: 고정 '← fim.kr' 알약 + 본문 상단 여백 ---------- */
@@ -428,19 +431,18 @@ html.is-web .web-only-notice{display:block;margin-top:10px;padding:10px 12px;bor
 .fim-home:hover{opacity:1}
 main{padding-top:34px}
 
-/* ---------- v1.6 상단 히어로(든든이 카피) ---------- */
-.run-hero{margin:2px 0 0;padding:16px 17px 15px;border:1px solid #3E4C41;border-radius:18px;background:linear-gradient(150deg,#1C2820 0%,#111813 68%);min-width:0}
-.run-hero h1{margin:0;font:900 clamp(21px,5.6vw,27px)/1.32 "IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.035em;color:#F7FAF4;word-break:keep-all}
-.run-hero-sub{margin:9px 0 0;font-size:13px;line-height:1.6;font-weight:600;color:#CBD7CD;word-break:keep-all}
-.run-hero-quote{margin:10px 0 0;padding-top:9px;border-top:1px solid #2A3A2F;font-size:12px;line-height:1.5;font-weight:800;color:#EAF1E6;letter-spacing:-.01em;opacity:.86;word-break:keep-all}
+/* ---------- v1.6.1 상단 히어로(사주는 방향을 보고, 러닝은 하루를 바꿉니다) ---------- */
+.run-hero{margin:2px 0 0;padding:16px 17px 15px;border:1px solid #4A6030;border-radius:18px;background:linear-gradient(150deg,#24391F 0%,#111813 68%);min-width:0}
+.run-hero h1{margin:0;font:900 clamp(21px,5.6vw,27px)/1.32 "IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.035em;color:#EAF7C9;word-break:keep-all}
+.run-hero-sub{margin:9px 0 0;font-size:13px;line-height:1.6;font-weight:600;color:#C5D3B8;word-break:keep-all}
 
-/* ---------- FIM RUN v1.6 업데이트 내역 (골드 카드) ---------- */
+/* ---------- FIM RUN v1.6.1 업데이트 내역 (골드 카드) ---------- */
 .upd-card{border-color:#6B5A28;background:linear-gradient(150deg,#262112,#111A14 70%)}
 .upd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;min-width:0}
 .upd-head h2{font:900 11px Inter,"IBM Plex Sans KR",system-ui,sans-serif!important;letter-spacing:.14em!important;color:#e8b84b!important;margin:0!important}
 .upd-ver{flex:0 0 auto;font:900 11px Inter,sans-serif;letter-spacing:.06em;color:#1b1408;background:linear-gradient(180deg,#f5d27a,#e8b84b);border-radius:99px;padding:4px 9px}
 .upd-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
-.upd-list li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:9px;row-gap:2px;align-items:start}
+.upd-item{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:9px;row-gap:2px;align-items:start}
 .upd-n{grid-row:1/3;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#322A14;border:1px solid #7A662E;color:#f2c95c;font:900 12px Inter,sans-serif}
 .upd-list b{font:800 14px/1.35 "IBM Plex Sans KR",system-ui,sans-serif;color:#F3F8EF;letter-spacing:-.02em;word-break:keep-all}
 .upd-t{font-size:12px;line-height:1.55;color:#B3AC9A;word-break:keep-all}
@@ -456,7 +458,7 @@ main{padding-top:34px}
 <a class="fim-home" href="https://fim.kr/">← fim.kr</a>
 <main>
 <header class="app-head">
-  <div class="brand"><span class="brand-mark">F</span><div><strong>FIM RUN</strong><small>RUN YOUR RHYTHM · v1.6</small></div></div>
+  <div class="brand"><span class="brand-mark">F</span><div><strong>FIM RUN</strong><small>RUN YOUR RHYTHM · v1.6.1</small></div></div>
   <span class="live-pill"><i></i> READY</span>
 </header>
 
@@ -465,26 +467,25 @@ main{padding-top:34px}
 <div class="run-hero" role="note" aria-labelledby="runHeroTitle">
 <h1 id="runHeroTitle">사주는 방향을 보고,<br>러닝은 하루를 바꿉니다.</h1>
 <p class="run-hero-sub">가볍게 설치하고, 바로 뛰는 무료 러닝 앱 FIM RUN — 내 음악 폴더·메트로놈·음성 코치</p>
-<p class="run-hero-quote">운은 기다리는 게 아니라, 달려서 여는 겁니다.</p>
 </div>
 
 <div class="card upd-card" role="region" aria-labelledby="updTitle">
-<div class="upd-head"><h2 id="updTitle">업데이트 내역</h2><span class="upd-ver">v1.6</span></div>
-<ol class="upd-list">
- <li><span class="upd-n" aria-hidden="true">1</span><b>현재 페이스만 크게 · 길게 눌러 종료</b><span class="upd-t">LIVE SESSION에서 현재 페이스 숫자를 가장 크게(고정폭 숫자), 거리·평균 페이스는 보조 크기로 정리했습니다. 기능 UI는 고대비 중립색, 골드는 시작 버튼·완주 카드·FIM CTA에만. 버튼 터치 영역 48dp 이상, 종료는 1.2초 길게 누르기로 바꿨습니다.</span></li>
- <li><span class="upd-n" aria-hidden="true">2</span><b>⚡ 원탭 바로 시작 · SAF 자동 로드 · 볼륨 3종</b><span class="upd-t">마지막 설정(음악 폴더·BPM·음성 간격)을 기억해 한 번에 시작합니다. 음악 폴더는 한 번 연결하면 재실행·재부팅 후에도 자동으로 불러오고 권한이 만료되면 안내합니다. 음악·TTS·라디오 볼륨을 각각 조절할 수 있습니다.</span></li>
- <li><span class="upd-n" aria-hidden="true">3</span><b>1km 구간 페이스 음성 코칭</b><span class="upd-t">1km를 지날 때마다 구간 페이스와 누적 시간을 음성으로 알려 줍니다(ON/OFF 토글).</span></li>
- <li><span class="upd-n" aria-hidden="true">4</span><b>GPS·오디오 안정화</b><span class="upd-t">정확도 30m를 넘는 좌표는 무시해 터널·실내 좌표 튐을 막습니다. 이어폰이 분리되면 자동 일시정지하고, TTS·통화 후 덕킹 볼륨을 확실히 되돌립니다. 웹 버전에는 화면 꺼짐 중단 안내를 넣었습니다.</span></li>
-</ol>
-<a class="upd-dl" href="https://fim.kr/run/FIM_RUN.apk" download>안드로이드 APK 다운로드 · v1.6 (약 1.00MB)</a>
+<div class="upd-head"><h2 id="updTitle">업데이트 내역</h2><span class="upd-ver">v1.6.1</span></div>
+<div class="upd-list" role="list">
+ <div class="upd-item" role="listitem"><span class="upd-n" aria-hidden="true">1</span><b>다크 그린 · 네온 라임 색감 복원</b><span class="upd-t">FIM RUN 원래의 어두운 초록 배경과 선명한 라임 포인트 색감으로 되돌렸습니다. 현재 페이스만 크게 보여 주는 배치, 숫자 폭이 흔들리지 않는 고정폭 숫자, 48px 이상 큰 버튼, 1.2초 길게 눌러 종료, 원탭 시작, 1km 음성 코칭 기능은 그대로 유지합니다.</span></div>
+ <div class="upd-item" role="listitem"><span class="upd-n" aria-hidden="true">2</span><b>상태 표시 · 문구를 한 곳에서 맞췄습니다</b><span class="upd-t">위쪽 GPS 상태와 아래쪽 안내 줄이 서로 어긋나지 않게 한 곳에서 함께 바꿉니다. 현재 페이스가 비어 있을 때는 —:—로 표시하고, 00:00 옆 숫자는 메트로놈 170 BPM처럼 구분해 적었습니다. ⚡ 원탭 바로 시작 버튼은 더 선명하게 보이도록 대비와 테두리를 높였습니다.</span></div>
+ <div class="upd-item" role="listitem"><span class="upd-n" aria-hidden="true">3</span><b>완주 요약 카드 정리</b><span class="upd-t">0.00km로 시작하기 전에는 완주 요약 카드가 뜨지 않고, 실제로 달린 기록(0.05km 이상)이 있을 때만 보여 줍니다. 카드 아래 세 버튼의 긴 문구가 잘리지 않게 웹 화면과 같은 표현으로 다듬었습니다.</span></div>
+ <div class="upd-item" role="listitem"><span class="upd-n" aria-hidden="true">4</span><b>읽기 쉽게 다듬은 문구 · 볼륨 라벨</b><span class="upd-t">업데이트 번호와 볼륨 이름이 두 번 읽히지 않게 정리했고, 1km 구간 코칭과 500m/1km 안내 간격이 어떻게 함께 동작하는지 한 줄로 설명했습니다. 어려운 개발 용어는 쉬운 말로 바꾸고, 이어폰 분리 자동 일시정지는 안드로이드 앱에서 일어나는 일이라고 밝혔습니다. 인터넷 라디오 방송국이 없을 때도 빈 목록 대신 안내 문구가 보입니다.</span></div>
+</div>
+<a class="upd-dl" href="https://fim.kr/run/FIM_RUN.apk" download>안드로이드 APK 다운로드 · v1.6.1 (약 1.00MB)</a>
 </div>
 
 <section class="card">
 <div class="run-kicker"><span>LIVE SESSION</span><span class="run-dot" id="gpsBadge">● GPS 대기 중</span></div>
 <div class="modesw" id="modeSw"><button type="button" data-mode="run">🏃 달리기</button><button type="button" data-mode="walk">🚶 걷기</button></div>
 <div class="preset-bar" id="presetBar"><button type="button" id="presetStart" class="preset-start is-empty" disabled>⚡ 원탭 바로 시작</button><span class="preset-info" id="presetInfo">한 번 러닝을 시작하면 그때의 설정(음악 폴더·BPM·음성 간격)을 기억해 원탭으로 시작합니다.</span></div>
-<div class="stats"><div class="stat-pace"><span id="spL">현재 페이스</span><b id="sp">-</b><i id="spU">/km</i></div><div class="stat-sub"><span>거리</span><b id="sd">0.00</b><i>km</i></div><div class="stat-sub"><span>평균 페이스</span><b id="sa">-</b><i>/km</i></div></div>
-<div class="run-substats"><span>운동 시간</span><span id="cadSub">케이던스 <b id="cadV">170</b> BPM</span></div>
+<div class="stats"><div class="stat-pace"><span id="spL">현재 페이스</span><b id="sp">—:—</b><i id="spU">/km</i></div><div class="stat-sub"><span>거리</span><b id="sd">0.00</b><i>km</i></div><div class="stat-sub"><span>평균 페이스</span><b id="sa">—:—</b><i>/km</i></div></div>
+<div class="run-substats"><span>운동 시간</span><span id="cadSub">메트로놈 <b id="cadV">170</b> BPM</span></div>
 <div class="tm" id="st">00:00</div>
 <div class="goal-box" id="goalBox">
  <label class="goal-lbl" for="goalType">목표</label>
@@ -513,7 +514,8 @@ main{padding-top:34px}
 <div class="voice-box" id="voiceBox">
 <label class="sw"><span>음성 안내</span><input type="checkbox" id="vo"></label>
 <label class="voice-row" for="voiceEvery"><span>안내 간격</span><select id="voiceEvery" aria-label="음성 안내 간격"><option value="500">500m마다</option><option value="1000">1km마다</option></select></label>
-<label class="sw"><span>1km 구간 페이스 음성 코칭 <small>(구간 페이스·누적 시간)</small></span><input type="checkbox" id="splitVo"></label>
+<label class="sw"><span>1km 구간 페이스 음성 코칭 <small>(기본 켜짐 · 구간 페이스·누적 시간)</small></span><input type="checkbox" id="splitVo"></label>
+<p class="hint voice-note" id="splitNote">1km 구간 코칭은 위에서 고른 안내 간격(500m/1km)과 별도로 1km마다 구간 페이스와 누적 시간을 알려 줍니다. 같은 지점에서는 두 안내를 한 번에 읽습니다.</p>
 </div>
 <div id="lapList" class="lap-list" hidden></div>
 <p class="hint" id="gpsStatus" aria-live="polite">GPS 대기 중 · 러닝 시작을 누르면 위치 수신을 확인합니다.</p>
@@ -527,7 +529,7 @@ main{padding-top:34px}
 <div class="adj"><button id="m" aria-label="BPM 1 감소">−</button><input type="range" id="bs" min="40" max="240" aria-label="BPM"><button id="p" aria-label="BPM 1 증가">+</button></div>
 <div class="chips" id="pr"></div>
 <div class="beats" id="bt"></div>
-<label class="sw"><span>메트로놈 볼륨 <b id="volv"></b></span></label>
+<div class="sw" aria-hidden="true"><span>메트로놈 볼륨 <b id="volv"></b></span></div>
 <input type="range" id="vol" min="0" max="300" step="5" aria-label="메트로놈 볼륨">
 <label class="sw"><span>엇박 (박과 박 사이 소리)</span><input type="checkbox" id="off"></label>
 <button class="big" id="mg">메트로놈 시작</button>
@@ -576,9 +578,9 @@ main{padding-top:34px}
 
 <section class="card volume-card" id="volumeCard">
 <h2>소리 볼륨</h2>
-<label class="vol-row"><span>음악</span><input type="range" id="musicVol" min="0" max="100" step="5" aria-label="음악 볼륨"><b id="musicVolV">100%</b></label>
-<label class="vol-row"><span>음성 안내(TTS)</span><input type="range" id="ttsVol" min="0" max="100" step="5" aria-label="음성 안내 볼륨"><b id="ttsVolV">100%</b></label>
-<label class="vol-row"><span>라디오</span><input type="range" id="radioVol" min="0" max="100" step="5" aria-label="라디오 볼륨"><b id="radioVolV">100%</b></label>
+<label class="vol-row"><span aria-hidden="true">음악</span><input type="range" id="musicVol" min="0" max="100" step="5" aria-label="음악 볼륨"><b id="musicVolV" aria-hidden="true">100%</b></label>
+<label class="vol-row"><span aria-hidden="true">음성 안내</span><input type="range" id="ttsVol" min="0" max="100" step="5" aria-label="음성 안내 볼륨"><b id="ttsVolV" aria-hidden="true">100%</b></label>
+<label class="vol-row"><span aria-hidden="true">라디오</span><input type="range" id="radioVol" min="0" max="100" step="5" aria-label="라디오 볼륨"><b id="radioVolV" aria-hidden="true">100%</b></label>
 </section>
 
 <section class="card">
@@ -641,6 +643,15 @@ let runStartedAt=null,runRecords=[],gpsFix=false,nextAnn=500,gpsN=0,anchor=null;
 let laps=[],nextLapM=1000,lastLapEl=0,goalHit=false;
 let ttsBusy=false,ttsAt=0,pendingPauseMsg='';
 const GPS_MAX_ACC=30;
+/* v1.6.1: GPS 상태는 이 한 곳(setGps)에서만 바꿔 상단 배지와 하단 진단줄이 어긋나지 않게 합니다. */
+const GPS_BADGE={idle:'● GPS 대기 중',searching:'● GPS 수신 중',connected:'● GPS 연결됨',weak:'● GPS 정밀도 대기',error:'● GPS 연결 실패'};
+let gpsState='idle';
+function setGps(state,detail){
+ gpsState=state;
+ const badge=$('gpsBadge'),st=$('gpsStatus');
+ if(badge)badge.textContent=GPS_BADGE[state]||GPS_BADGE.idle;
+ if(st&&typeof detail==='string')st.textContent=detail;
+}
 const annStep=()=>S.voiceEvery===1000?1000:500;
 const volBase=k=>Math.max(0,Math.min(1,(Number(S[k])||0)/100));
 function applyVolumes(k){
@@ -797,8 +808,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitStats(t
 function paintRun(){
  if(running&&!paused)el=(Date.now()-t0)/1000;
  $('sd').textContent=(dist/1000).toFixed(2);
- const sec=1000/spd;$('sp').textContent=S.mode==='walk'?(spd>0.2?(spd*3.6).toFixed(1):'-'):(spd>0.5?Math.floor(sec/60)+':'+pad2(sec%60):'-');
- $('sa').textContent=dist>=30&&el>0?fmtPaceNum(el/(dist/1000)):'-';
+ const sec=1000/spd;$('sp').textContent=S.mode==='walk'?(spd>0.2?(spd*3.6).toFixed(1):'—.—'):(spd>0.5?Math.floor(sec/60)+':'+pad2(sec%60):'—:—');
+ $('sa').textContent=dist>=30&&el>0?fmtPaceNum(el/(dist/1000)):'—:—';
  document.querySelectorAll('#modeSw button').forEach(b=>b.disabled=running);
  $('st').textContent=pad2(el/60)+':'+pad2(el%60);
  $('cadV').textContent=S.bpm;
@@ -817,21 +828,20 @@ function paintRun(){
 function onPos(p){
  const c=p.coords;
  if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||!Number.isFinite(c.accuracy)){
-  $('gpsStatus').textContent='GPS 위치 정보를 받지 못했습니다.';return;
+  setGps(gpsState,'GPS 위치 정보를 받지 못했습니다.');return;
  }
  const accuracy=Math.round(c.accuracy);
  gpsN++;
  const dvShow=Number.isFinite(c.speed)&&c.speed>=0?c.speed.toFixed(1)+'m/s':'속도없음';
  if(c.accuracy>GPS_MAX_ACC){
   // v1.6: 정확도 반경이 30m를 넘는 좌표는 거리·페이스 계산에서 버립니다(터널·실내 좌표 튐 방지).
-  $('gpsBadge').textContent='● GPS 정밀도 대기';
-  $('gpsStatus').textContent=`GPS 정확도 ±${accuracy}m — 30m를 넘는 좌표는 무시합니다(터널·실내 튐 방지) · 수신 ${gpsN}회 · ${dvShow}`;
+  setGps('weak',`GPS 정확도 ±${accuracy}m — 30m를 넘는 좌표는 무시합니다(터널·실내 튐 방지) · 수신 ${gpsN}회 · ${dvShow}`);
   if(paused){last=null;anchor=null}
   return;
  }
- gpsFix=true; $('gpsBadge').textContent='● GPS 연결됨'; $('gpsStatus').textContent=(accuracy<=15
+ gpsFix=true; setGps('connected',(accuracy<=15
   ? `GPS 연결됨 · 정확도 ±${accuracy}m (양호)`
-  : `GPS 연결됨 · 정확도 ±${accuracy}m (보통)`)+` · 수신 ${gpsN}회 · ${dvShow}`;
+  : `GPS 연결됨 · 정확도 ±${accuracy}m (보통)`)+` · 수신 ${gpsN}회 · ${dvShow}`);
  if(paused){last=null;anchor=null;return}
  const n={lat:c.latitude,lon:c.longitude,t:p.timestamp,accuracy:c.accuracy};
  const walk=S.mode==='walk',vMax=walk?4:8,minV=walk?.4:.7;
@@ -902,19 +912,17 @@ async function startRun(){
  const nat=!!androidBridge()&&(typeof androidBridge().hasLocation!=='function'||androidBridge().hasLocation());
  if(!nat&&!navigator.geolocation){$('ms').textContent='이 환경에서는 GPS를 쓸 수 없습니다. 위치 권한과 HTTPS 연결을 확인하세요.';return}
  if(!nat&&!window.isSecureContext){$('ms').textContent='GPS 사용을 위해 HTTPS 또는 localhost 환경에서 열어 주세요.';return}
- running=true;paused=false;dist=0;last=null;anchor=null;gpsN=0;spd=0;el=0;nextAnn=annStep();gpsFix=false;laps=[];nextLapM=1000;lastLapEl=0;goalHit=false;t0=Date.now();runStartedAt=new Date().toISOString();$('runSummary').hidden=true;setGoLabel(goLabel(true));$('pause').textContent='일시정지';$('pause').hidden=false;savePreset();paintGoal();paintLaps();paintPreset();$('gpsBadge').textContent='● GPS 수신 중';
- $('gpsStatus').textContent='GPS 위치 확인 중…';
+ running=true;paused=false;dist=0;last=null;anchor=null;gpsN=0;spd=0;el=0;nextAnn=annStep();gpsFix=false;laps=[];nextLapM=1000;lastLapEl=0;goalHit=false;t0=Date.now();runStartedAt=new Date().toISOString();$('runSummary').hidden=true;setGoLabel(goLabel(true));$('pause').textContent='일시정지';$('pause').hidden=false;savePreset();paintGoal();paintLaps();paintPreset();setGps('searching','GPS 위치 확인 중…');
  $('ms').textContent='실내에서는 GPS 정확도가 낮을 수 있습니다. 창가나 야외에서 확인해 주세요.';
  if(nat){
   // 앱(WebView): 포그라운드 서비스가 화면 꺼짐과 무관하게 GPS를 계속 받아 넘겨 줍니다.
   nativeTracking(true);
   try{if(typeof androidBridge().drainPositions==='function')androidBridge().drainPositions()}catch(e){} // 이전 세션에 남은 좌표는 버립니다.
-  $('gpsBadge').textContent='● GPS 수신 중';
-  $('gpsStatus').textContent='GPS 위치 확인 중… (앱 백그라운드 수신)';
+  setGps('searching','GPS 위치 확인 중… (앱 백그라운드 수신)');
  }else{
  wid=navigator.geolocation.watchPosition(onPos,e=>{
   const msg=e.code===1?'위치 권한이 거부되었습니다. 크롬 위치 권한을 허용해 주세요.':e.code===2?'현재 위치를 확인할 수 없습니다. 위치 기능을 켜고 창가나 야외에서 다시 시도해 주세요.':'GPS 응답 시간이 초과됐습니다. 잠시 더 기다려 주세요.';
-  $('gpsBadge').textContent='● GPS 연결 실패'; $('gpsStatus').textContent='GPS 연결 실패 · '+msg;
+  setGps('error','GPS 연결 실패 · '+msg);
   $('ms').textContent=msg;
  },{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
  }
@@ -969,10 +977,12 @@ function saveRunRecord(){
 }
 function paintRunSummary(){
  const box=$('runSummary');if(!box)return;
+ // v1.6.1: 완주 요약 카드는 실제로 달린 기록(0.05km 이상·GPS 확인)이 있을 때만 보여 줍니다.
+ if(!(gpsFix&&dist>=50)){box.hidden=true;return}
  const sec=Math.max(0,Math.round(el));
  $('rsDist').textContent=(dist/1000).toFixed(2);
  $('rsTime').textContent=fmtClock(sec);
- $('rsPace').textContent=dist>0?fmtPaceNum(sec/(dist/1000)):'-';
+ $('rsPace').textContent=dist>0?fmtPaceNum(sec/(dist/1000)):'—:—';
  $('rsWhen').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 완주';
  box.hidden=false;
 }
@@ -981,7 +991,7 @@ function stopRun(){
  running=false;paused=false;if(wid!==null)navigator.geolocation.clearWatch(wid);wid=null;clearInterval(tick);tick=null;
  releaseWakeLock();nativeTracking(false);
  saveRunRecord();speakSummary();paintRunSummary();
- cancelHold();setGoLabel(goLabel(false));$('pause').hidden=true;$('pause').textContent='일시정지';$('gpsBadge').textContent='● GPS 대기 중';$('gpsStatus').textContent='GPS 측정 종료';$('ms').textContent=(S.mode==='walk'?'걷기가':'러닝이')+' 종료되었습니다. GPS 거리와 시간이 이 휴대폰에 저장되었습니다.';savePreset();paintGoal();paintRun();
+ cancelHold();setGoLabel(goLabel(false));$('pause').hidden=true;$('pause').textContent='일시정지';setGps('idle','GPS 측정 종료 · 다시 시작하면 위치 수신을 확인합니다.');$('ms').textContent=(S.mode==='walk'?'걷기가':'러닝이')+' 종료되었습니다. GPS 거리와 시간이 이 휴대폰에 저장되었습니다.';savePreset();paintGoal();paintRun();
 }
 /* ---------- v1.6: 시작 버튼(대기=골드) · 종료는 1.2초 길게 누르기 ---------- */
 function setGoLabel(t){const l=$('goLabel');if(l)l.textContent=t;else $('go').textContent=t}
@@ -1082,10 +1092,10 @@ $('presetStart').onclick=presetStart;
 /* ---------- v1.6: 이어폰 분리(ACTION_AUDIO_BECOMING_NOISY) 자동 일시정지 ---------- */
 window.__fimAudioBecomingNoisy=function(){
  let any=false;
- if(running&&!paused){pendingPauseMsg='이어폰이 분리되어 일시정지합니다';togglePause();any=true}
+ if(running&&!paused){pendingPauseMsg='안드로이드 앱에서 이어폰이 분리되어 일시정지합니다';togglePause();any=true}
  if(au!==natAu&&!au.paused){wantMusic=false;userPaused=true;try{au.pause()}catch(e){};any=true}
  if(radioLive){try{$('ro').checked=false;$('ro').dispatchEvent(new Event('change'))}catch(e){};any=true}
- if(any){$('gpsStatus').textContent='이어폰이 분리되어 자동 일시정지했습니다. 재개를 누르면 이어서 측정합니다.';refreshNativeAudio()}
+ if(any){setGps(gpsState,'안드로이드 앱에서 이어폰이 분리되어 자동 일시정지했습니다. 재개를 누르면 이어서 측정합니다.');refreshNativeAudio()}
 };
 $('runHistory').onclick=e=>{
  const b=e.target.closest('button[data-run]');if(!b)return;
