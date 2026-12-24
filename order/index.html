@@ -58,8 +58,30 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,136,90,.35);o
 .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:none}
 /* 상품 목록 */
 .items{display:grid;gap:8px}
-.item{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line-soft);border-radius:13px;padding:12px 13px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.grp{grid-column:1/-1;margin-top:8px;padding:0 2px}
+.grp:first-child{margin-top:0}
+.grp > b{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.grp .new{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#a0452f;background:#fdf1ee;border:1px solid rgba(180,85,63,.35);border-radius:999px;padding:1px 7px;line-height:1.5}
+.grp .gnote{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--muted)}
+.cal-notes{display:block;margin-top:6px;padding:8px 11px;background:#fbf7ee;border:1px solid rgba(201,172,127,.4);border-radius:10px;font-size:11.5px;line-height:1.65;color:#6b5535}
+.cal-notes span{display:block}
+.item{position:relative;border:1px solid var(--line-soft);border-radius:13px;background:#fff;transition:border-color .15s,background .15s}
 .item:hover{border-color:var(--gold-2)}
+.item .item-main{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 13px;cursor:pointer;min-width:0}
+.item .nm .sale{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#a0452f;background:#fdf1ee;border:1px solid rgba(180,85,63,.32);border-radius:999px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.item .more{margin:0 13px 11px 45px;border-top:1px dashed var(--line-soft);padding-top:7px}
+.item .more summary{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:2px 0;list-style:none;cursor:pointer;font-size:12.5px;font-weight:800;color:#8a6b40;-webkit-tap-highlight-color:transparent}
+.item .more summary::-webkit-details-marker{display:none}
+.item .more summary::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.item .more[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.item .more .s-close{display:none}
+.item .more[open] .s-open{display:none}
+.item .more[open] .s-close{display:inline}
+.item .more summary:focus-visible{outline:2px solid rgba(169,136,90,.45);outline-offset:2px;border-radius:6px}
+.item .more-body{margin-top:5px;padding:11px 12px;background:#fbf8f2;border:1px solid var(--line-soft);border-radius:11px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.item .more-body dl{margin:0;display:grid;gap:9px}
+.item .more-body dt{font-size:12px;font-weight:800;color:#5b4526;margin-bottom:1px}
+.item .more-body dd{margin:0}
 .item input{position:absolute;opacity:0;pointer-events:none}
 .item .dot{width:20px;height:20px;border-radius:50%;border:2px solid #d8d2c8;display:flex;align-items:center;justify-content:center}
 .item .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .15s}
@@ -107,6 +129,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,136,90,.35);o
 .item .pr.consult{font-size:13px;color:#8a6b40}
 .item .pr.consult small{text-decoration:none;color:#8a6b40}
 .item .nm .pm{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#8a6b40;background:var(--gold-soft);border:1px solid rgba(201,172,127,.55);border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+/* 조건부 실물 배송지 */
+.ship{display:none;margin:2px 0 14px;padding:13px;border:1px solid rgba(169,136,90,.32);border-radius:14px;background:#fcfaf5}
+.ship.on{display:block}
+.ship-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-bottom:10px}
+.ship-head b{font-size:13.5px;color:#7d5f30;letter-spacing:.01em}
+.ship-head span{font-size:12px;color:var(--muted)}
+.ship .row{margin-bottom:12px}
+.ship .row .field{margin-bottom:0}
+.ship .field{margin-bottom:12px}
+.ship .field:last-child{margin-bottom:0}
+.addr-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;margin-bottom:12px}
+@media(max-width:430px){.addr-row{grid-template-columns:96px minmax(0,1fr)}}
+.check.refund{display:flex;margin:2px 0 14px}
 .orig-opt b{display:block;font-size:13.5px;color:#7d5f30;letter-spacing:.01em}
 .orig-opt p{margin:4px 0 0;font-size:13px;line-height:1.65;color:#243027}
 .orig-opt a{color:#8a5a1e;text-decoration:underline;text-underline-offset:2px}
@@ -169,8 +204,9 @@ footer a{color:var(--ink-2)}
   .row.three{grid-template-columns:1fr 1fr}
   .row.three > .field:first-child{grid-column:1/-1}
   .sum .r{grid-template-columns:88px minmax(0,1fr)}
-  .item{grid-template-columns:20px minmax(0,1fr);}
-  .item .pr{grid-column:2;text-align:left}
+  .item .item-main{grid-template-columns:20px minmax(0,1fr);}
+  .item .item-main .pr{grid-column:2;text-align:left}
+  .item .more{margin-left:0}
 }
 </style>
 <link rel="stylesheet" href="/assets/glossary/glossary-popup.css">
@@ -198,20 +234,26 @@ footer a{color:var(--ink-2)}
       <h2><span class="step">1</span>상품 선택</h2>
       <p class="lead">한 건만 고르셔도 되고, 세트를 고르시면 구성이 함께 진행됩니다.</p>
       <div class="items" id="items">
-        <label class="item"><input type="radio" name="item" value="saju"><span class="dot"></span><span class="body"><span class="nm">FIM SAJU · 사주 정밀 분석</span><span class="sub">원국 4주 + 6주 대세월운, 용신·기신, 건강 리듬, 고객용 PDF</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="time"><span class="dot"></span><span class="body"><span class="nm">내 태어난 시간 찾기</span><span class="sub">1분 체크리스트 · 12시진 교차 분석 · 유력 1~2순위 후보와 근거 · A4 PDF</span></span><span class="pr">19,000원<small>25,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="timeset"><span class="dot"></span><span class="body"><span class="nm">내 태어난 시간 찾기 + 정식 사주 세트</span><span class="sub">출생시간 후보 찾기 + FIM SAJU 사주 정밀 분석(원국 4주 + 6주 대세월운)</span></span><span class="pr">39,000원<small>51,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="naming"><span class="dot"></span><span class="body"><span class="nm">FIM NAMING · 개명·작명</span><span class="sub">자원오행 새 이름 1~9순위, 수리 4격, 자해, 인명용 한자 확인</span></span><span class="pr">59,000원<small>77,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="alias"><span class="dot"></span><span class="body"><span class="nm">아호(雅號) 제안</span><span class="sub">개명·작명과 함께 또는 단독 신청</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="match"><span class="dot"></span><span class="body"><span class="nm">FIM MATCH · 정식 궁합</span><span class="sub">겉궁합·속궁합, 10년 흐름, 부부 침실 개운그림 처방, PDF</span></span><span class="pr">34,000원<small>44,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="pick"><span class="dot"></span><span class="body"><span class="nm">FIM PICK · 일반 택일</span><span class="sub">계약·이사·개업·혼례 4단계 용신 택일, 좋은 날과 시진</span></span><span class="pr">24,000원<small>31,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="birth"><span class="dot"></span><span class="body"><span class="nm">FIM PICK · 출산(제왕절개) 택일</span><span class="sub">일×시진 전수 계산, 유형별 1~2순위 날짜·시진과 근거</span></span><span class="pr">59,000원<small>79,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="birthset"><span class="dot"></span><span class="body"><span class="nm">출산 + 신생아 작명 세트</span><span class="sub">출산 택일 리포트 + 신생아 FIM NAMING 작명</span></span><span class="pr">99,000원<small>138,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="art"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 인물+오행 풍경화 (디지털 3종)</span><span class="sub">폰·PC·인쇄용 디지털 3종 · 액자 제외 · 최근 3개월 이내 잘 나온 사진 1장(정면 또는 원하는 각도) · 대표실·사무실·매장(개업·사업 선물) 가능</span></span><span class="pr">29,000원<small>38,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="artwith"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 리포트에 추가</span><span class="sub">사주·궁합 리포트를 함께 신청할 때만 · 액자 제외</span></span><span class="pr">+19,900원<small>26,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="original"><span class="dot"></span><span class="body"><span class="nm">작가 직접 그린 원화 <span class="pm">프리미엄</span></span><span class="sub">사주 오행 처방에 맞춰 작가가 직접 붓으로 그린 한 점뿐인 실물 작품 · 크기·화풍 상담 후 제작 기간·금액 별도 안내</span></span><span class="pr consult">가격 별도 문의<small>상담 후 결제</small></span></label>
-        <label class="item"><input type="radio" name="item" value="couple"><span class="dot"></span><span class="body"><span class="nm">부부 올인원 세트</span><span class="sub">부부 2인 사주 정식 + 정식 궁합 + 부부 침실 개운그림</span></span><span class="pr">89,000원<small>146,000원</small></span></label>
-        <label class="item"><input type="radio" name="item" value="newname"><span class="dot"></span><span class="body"><span class="nm">새출발 개명 세트</span><span class="sub">사주 정식 + 개명·작명 + 개운그림 3종</span></span><span class="pr">99,000원<small>141,000원</small></span></label>
+        <div class="grp"><b>2027 정미년 사주 일진 탁상달력 <span class="new">신상품 · 정가 대비 30% 할인</span></b><span class="gnote">내 사주에 맞춰 계산한 2027년 한 해 일진을 실물 책상 달력이나 디지털 파일로 받아 보세요.</span><span class="cal-notes"><span>※ 실물 달력에는 생년월일·만 나이가 표시되지 않습니다.</span><span>※ 2027년 1월 첫 장은 입춘(2/4 10:46) 전 병오년 → 입춘 후 정미년으로 넘어갑니다.</span></span></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="calbasic"><span class="dot"></span><span class="body"><span class="nm">탁상달력 · 기본 본품 <span class="sale">30% 할인</span></span><span class="sub">실물 탁상달력 28쪽(264×169mm · 랑데뷰 240g · 양면 칼라 · 트윈링 제본) + 디지털 PDF 기본 포함 · 무료배송</span></span><span class="pr">58,800원<small>84,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>실물 탁상달력 28쪽 한 부와 같은 내용의 디지털 PDF를 함께 받습니다. 크기는 264×169mm, 랑데뷰 240g 양면 칼라에 트윈링 제본으로 책상 위에 세워 두고 매일 넘겨 보기 좋습니다. 내 사주에 맞춘 2027년 한 해 일진이 담기고, 실물 달력에는 생년월일·만 나이가 표시되지 않습니다.</dd><dt>누구에게 맞나요?</dt><dd>아침마다 내 일진을 눈으로 보며 하루를 챙기고 싶은 분, 손에 잡히는 종이 달력을 책상에 두고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서와 입금이 확인되면 한 사람씩 맞춤 제작해 <b>무료배송</b>으로 보내 드립니다. 평균 약 5~7영업일이 걸리며, 디지털 PDF는 남겨 주신 이메일로 함께 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="calall"><span class="dot"></span><span class="body"><span class="nm">탁상달력 · 올인원 <span class="sale">30% 할인</span></span><span class="sub">실물 탁상달력 28쪽 + 디지털 PDF + FRD 365일 데이터팩 · 무료배송</span></span><span class="pr">78,400원<small>112,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>실물 탁상달력 28쪽, 디지털 PDF, 그리고 FRD 365일 데이터팩을 한 번에 받습니다. 데이터팩은 신청일 기준 365일치 개인 일진을 담아 1회 제작·발송하는 <b>.json 파일</b>이며, 공통 FRD 앱에 1회 불러오면 그다음부터는 인터넷 없이도 휴대폰에서 매일 일진을 볼 수 있습니다.</dd><dt>누구에게 맞나요?</dt><dd>책상 위 실물 달력과 휴대폰 일진을 함께 쓰고 싶은 분, 종이와 디지털을 모두 갖춰 두고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>실물 달력은 <b>무료배송</b>으로 평균 약 5~7영업일이 걸리고, 디지털 PDF와 데이터팩(.json)은 남겨 주신 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="calpdf"><span class="dot"></span><span class="body"><span class="nm">탁상달력 · 디지털 PDF 단품 <span class="sale">30% 할인</span></span><span class="sub">실물 없음 · A4 23쪽 풀패키지 PDF(표지 + 1~12월 + 13~22 상세 10쪽) · 이메일 발송</span></span><span class="pr">39,200원<small>56,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>종이 달력 없이 이메일로 받는 일진 달력 PDF 한 부입니다. A4 23쪽 풀패키지로 표지, 1~12월 달력, 13~22번 상세 10쪽까지 들어 있습니다. 실물 달력에는 없는 상세 풀이까지 휴대폰·태블릿·PC에서 그대로 볼 수 있습니다.</dd><dt>누구에게 맞나요?</dt><dd>종이 달력 없이 휴대폰이나 PC로 일진 달력을 보고 싶은 분, 집에서 직접 인쇄해 쓰고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서와 입금이 확인되면 제작해 남겨 주신 이메일로 PDF를 보내 드립니다. 디지털 파일이라 <b>발송이 시작되면 청약철회가 제한</b>됩니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="calpack"><span class="dot"></span><span class="body"><span class="nm">FRD 365일 데이터팩 단독 <span class="sale">30% 할인</span></span><span class="sub">실물 없음 · 1회 제작·발송되는 개인 일진 데이터팩(365일치) · .json 이메일 발송</span></span><span class="pr">31,500원<small>45,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>실물 없이 이메일로 받는 개인 일진 데이터팩(.json) 1개입니다. 신청일 기준 365일치 일진이 담기며, 1회 제작·발송됩니다. 공통 FRD 앱에 이 파일을 1회 불러오면 그다음부터는 인터넷 없이도 휴대폰에서 매일 일진을 볼 수 있습니다.</dd><dt>누구에게 맞나요?</dt><dd>FRD 앱을 이미 쓰고 있는 분, 휴대폰 하나로 1년치 일진을 오프라인에서 챙기고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서와 입금이 확인되면 1회 제작해 남겨 주신 이메일로 .json 파일을 보내 드립니다. 디지털 파일이라 <b>발송이 시작되면 청약철회가 제한</b>됩니다.</dd></dl></div></details></div>
+        <div class="grp"><b>리포트 · 작명 · 궁합 · 택일 · 개운그림</b><span class="gnote">한 건만 고르셔도 되고, 세트를 고르시면 구성이 함께 진행됩니다. 각 상품의 <b>자세히 보기</b>를 펼치면 받으실 내용을 쉽게 확인하실 수 있습니다.</span></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="saju"><span class="dot"></span><span class="body"><span class="nm">FIM SAJU · 사주 정밀 분석</span><span class="sub">원국 4주 + 6주 대세월운, 용신·기신, 건강 리듬, 고객용 PDF</span></span><span class="pr">29,000원<small>38,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>원국 4주와 대운·세운·월운 6주를 함께 계산한 사주 정밀 분석 리포트 PDF 1부입니다. 나에게 맞는 기운(용신)과 피하면 좋은 기운(기신), 건강 리듬, 앞으로의 흐름을 풀어 드립니다.</dd><dt>누구에게 맞나요?</dt><dd>내 사주를 처음부터 제대로 알아보고 싶은 분, 앞으로 몇 년의 큰 흐름을 미리 준비하고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서와 입금이 확인되면 접수 순서대로 제작해 남겨 주신 이메일로 PDF를 보내 드립니다. 제작 일정은 진행 안내와 함께 알려 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="time"><span class="dot"></span><span class="body"><span class="nm">내 태어난 시간 찾기</span><span class="sub">1분 체크리스트 · 12시진 교차 분석 · 유력 1~2순위 후보와 근거 · A4 PDF</span></span><span class="pr">19,000원<small>25,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>태어난 시간을 모를 때 쓰는 1분 체크리스트와 12시진 교차 분석으로, 유력한 1~2순위 후보와 그 근거를 담은 A4 PDF입니다.</dd><dt>누구에게 맞나요?</dt><dd>출생 시간을 몰라 시주 없이 3주로만 풀이받고 있어 아쉬운 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청 후 안내드리는 체크리스트를 작성해 주시면 분석을 시작해 남겨 주신 이메일로 PDF를 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="timeset"><span class="dot"></span><span class="body"><span class="nm">내 태어난 시간 찾기 + 정식 사주 세트</span><span class="sub">출생시간 후보 찾기 + FIM SAJU 사주 정밀 분석(원국 4주 + 6주 대세월운)</span></span><span class="pr">39,000원<small>51,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>출생 시간 후보를 찾는 리포트와 FIM SAJU 정식 사주 정밀 분석 리포트 PDF, 두 가지를 함께 받습니다.</dd><dt>누구에게 맞나요?</dt><dd>태어난 시간이 아리송한데 사주 풀이도 함께 받고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>출생 시간 후보를 먼저 찾은 뒤, 그 결과에 맞춰 사주 정밀 분석을 이어서 제작해 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="naming"><span class="dot"></span><span class="body"><span class="nm">FIM NAMING · 개명·작명</span><span class="sub">자원오행 새 이름 1~9순위, 수리 4격, 자해, 인명용 한자 확인</span></span><span class="pr">59,000원<small>77,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>자원오행, 수리 4격(원·형·이·정격), 자해, 인명용 한자 여부를 확인한 새 이름 후보 1~9순위와 각각의 이유를 담은 리포트 PDF입니다.</dd><dt>누구에게 맞나요?</dt><dd>개명을 준비하고 있는 분, 아기 이름을 정해야 하는 예비 부모에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서와 입금이 확인되면 성씨·이름 한자(또는 희망 한자)를 바탕으로 접수 순서대로 제작해 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="alias"><span class="dot"></span><span class="body"><span class="nm">아호(雅號) 제안</span><span class="sub">개명·작명과 함께 또는 단독 신청</span></span><span class="pr">29,000원<small>38,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>사주의 용신과 어울리는 아호(雅號) 후보와 뜻풀이를 담은 제안서입니다.</dd><dt>누구에게 맞나요?</dt><dd>부르기 좋은 아호를 새로 갖고 싶은 분, 개명·작명과 함께 받고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>개명·작명과 함께 신청하시면 같은 리포트에 담고, 단독으로 신청하시면 별도로 제작해 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="match"><span class="dot"></span><span class="body"><span class="nm">FIM MATCH · 정식 궁합</span><span class="sub">겉궁합·속궁합, 10년 흐름, 부부 침실 개운그림 처방, PDF</span></span><span class="pr">34,000원<small>44,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>두 사람의 겉궁합과 속궁합, 앞으로 10년의 흐름, 부부 침실에 두면 좋은 개운그림 처방을 담은 궁합 리포트 PDF입니다.</dd><dt>누구에게 맞나요?</dt><dd>결혼을 앞두고 있거나, 배우자와의 관계 흐름을 확인해 보고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>두 분의 정보를 함께 넣어 주시면 접수 순서대로 제작해 남겨 주신 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="pick"><span class="dot"></span><span class="body"><span class="nm">FIM PICK · 일반 택일</span><span class="sub">계약·이사·개업·혼례 4단계 용신 택일, 좋은 날과 시진</span></span><span class="pr">24,000원<small>31,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>계약, 이사, 개업, 혼례 네 가지 상황별로 좋은 날과 시진을 뽑고 그 이유를 함께 적은 택일 리포트 PDF입니다.</dd><dt>누구에게 맞나요?</dt><dd>계약일이나 이사 날짜처럼 중요한 날을 정해야 하는 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서와 입금이 확인되면 필요한 일정 조건을 확인한 뒤 계산해 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="birth"><span class="dot"></span><span class="body"><span class="nm">FIM PICK · 출산(제왕절개) 택일</span><span class="sub">일×시진 전수 계산, 유형별 1~2순위 날짜·시진과 근거</span></span><span class="pr">59,000원<small>79,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>날짜와 시진을 모두 계산해, 유형별 1~2순위 날짜·시진과 근거를 담은 출산 택일 리포트 PDF입니다.</dd><dt>누구에게 맞나요?</dt><dd>제왕절개 날짜를 병원과 정해야 하는 예비 부모에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청 후 출산 예정일과 수술 가능 기간을 확인한 뒤 계산해 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="birthset"><span class="dot"></span><span class="body"><span class="nm">출산 + 신생아 작명 세트</span><span class="sub">출산 택일 리포트 + 신생아 FIM NAMING 작명</span></span><span class="pr">99,000원<small>138,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>출산 택일 리포트와 신생아 FIM NAMING 작명 리포트를 한 번에 받습니다.</dd><dt>누구에게 맞나요?</dt><dd>출산 날짜와 아기 이름을 함께 준비하고 싶은 예비 부모에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>출산 택일을 먼저 정한 뒤, 그 결과에 맞춰 신생아 작명을 이어서 제작해 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="art"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 인물+오행 풍경화 (디지털 3종)</span><span class="sub">폰·PC·인쇄용 디지털 3종 · 액자 제외 · 최근 3개월 이내 잘 나온 사진 1장(정면 또는 원하는 각도) · 대표실·사무실·매장(개업·사업 선물) 가능</span></span><span class="pr">29,000원<small>38,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>사진 속 인물은 작게 녹이고 사주 오행에 맞춘 풍경을 그린 디지털 그림 3종(폰·PC·인쇄용)입니다. 액자는 포함되지 않습니다.</dd><dt>누구에게 맞나요?</dt><dd>사주에 맞는 그림 한 점을 집이나 사무실·매장에 두고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청 후 최근 3개월 이내 사진 1장을 보내 주시면 제작을 시작해 디지털 파일로 보내 드립니다. 화풍·구도·낙관은 신청서에서 직접 고르실 수 있습니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="artwith"><span class="dot"></span><span class="body"><span class="nm">개운그림 · 리포트에 추가</span><span class="sub">사주·궁합 리포트를 함께 신청할 때만 · 액자 제외</span></span><span class="pr">+19,900원<small>26,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>사주·궁합 리포트에 어울리는 개운그림 디지털 3종(폰·PC·인쇄용)을 리포트와 함께 받습니다.</dd><dt>누구에게 맞나요?</dt><dd>사주·궁합 리포트를 신청하면서 그림까지 같이 받고 싶은 분에게 맞습니다. 사주·궁합 리포트를 함께 신청할 때만 고를 수 있습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>리포트 제작 일정에 맞춰 그림을 함께 제작해 같은 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="original"><span class="dot"></span><span class="body"><span class="nm">작가 직접 그린 원화 <span class="pm">프리미엄</span></span><span class="sub">사주 오행 처방에 맞춰 작가가 직접 붓으로 그린 한 점뿐인 실물 작품 · 크기·화풍 상담 후 제작 기간·금액 별도 안내</span></span><span class="pr consult">가격 별도 문의<small>상담 후 결제</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>사주 오행 처방에 맞춰 작가가 직접 붓으로 그린 한 점뿐인 실물 작품입니다.</dd><dt>누구에게 맞나요?</dt><dd>사무실·매장·대표실에 걸어 둘 특별한 실물 작품을 찾는 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서를 보내 주시거나 카카오톡 1:1 문의로 상담해 주시면 크기·화풍에 따른 제작 기간과 금액을 안내해 드린 뒤 결제를 진행합니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="couple"><span class="dot"></span><span class="body"><span class="nm">부부 올인원 세트</span><span class="sub">부부 2인 사주 정식 + 정식 궁합 + 부부 침실 개운그림</span></span><span class="pr">89,000원<small>146,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>부부 2인의 사주 정밀 분석 리포트, 두 사람의 정식 궁합 리포트, 부부 침실 개운그림 디지털 3종을 한 번에 받습니다.</dd><dt>누구에게 맞나요?</dt><dd>부부가 서로의 사주와 궁합을 함께 보고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>두 분의 정보를 넣어 주시면 세 가지를 함께 제작해 남겨 주신 이메일로 보내 드립니다.</dd></dl></div></details></div>
+        <div class="item"><label class="item-main"><input type="radio" name="item" value="newname"><span class="dot"></span><span class="body"><span class="nm">새출발 개명 세트</span><span class="sub">사주 정식 + 개명·작명 + 개운그림 3종</span></span><span class="pr">99,000원<small>141,000원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>사주 정밀 분석 리포트, 개명·작명 리포트, 개운그림 디지털 3종을 한 번에 받습니다.</dd><dt>누구에게 맞나요?</dt><dd>새 이름으로 새 출발을 준비하는 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서와 입금이 확인되면 접수 순서대로 제작해 남겨 주신 이메일로 보내 드립니다.</dd></dl></div></details></div>
       </div>
 
       <div class="opt" id="optArt">
@@ -374,6 +416,19 @@ footer a{color:var(--ink-2)}
       <h2><span class="step">5</span>받으실 곳</h2>
       <div class="field"><label for="phone">연락처</label><input id="phone" type="tel" placeholder="휴대폰 번호 또는 카카오톡 ID" maxlength="30"></div>
       <div class="field"><label for="email">결과 받으실 이메일</label><input id="email" type="email" placeholder="예: name@example.com" maxlength="60"></div>
+      <div class="ship" id="shipBlock">
+        <div class="ship-head"><b>실물 탁상달력 받으실 주소</b><span>고르신 실물 상품을 보내 드릴 곳입니다.</span></div>
+        <div class="row two">
+          <div class="field"><label for="shipName">수령인</label><input id="shipName" type="text" autocomplete="name" placeholder="예: 김만" maxlength="20"></div>
+          <div class="field"><label for="shipPhone">휴대폰</label><input id="shipPhone" type="tel" autocomplete="tel" placeholder="예: 010-0000-0000" maxlength="20"></div>
+        </div>
+        <div class="addr-row">
+          <div class="field"><label for="shipZip">우편번호</label><input id="shipZip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="예: 10500" maxlength="10"></div>
+          <div class="field"><label for="shipAddr">주소</label><input id="shipAddr" type="text" autocomplete="street-address" placeholder="도로명 주소" maxlength="80"></div>
+        </div>
+        <div class="field"><label for="shipAddr2">상세 주소</label><input id="shipAddr2" type="text" placeholder="동·호수 등" maxlength="60"></div>
+        <div class="field"><label for="shipMemo">배송 메모 <span style="font-weight:600;color:var(--muted)">(선택)</span></label><input id="shipMemo" type="text" placeholder="예: 부재 시 문 앞에 두어 주세요" maxlength="80"></div>
+      </div>
       <div class="field"><label for="memo">추가 요청사항 <span style="font-weight:600;color:var(--muted)">(선택)</span></label><textarea id="memo" placeholder="예: 개명할 아이 나이, 새 이름에 꼭 넣고 싶은 글자, 읽기 편한 이름 등"></textarea></div>
     </section>
 
@@ -402,6 +457,7 @@ footer a{color:var(--ink-2)}
 
     <section class="card">
       <label class="check"><input type="checkbox" id="agree"> 개인정보 수집·이용에 동의합니다. (성함·생년월일시·출생지·연락처·이메일 — 리포트 제작과 발송 목적으로만 사용하며, 제작 완료 후 파기합니다)</label>
+      <label class="check refund"><input type="checkbox" id="agreeRefund"> 맞춤제작 상품은 제작 착수 전 전액 환불, 착수 후에는 진행분 공제 후 환불되며, 디지털 PDF·데이터팩은 발송 시작 후 청약철회가 제한됨을 확인했습니다.</label>
       <button class="btn gold" type="submit" id="submitBtn">신청서 확인하기</button>
       <div class="err" id="err2" role="alert"></div>
       <p class="tiny" style="margin:10px 0 0">신청서는 이 브라우저에서만 작성되고 서버로 보내지 않습니다. 아래에서 <b>복사</b> 또는 <b>이메일 보내기</b>로 운영자에게 전달해 주세요.</p>
@@ -466,6 +522,10 @@ footer a{color:var(--ink-2)}
 (function(){
   'use strict';
   var ITEMS={
+    calbasic:{name:'2027 정미년 사주 일진 탁상달력 · 기본 본품',price:58800,was:84000},
+    calall:{name:'2027 정미년 사주 일진 탁상달력 · 올인원',price:78400,was:112000},
+    calpdf:{name:'2027 정미년 사주 일진 탁상달력 · 디지털 PDF 단품',price:39200,was:56000},
+    calpack:{name:'FRD 365일 데이터팩 단독',price:31500,was:45000},
     saju:{name:'FIM SAJU · 사주 정밀 분석',price:29000,was:38000},
     time:{name:'내 태어난 시간 찾기',price:19000,was:25000},
     timeset:{name:'내 태어난 시간 찾기 + 정식 사주 세트',price:39000,was:51000},
@@ -492,6 +552,7 @@ footer a{color:var(--ink-2)}
     still:'인물 사진 없이 성함 낙관 + 오브제 이니셜 각인으로 제작하는 정물화입니다. 사진을 보내지 않으셔도 됩니다.'
   };
   var NEEDS_ART=['art','artwith','couple','newname'];
+  var NEEDS_SHIP=['calbasic','calall'];
   var NEEDS_B=['match','couple'];
   var NEEDS_BABY=['birth','birthset','newname'];
   var NEEDS_TIME=['time','timeset'];
@@ -520,6 +581,7 @@ footer a{color:var(--ink-2)}
     var it=picked();
     $('optArt').classList.toggle('on',NEEDS_ART.indexOf(it)>=0);
     $('optOrig').classList.toggle('on',it==='original');
+    $('shipBlock').classList.toggle('on',NEEDS_SHIP.indexOf(it)>=0);
     $('photoCard').style.display=NEEDS_ART.indexOf(it)>=0?'block':'none';
     $('matchCard').style.display=NEEDS_B.indexOf(it)>=0?'block':'none';
     $('babyField').style.display=NEEDS_BABY.indexOf(it)>=0?'block':'none';
@@ -620,6 +682,7 @@ footer a{color:var(--ink-2)}
     var email=$('email').value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('결과 받으실 이메일을 정확히 넣어 주세요.');
     if(!$('agree').checked) throw new Error('개인정보 수집·이용에 동의해 주세요.');
+    if(!$('agreeRefund').checked) throw new Error('맞춤제작 취소·환불 안내를 확인하고 동의해 주세요.');
     var d={
       item:it,itemName:ITEMS[it].name,base:ITEMS[it].price,
       name:name,gender:(document.querySelector('input[name=gender]:checked')||{}).value||'',
@@ -653,6 +716,19 @@ footer a{color:var(--ink-2)}
       d.babyGender=$('babyGender').value.trim()||'미입력';
       d.babyDue=$('babyDue').value||'미입력';
     }
+    if(NEEDS_SHIP.indexOf(it)>=0){
+      var sn=$('shipName').value.trim();
+      if(!sn) throw new Error('실물 탁상달력 받으실 분의 수령인 성함을 넣어 주세요.');
+      var sp=$('shipPhone').value.trim();
+      if(!sp) throw new Error('배송 연락처(휴대폰)를 넣어 주세요.');
+      var sz=$('shipZip').value.trim();
+      if(!sz) throw new Error('배송지 우편번호를 넣어 주세요.');
+      var sa=$('shipAddr').value.trim();
+      if(!sa) throw new Error('배송지 주소를 넣어 주세요.');
+      d.ship={name:sn,phone:sp,zip:sz,addr:sa,addr2:$('shipAddr2').value.trim(),memo:$('shipMemo').value.trim()};
+    }
+    d.agreePrivacy=!!$('agree').checked;
+    d.agreeRefund=!!$('agreeRefund').checked;
     return d;
   }
 
@@ -687,7 +763,17 @@ footer a{color:var(--ink-2)}
     out.push('');
     out.push('연락처: '+d.phone);
     out.push('이메일: '+d.email);
+    if(d.ship){
+      out.push('');
+      out.push('[배송지]');
+      out.push('수령인: '+d.ship.name+' / '+d.ship.phone);
+      out.push('주소: ('+d.ship.zip+') '+d.ship.addr+(d.ship.addr2?' '+d.ship.addr2:''));
+      if(d.ship.memo) out.push('배송 메모: '+d.ship.memo);
+    }
     if(d.memo) out.push('요청사항: '+d.memo);
+    out.push('');
+    out.push('개인정보 수집·이용 동의: '+(d.agreePrivacy?'예':'아니오'));
+    out.push('맞춤제작 취소·환불 안내 확인: '+(d.agreeRefund?'예':'아니오'));
     out.push('');
     if(d.consult){
       out.push('결제: 원화 제작은 크기·화풍 상담 후 별도 안내 · 확정 금액 안내 후 입금 (카카오톡 1:1 문의 https://pf.kakao.com/_iLXDX/chat)');
@@ -721,7 +807,13 @@ footer a{color:var(--ink-2)}
     if(d.babyGender||d.babyDue) rows.push(['아기',(d.babyGender||'미입력')+' · 예정일 '+(d.babyDue||'미입력')]);
     rows.push(['연락처',d.phone]);
     rows.push(['이메일',d.email]);
+    if(d.ship){
+      rows.push(['배송지',d.ship.name+' · '+d.ship.phone]);
+      rows.push(['주소','('+d.ship.zip+') '+d.ship.addr+(d.ship.addr2?' '+d.ship.addr2:'')]);
+      if(d.ship.memo) rows.push(['배송 메모',d.ship.memo]);
+    }
     if(d.memo) rows.push(['요청사항',d.memo]);
+    rows.push(['동의',(d.agreePrivacy?'개인정보 수집·이용':'개인정보 미동의')+' · '+(d.agreeRefund?'맞춤제작 취소·환불 안내 확인':'환불 안내 미확인')]);
     var html='';
     rows.forEach(function(r){
       html+='<div class="r"><span class="k">'+r[0]+'</span><span class="v">'+String(r[1]).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'</span></div>';
