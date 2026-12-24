@@ -1,0 +1,328 @@
+/* ==========================================================================
+   FIM 개운연구소 · 218 통합 용어사전 팝업 (한글 · 漢字 · English · 1줄 쉬운 뜻)
+   - 본문은 깔끔한 한국어 그대로, 어려운 용어에만 얇은 점선 밑줄
+   - 모바일(≤640px): 바텀시트 / 데스크톱: 클릭한 용어 근처 팝오버
+   - 브랜드 톤: 딥그린(#143528) · 골드(#a9885a) · 크림(#faf8f5)
+   ========================================================================== */
+
+.gl-term{
+  /* 페이지의 강제 타이포 규칙(예: 대문 모바일 body *{font-size:16px !important})보다 우선해
+     원래 자리 글자 크기·굵기·줄높이를 그대로 물려받는다 */
+  font: inherit !important;
+  color: inherit;
+  letter-spacing: inherit !important;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: inline;
+  cursor: help;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(169, 136, 90, .92);
+  text-decoration-thickness: 1.2px;
+  text-underline-offset: .22em;
+  text-decoration-skip-ink: auto;
+  -webkit-text-decoration-skip-ink: auto;
+  border-radius: 3px;
+  -webkit-tap-highlight-color: rgba(169, 136, 90, .16);
+  word-break: keep-all;
+  transition: background-color .15s ease, text-decoration-color .15s ease;
+}
+.gl-term:hover,
+.gl-term:focus-visible,
+.gl-term[aria-expanded="true"]{
+  background-color: rgba(169, 136, 90, .17);
+  text-decoration-color: #7a5f36;
+  outline: none;
+}
+.gl-term:focus-visible{
+  box-shadow: 0 0 0 2px rgba(169, 136, 90, .55);
+}
+
+/* ── 배경 ─────────────────────────────────────────────────────────────── */
+.gl-backdrop{
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(12, 22, 18, .42);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s ease, visibility 0s linear .2s;
+}
+.gl-backdrop.gl-open{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .18s ease, visibility 0s;
+}
+
+/* ── 팝업 본체 ─────────────────────────────────────────────────────────── */
+.gl-pop,
+.gl-pop *{ box-sizing: border-box; }
+
+.gl-pop{
+  --gl-deep: #143528;
+  --gl-deep-2: #1f4a3a;
+  --gl-gold: #a9885a;
+  --gl-gold-2: #c9ac7f;
+  --gl-gold-soft: #f0e6d5;
+  --gl-cream: #faf8f5;
+  --gl-paper: #fdfaf4;
+  --gl-ink: #181a1f;
+  --gl-ink-2: #33363d;
+  --gl-muted: #6d675f;
+  --gl-line: rgba(24, 26, 31, .12);
+  position: fixed;
+  z-index: 2147483001;
+  width: min(360px, calc(100vw - 24px));
+  margin: 0;
+  padding: 20px 20px 16px;
+  background: var(--gl-paper);
+  color: var(--gl-ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 15px !important;
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -.011em;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  border: 1px solid rgba(169, 136, 90, .38);
+  border-radius: 18px;
+  box-shadow: 0 28px 64px -26px rgba(8, 24, 18, .55), 0 2px 10px rgba(8, 24, 18, .08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px) scale(.985);
+  transform-origin: 50% 100%;
+  transition: opacity .16s ease, transform .2s ease, visibility 0s linear .2s;
+}
+.gl-pop.gl-open{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity .16s ease, transform .2s ease, visibility 0s;
+}
+.gl-pop:focus{ outline: none; }
+
+.gl-pop::before{
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: -1px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--gl-deep) 0%, var(--gl-deep-2) 38%, var(--gl-gold) 100%);
+  opacity: .95;
+}
+
+.gl-grip{ display: none; }
+
+.gl-x{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gl-muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 22px !important;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gl-x:hover,
+.gl-x:focus-visible{ background: rgba(24, 26, 31, .06); color: var(--gl-ink); outline: none; }
+
+.gl-head{ padding-right: 34px; }
+
+.gl-title-row{
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.gl-ko{
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "AppleMyeongjo", Georgia, serif;
+  font-size: 23px !important;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--gl-deep);
+}
+
+.gl-hanja{
+  font-family: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "AppleMyeongjo", "Songti SC", serif;
+  font-size: 16px !important;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--gl-gold);
+  letter-spacing: .02em;
+}
+
+.gl-sub{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 6px;
+}
+
+.gl-en{
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--gl-muted);
+  letter-spacing: .01em;
+  line-height: 1.35;
+}
+
+.gl-cat{
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gl-deep);
+  color: var(--gl-gold-soft);
+  font-size: 11px !important;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+.gl-body{
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--gl-line);
+}
+
+.gl-brief{
+  margin: 0;
+  font-size: 15.5px !important;
+  line-height: 1.62;
+  color: var(--gl-ink-2);
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gl-aka{
+  margin: 8px 0 0;
+  font-size: 12px !important;
+  color: var(--gl-muted);
+  line-height: 1.5;
+}
+.gl-aka b{ font-weight: 700; color: var(--gl-ink-2); }
+
+.gl-foot{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.gl-more{
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 2px;
+  color: #7a5f36;
+  font-size: 13.5px !important;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -.005em;
+}
+.gl-more:hover,
+.gl-more:focus-visible{ color: var(--gl-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+.gl-close{
+  flex: none;
+  min-height: 40px;
+  padding: 0 18px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gl-deep);
+  color: #f6efe2;
+  font: inherit;
+  font-size: 13.5px !important;
+  font-weight: 700;
+  letter-spacing: .01em;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gl-close:hover,
+.gl-close:focus-visible{ background: var(--gl-deep-2); outline: none; }
+.gl-close:focus-visible{ box-shadow: 0 0 0 2px rgba(169, 136, 90, .65); }
+
+/* ── 모바일: 바텀시트 (≤640px) ──────────────────────────────────────────── */
+@media (max-width: 640px){
+  .gl-pop{
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: 76vh;
+    max-height: 76dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-top: 2px solid var(--gl-gold);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -22px 50px -22px rgba(8, 24, 18, .5);
+    transform: translateY(18px);
+  }
+  .gl-pop.gl-open{ transform: translateY(0); }
+  .gl-pop::before{ display: none; }
+  .gl-grip{
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 2px auto 8px;
+    border-radius: 999px;
+    background: rgba(24, 26, 31, .16);
+  }
+  .gl-x{ top: 6px; right: 6px; width: 40px; height: 40px; }
+  .gl-ko{ font-size: 22px !important; }
+  .gl-brief{ font-size: 15px !important; }
+  .gl-close{ min-height: 44px; padding: 0 20px; }
+  .gl-more{ min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gl-backdrop, .gl-pop, .gl-term{ transition: none !important; }
+}
+
+/* 다크 섹션(.lock 등) 위에서도 보이도록 밑줄 대비 보강 */
+.lock .gl-term,
+[data-theme="dark"] .gl-term{
+  text-decoration-color: rgba(201, 172, 127, .95);
+}

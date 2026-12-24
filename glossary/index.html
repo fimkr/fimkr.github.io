@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>FIM 용어사전 · 218개 명리·개운 용어 (한글·漢字·English) | FIM</title>
+<meta name="description" content="FIM 개운연구소의 명리·개운 용어사전 218개. 원국·용신·조후·지장간·자원오행처럼 어려운 용어를 한글·漢字·English·1줄 쉬운 뜻으로 검색해 봅니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fim.kr/glossary/">
+<meta name="theme-color" content="#faf8f5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIM">
+<meta property="og:title" content="FIM 용어사전 · 218개 명리·개운 용어">
+<meta property="og:description" content="어려운 사주·명리 용어를 한글·漢字·English·1줄 쉬운 뜻으로 찾아보는 FIM 통합 용어사전 218.">
+<meta property="og:url" content="https://fim.kr/glossary/">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{
+  --ivory:#faf8f5;--paper:#fff;--ink:#181a1f;--ink-2:#33363d;--muted:#6d675f;
+  --line:rgba(24,26,31,.11);--line-soft:rgba(24,26,31,.06);
+  --gold:#a9885a;--gold-2:#c9ac7f;--gold-soft:#f0e6d5;--sage:#7c8f7a;--sage-soft:#edf1ea;
+  --deep:#143528;--deep-2:#1f4a3a;
+  --radius:20px;
+  --shadow-1:0 1px 2px rgba(24,26,31,.04),0 8px 24px -18px rgba(24,26,31,.35);
+  --shadow-2:0 2px 4px rgba(24,26,31,.05),0 24px 48px -28px rgba(24,26,31,.45);
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyeongjo",serif;
+  --wrap:920px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);background-image:radial-gradient(900px 520px at 82% -10%, rgba(201,172,127,.16), transparent 62%),radial-gradient(760px 480px at 8% 4%, rgba(124,143,122,.10), transparent 60%);background-repeat:no-repeat;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.66;letter-spacing:-.011em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);background:rgba(250,248,245,.9);border-bottom:1px solid var(--line-soft)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:12px}
+.home{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:6px 2px;min-height:40px}
+.home:hover{color:var(--gold)}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--gold);text-decoration:none;white-space:nowrap;text-align:right}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+
+/* hero */
+.hero{padding:32px 0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin:0}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.3;margin:10px 0 8px;letter-spacing:-.03em;font-weight:700}
+.hero p{margin:0;color:var(--ink-2);font-size:15.5px}
+.hero .pill{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 12px;border-radius:999px;background:var(--sage-soft);color:#3f5a44;font-size:13px;font-weight:800;border:1px solid rgba(124,143,122,.28)}
+
+/* tools */
+.tools{margin:16px 0 4px}
+.search-row{position:relative;display:flex;align-items:center;gap:8px}
+.search-box{position:relative;flex:1 1 auto;min-width:0}
+.search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+#q{width:100%;height:52px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);padding:0 46px 0 42px;font:inherit;font-size:16px;letter-spacing:-.01em;box-shadow:var(--shadow-1);-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#9a948b}
+#q:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,136,90,.18),var(--shadow-1)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.qclear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.qclear.on{display:inline-flex}
+.qclear:hover,.qclear:focus-visible{background:rgba(24,26,31,.06);color:var(--ink);outline:none}
+
+.filter-block{margin-top:12px}
+.filter-label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:0 0 6px 2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;line-height:1.3;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:36px;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.chip:hover{border-color:var(--gold-2)}
+.chip:focus-visible{outline:2px solid rgba(169,136,90,.5);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#f6efe2}
+.chip .n{font-weight:700;opacity:.6;margin-left:4px;font-size:11.5px}
+.chip.init{min-width:40px;padding:7px 9px;text-align:center}
+
+.status-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 6px;font-size:12.5px;color:var(--muted);font-weight:600}
+.status-line b{color:var(--ink-2);font-weight:800}
+
+/* list */
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 8px}
+.card{background:var(--paper);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow-1);padding:15px 16px 14px;scroll-margin-top:70px;min-width:0}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%{box-shadow:0 0 0 3px rgba(169,136,90,.55),var(--shadow-1)}100%{box-shadow:var(--shadow-1)}}
+.card[hidden]{display:none}
+.c-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px}
+.c-ko{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.32;letter-spacing:-.02em;color:var(--deep);margin:0}
+.c-hanja{font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--gold);letter-spacing:.02em}
+.c-cat{margin-left:auto;display:inline-block;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:#7a5f36;font-size:11px;font-weight:800;line-height:1.5;white-space:nowrap}
+.c-en{margin-top:3px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;line-height:1.4}
+.c-desc{margin:9px 0 0;padding-top:9px;border-top:1px solid var(--line-soft);font-size:14px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+.c-desc mark{background:rgba(201,172,127,.42);color:inherit;border-radius:3px;padding:0 1px}
+.c-aka{margin:7px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.c-aka b{color:var(--ink-2);font-weight:700}
+
+.empty{display:none;text-align:center;padding:34px 10px 22px;color:var(--muted);font-size:14px}
+.empty.on{display:block}
+.empty b{display:block;color:var(--ink-2);font-size:15px;margin-bottom:4px}
+.empty button{margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+
+/* footer */
+footer{margin-top:28px;padding:22px 0 34px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:12px;line-height:1.7}
+footer b{color:var(--ink-2);font-size:12.5px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 16px;margin:8px 0 10px}
+footer .links a{text-decoration:none;font-weight:700;color:var(--ink-2);font-size:12.5px}
+footer .links a:hover{color:var(--gold)}
+
+@media (max-width:680px){
+  .wrap{padding:0 16px}
+  .hero{padding:24px 0 2px}
+  .hero h1{font-size:27px}
+  .list{grid-template-columns:1fr;gap:8px}
+  .c-ko{font-size:18px}
+  .c-desc{font-size:13.6px}
+  .chip{font-size:12.5px;padding:7px 10px;min-height:38px}
+  .chips{gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card.flash{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="home" href="/">← fim.kr 홈으로</a>
+  <a class="brand" href="/">FIM<small>FORTUNE IMPROVEMENT METHOD</small></a>
+</div></div>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">FIM GLOSSARY</p>
+    <h1>명리·개운 용어사전</h1>
+    <p>본문에서 밑줄 친 어려운 용어를 누르면 그 자리에서 뜻이 열립니다. 여기서는 218개 용어를 한글 · 漢字 · English · 1줄 쉬운 뜻으로 찾아볼 수 있습니다.</p>
+    <div class="pill" id="totalPill">218개 용어 · 한글 · 漢字 · English</div>
+  </header>
+
+  <section class="tools" aria-label="용어 검색과 분류 필터">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="용어 · 漢字 · English 검색 (예: 용신)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="용어 검색">
+        <button type="button" class="qclear" id="qclear" aria-label="검색어 지우기">×</button>
+      </div>
+    </div>
+    <div class="filter-block">
+      <span class="filter-label">분류</span>
+      <div class="chips" id="catChips" role="group" aria-label="분류 필터"></div>
+    </div>
+    <div class="filter-block">
+      <span class="filter-label">초성</span>
+      <div class="chips" id="initChips" role="group" aria-label="초성 필터"></div>
+    </div>
+    <div class="status-line"><span id="status" aria-live="polite">용어를 불러오는 중…</span><span>한 번 더 누르면 필터가 풀립니다</span></div>
+  </section>
+
+  <section id="list" class="list" aria-label="용어 목록"></section>
+
+  <div class="empty" id="empty">
+    <b>찾는 용어가 없습니다.</b>
+    다른 낱말로 검색하거나, 분류·초성 필터를 ‘전체’로 돌려 보세요.
+    <br><button type="button" id="resetAll">검색·필터 모두 초기화</button>
+  </div>
+</main>
+
+<footer class="wrap">
+  <b>휨 (FIM · Fortune Improvement Method)</b><br>
+  대표 김만 · 사업자등록번호 412-27-02120<br>
+  FIM 개운연구소 · 특허출원(심사중) 제10-2026-0267727호<br>
+  경기도 고양시 덕양구 은빛로29번길 47-7, 비02호(화정동)<br>
+  문의 imdkimmann@gmail.com
+  <div class="links">
+    <a href="/">← 홈으로 (fim.kr)</a>
+    <a href="/saju/">사주 무료 진단</a>
+    <a href="/naming/">이름·개명 진단</a>
+    <a href="/match/">궁합</a>
+    <a href="/pick/">택일</a>
+    <a href="/time/">태어난 시간 찾기</a>
+  </div>
+  © 2026 FIM. All rights reserved.
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var DATA_URL = '/assets/glossary/glossary-data.json';
+  var CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  var INIT_ORDER = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','#'];
+
+  var $q = document.getElementById('q');
+  var $qclear = document.getElementById('qclear');
+  var $catChips = document.getElementById('catChips');
+  var $initChips = document.getElementById('initChips');
+  var $list = document.getElementById('list');
+  var $status = document.getElementById('status');
+  var $empty = document.getElementById('empty');
+  var $totalPill = document.getElementById('totalPill');
+
+  var TERMS = [];
+  var CARDS = [];
+  var state = { q: '', cat: '전체', init: '전체' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function initialOf(s) {
+    var c = (s || '').charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) return CHO[Math.floor((c - 0xAC00) / 588)];
+    return '#';
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  function highlight(text, q) {
+    var safe = esc(text);
+    if (!q) return safe;
+    var tokens = q.split(/\s+/).filter(function (t) { return t.length >= 1; }).sort(function (a, b) { return b.length - a.length; });
+    if (!tokens.length) return safe;
+    var re = new RegExp('(' + tokens.map(function (t) { return escRe(esc(t)); }).join('|') + ')', 'gi');
+    return safe.replace(re, '<mark>$1</mark>');
+  }
+
+  function renderChips() {
+    var catCount = {};
+    var initCount = {};
+    TERMS.forEach(function (t) {
+      catCount[t.cat] = (catCount[t.cat] || 0) + 1;
+      var i = initialOf(t.ko);
+      initCount[i] = (initCount[i] || 0) + 1;
+    });
+    var cats = ['전체'].concat(window.__GL_CATS || []);
+    $catChips.innerHTML = '';
+    cats.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('data-cat', c);
+      b.setAttribute('aria-pressed', c === state.cat ? 'true' : 'false');
+      var n = c === '전체' ? TERMS.length : (catCount[c] || 0);
+      b.innerHTML = esc(c) + '<span class="n">' + n + '</span>';
+      $catChips.appendChild(b);
+    });
+    $initChips.innerHTML = '';
+    var inits = ['전체'].concat(INIT_ORDER.filter(function (i) { return initCount[i]; }));
+    inits.forEach(function (i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip init'; b.setAttribute('data-init', i);
+      b.setAttribute('aria-pressed', i === state.init ? 'true' : 'false');
+      b.setAttribute('aria-label', i === '전체' ? '초성 전체' : (i === '#' ? '숫자로 시작' : '초성 ' + i));
+      b.textContent = i === '#' ? '숫자' : i;
+      $initChips.appendChild(b);
+    });
+  }
+
+  function renderList() {
+    $list.innerHTML = '';
+    CARDS = [];
+    var frag = document.createDocumentFragment();
+    TERMS.forEach(function (t, idx) {
+      var akaText = (t.aka && t.aka.length) ? '<p class="c-aka"><b>다른 이름</b> · ' + esc(t.aka.join(' · ')) + '</p>' : '';
+      var art = document.createElement('article');
+      art.className = 'card';
+      art.id = 't-' + idx;
+      art.setAttribute('data-cat', t.cat);
+      art.setAttribute('data-init', initialOf(t.ko));
+      art.innerHTML =
+        '<div class="c-head">' +
+          '<h2 class="c-ko">' + esc(t.ko) + '</h2>' +
+          (t.hanja ? '<span class="c-hanja">' + esc(t.hanja) + '</span>' : '') +
+          '<span class="c-cat">' + esc(t.cat) + '</span>' +
+        '</div>' +
+        (t.en ? '<div class="c-en">' + esc(t.en) + '</div>' : '') +
+        '<p class="c-desc">' + esc(t.desc) + '</p>' + akaText;
+      art.__hay = norm([t.ko, t.hanja, t.en, t.cat, t.desc, (t.aka || []).join(' ')].join(' '));
+      art.__term = t;
+      frag.appendChild(art);
+      CARDS.push(art);
+    });
+    $list.appendChild(frag);
+  }
+
+  function apply() {
+    var q = norm(state.q);
+    var tokens = q ? q.split(' ').filter(Boolean) : [];
+    var shown = 0;
+    CARDS.forEach(function (art) {
+      var ok = true;
+      if (state.cat !== '전체' && art.getAttribute('data-cat') !== state.cat) ok = false;
+      if (ok && state.init !== '전체' && art.getAttribute('data-init') !== state.init) ok = false;
+      if (ok && tokens.length) {
+        for (var i = 0; i < tokens.length; i++) {
+          if (art.__hay.indexOf(tokens[i]) === -1) { ok = false; break; }
+        }
+      }
+      art.hidden = !ok;
+      if (ok) shown++;
+    });
+    // 검색어가 있으면 일치 부분을 강조
+    CARDS.forEach(function (art) {
+      if (art.hidden) return;
+      var d = art.querySelector('.c-desc');
+      if (d && tokens.length) d.innerHTML = highlight(art.__term.desc, q);
+      else if (d) d.textContent = art.__term.desc;
+      var k = art.querySelector('.c-ko');
+      if (k) k.innerHTML = tokens.length ? highlight(art.__term.ko, q) : esc(art.__term.ko);
+      var h = art.querySelector('.c-hanja');
+      if (h) h.innerHTML = tokens.length ? highlight(art.__term.hanja, q) : esc(art.__term.hanja);
+    });
+    $empty.classList.toggle('on', shown === 0 && TERMS.length > 0);
+    $qclear.classList.toggle('on', !!state.q);
+    var parts = [];
+    if (q) parts.push('검색어 “' + state.q.trim() + '”');
+    if (state.cat !== '전체') parts.push(state.cat);
+    if (state.init !== '전체') parts.push('초성 ' + (state.init === '#' ? '숫자' : state.init));
+    $status.innerHTML = (parts.length ? parts.join(' · ') + ' — ' : '') + '총 <b>' + TERMS.length + '</b>개 중 <b>' + shown + '</b>개';
+    syncUrl();
+  }
+
+  var urlTimer = null;
+  function syncUrl() {
+    if (!window.history || !history.replaceState) return;
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(function () {
+      try {
+        var p = new URLSearchParams();
+        if (state.q.trim()) p.set('q', state.q.trim());
+        if (state.cat !== '전체') p.set('cat', state.cat);
+        if (state.init !== '전체') p.set('init', state.init);
+        var qs = p.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      } catch (_) {}
+    }, 250);
+  }
+
+  function flashCard(art) {
+    if (!art) return;
+    art.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    art.classList.remove('flash');
+    void art.offsetWidth;
+    art.classList.add('flash');
+  }
+
+  function findCardByName(name) {
+    var n = norm(name);
+    for (var i = 0; i < CARDS.length; i++) {
+      var t = CARDS[i].__term;
+      if (norm(t.ko) === n) return CARDS[i];
+      if (t.aka && t.aka.some(function (a) { return norm(a) === n; })) return CARDS[i];
+    }
+    return null;
+  }
+
+  $catChips.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    var c = b.getAttribute('data-cat');
+    state.cat = (state.cat === c) ? '전체' : c;
+    Array.prototype.forEach.call($catChips.querySelectorAll('.chip'), function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-cat') === state.cat ? 'true' : 'false');
+    });
+    apply();
+  });
+  $initChips.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    var c = b.getAttribute('data-init');
+    state.init = (state.init === c) ? '전체' : c;
+    Array.prototype.forEach.call($initChips.querySelectorAll('.chip'), function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-init') === state.init ? 'true' : 'false');
+    });
+    apply();
+  });
+  $q.addEventListener('input', function () { state.q = $q.value || ''; apply(); });
+  $q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { $q.value = ''; state.q = ''; apply(); }
+    if (e.key === 'Enter') {
+      var first = CARDS.filter(function (a) { return !a.hidden; })[0];
+      if (first) { e.preventDefault(); flashCard(first); }
+    }
+  });
+  $qclear.addEventListener('click', function () { $q.value = ''; state.q = ''; apply(); $q.focus(); });
+  document.getElementById('resetAll').addEventListener('click', function () {
+    $q.value = ''; state.q = ''; state.cat = '전체'; state.init = '전체';
+    renderChips(); apply();
+  });
+
+  function readParams() {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('q')) state.q = p.get('q');
+      if (p.get('cat')) state.cat = p.get('cat');
+      if (p.get('init')) state.init = p.get('init');
+    } catch (_) {}
+    if (location.hash) {
+      var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if (h && h.indexOf('t-') !== 0) { state.q = h; }
+    }
+    $q.value = state.q;
+  }
+
+  function boot(data) {
+    TERMS = (data && data.terms) || [];
+    window.__GL_CATS = (data && data.categories) || [];
+    $totalPill.textContent = TERMS.length + '개 용어 · 한글 · 漢字 · English';
+    readParams();
+    renderChips();
+    renderList();
+    apply();
+    if (location.hash && location.hash.indexOf('#t-') === 0) {
+      var art = document.getElementById(location.hash.slice(1));
+      if (art) setTimeout(function () { flashCard(art); }, 80);
+    } else if (state.q) {
+      var hit = findCardByName(state.q);
+      if (hit && !hit.hidden) setTimeout(function () { flashCard(hit); }, 80);
+    }
+    window.FIMGlossaryPage = {
+      count: TERMS.length,
+      shown: function () { return CARDS.filter(function (a) { return !a.hidden; }).length; },
+      setQuery: function (v) { $q.value = v; state.q = v; apply(); }
+    };
+  }
+
+  fetch(DATA_URL, { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(boot)
+    .catch(function (err) {
+      $status.textContent = '용어사전을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
+      if (window.console && console.warn) console.warn('[FIM glossary] 데이터 로드 실패', err);
+    });
+})();
+</script>
+</body>
+</html>
