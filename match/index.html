@@ -11,7 +11,7 @@
   --ivory:#faf8f5;--paper:#fff;--ink:#181a1f;--ink-2:#33363d;--muted:#6d675f;
   --line:rgba(24,26,31,.11);--line-soft:rgba(24,26,31,.06);
   --gold:#a9885a;--gold-2:#c9ac7f;--gold-soft:#f0e6d5;--sage:#7c8f7a;--sage-soft:#edf1ea;
-  --wood:#5d8a6b;--fire:#b4553f;--earth:#b08a52;--metal:#8b8d94;--water:#4c6b8a;
+  --wood:#2f6b45;--fire:#a8422d;--earth:#7a5a22;--metal:#5c5f66;--water:#44648a;
   --radius:20px;
   --shadow-1:0 1px 2px rgba(24,26,31,.04),0 8px 24px -18px rgba(24,26,31,.35);
   --shadow-2:0 2px 4px rgba(24,26,31,.05),0 24px 48px -28px rgba(24,26,31,.45);
@@ -292,7 +292,7 @@ footer .links a:hover{color:var(--gold)}
 
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">FIM MATCH · 무료 진단</div>
+    <div class="eyebrow">궁합 · 무료 진단</div>
     <h1>두 사람,<br>밖에서 보면 어떤 결인지.</h1>
     <p>두 사람의 원국 4주를 나란히 놓고, 천간과 년지·월지의 관계로 겉궁합 1차 점수를 계산합니다. 결제 없이 먼저 확인해 보세요. 두 원국 대조는 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>·<span class="cite">『궁통보감(窮通寶鑑)』</span> 기준 교차 계산이며, 만세력 절입 시각은 <span class="cite">한국천문연구원(KASI)</span> 기준입니다.</p>
     <div class="free-pill">무료 · 겉궁합 1차 점수</div>
@@ -304,7 +304,7 @@ footer .links a:hover{color:var(--gold)}
     <form id="fimForm" novalidate>
       <div class="person" id="pA">
         <div class="ptitle"><span class="badge-a">A</span> 첫 번째 사람</div>
-        <div class="field"><label for="nameA">이름 <span style="font-weight:600;color:var(--muted)">(선택)</span></label><input id="nameA" type="text" maxlength="20" placeholder="예: 김만"></div>
+        <div class="field"><label for="nameA">이름 <span style="font-weight:600;color:var(--muted)">(선택)</span></label><input id="nameA" type="text" maxlength="20" placeholder="예: 홍길동"></div>
         <div class="field"><label for="dobA">생년월일</label><input id="dobA" type="date" min="1912-01-01" max="2050-12-31" required></div>
         <div class="field"><label for="timeA">태어난 시간</label><div class="row two"><input id="timeA" type="time" step="60"><label class="check"><input type="checkbox" id="unkA"> 시간 모름</label></div></div>
       </div>
@@ -342,34 +342,35 @@ footer .links a:hover{color:var(--gold)}
     </section>
 
     <section class="lock" aria-labelledby="lock1">
-      <div class="k">FIM MATCH · 정식 궁합</div>
+      <div class="k">궁합 · 정식 궁합</div>
       <h3 id="lock1">가까운 자리의 결은 여기서부터입니다</h3>
       <p>여기까지가 두 사람의 겉결입니다. 정식 궁합은 두 사람이 가까운 자리에서 어떻게 맞는지, 앞으로 10년이 어떻게 흐르는지까지 봅니다.</p>
       <ul class="teaser-list">
         <li>속궁합(일지·시지·조후·표현 에너지) 점수와 근거</li>
         <li>두 사람 10년 흐름 그래프, 주의할 대운·세운</li>
         <li>용신·기신 보완으로 본 서로에게 필요한 기운</li>
-        <li>부부 침실 개운그림 처방</li>
+        <li>부부 침실 사주 개운그림 처방</li>
         <li>두 원국 대조 근거 표와 고객용 PDF</li>
       </ul>
       <div class="price">
-        <span class="p"><span class="was">44,000원</span><b data-p="match">34,000원</b><small>정식 궁합 · 정가 44,000원</small></span>
+        <span class="p"><span class="was">48,600원</span><b data-p="match">34,000원</b><small>정식 궁합 · 정가 48,600원</small></span>
+        <span class="opt">사주 개운그림 3종 추가 <span class="was">28,400원</span> <b>+19,900원</b> · 액자 별도</span>
         <span class="deal-line">오픈 특가 · 2027.01.31까지 (정가는 특가보다 30% 높은 금액)</span>
       </div>
       <div class="cta">
         <a class="primary" href="/order/?item=match">정식 궁합 신청하기</a>
         <a class="secondary" href="https://fim.kr/#pricing">가격·포함 내용 보기</a>
       </div>
-      <p class="fine">무료 겉궁합은 천간과 년지·월지 관계만 계산한 1차 점수입니다. 정식 궁합의 겉궁합에는 두 사람의 용신·기신 보완이 더해져 몇 점 차이가 날 수 있습니다.</p>
+      <p class="fine">무료 겉궁합은 천간과 년지·월지 관계만 계산한 1차 점수입니다. 정식 궁합의 겉궁합에는 두 사람의 용신·기신 보완이 더해져 몇 점 차이가 날 수 있습니다.<br>※ <b>사주 개운그림 3종 추가</b>(19,900원 · 정가 28,400원 · 액자 별도)는 <b>사주 풀이·궁합·시간 세트·이름 짓기(개명·작명)·아호 짓기·출산 좋은 날 고르기·출산 날 + 아기 이름 세트</b> 7가지 상품을 신청하실 때 신청서에서 함께 고를 수 있습니다. 부부 세트·새출발 세트는 사주 개운그림 3종이 이미 포함되어 있고, 일반 좋은 날 고르기에는 추가하실 수 없습니다.</p>
     </section>
   </div>
 
   <section class="sample-sec" id="sample" aria-labelledby="sampleTitle">
     <div class="sec-head">
-      <div class="eyebrow">FIM MATCH · 정식 궁합 리포트 미리보기</div>
+      <div class="eyebrow">궁합 · 정식 궁합 리포트 미리보기</div>
       <h2 id="sampleTitle">정식 궁합 리포트, 이렇게 옵니다.</h2>
-      <p>위 무료 겉궁합은 밖에서 보이는 1차 점수까지입니다. 정식 궁합(FIM Match)은 두 사람이 가까운 자리에서 어떻게 맞는지, 앞으로 10년이 어떻게 흐르는지까지 봅니다. 아래는 정식 리포트의 실제 형식을 가상 커플 <b>서연 × 도현</b>으로 보여 드리는 샘플입니다.</p>
-      <p class="sample-warn">※ 가상 샘플 — 실제 인물이 아닌 예시 커플 <b>서연 × 도현</b>(가상 명식)을 FIM Match v1.6으로 실제 계산한 유료 리포트의 일부입니다. 신청하시면 두 분의 생년월일시로 같은 형식의 리포트를 받게 됩니다.</p>
+      <p>위 무료 겉궁합은 밖에서 보이는 1차 점수까지입니다. 정식 궁합은 두 사람이 가까운 자리에서 어떻게 맞는지, 앞으로 10년이 어떻게 흐르는지까지 봅니다. 아래는 정식 리포트의 실제 형식을 가상 커플 <b>서연 × 도현</b>으로 보여 드리는 샘플입니다.</p>
+      <p class="sample-warn">※ 가상 샘플 — 실제 인물이 아닌 예시 커플 <b>서연 × 도현</b>(가상 명식)을 FIM 궁합 계산 엔진으로 실제 계산한 유료 리포트의 일부입니다. 신청하시면 두 분의 생년월일시로 같은 형식의 리포트를 받게 됩니다.</p>
     </div>
 
     <div class="card graph-card">
@@ -452,7 +453,7 @@ footer .links a:hover{color:var(--gold)}
         <li><b>3. 일지 교차 공망·해공 <small>日支 交叉 空亡 · 解空</small></b><span>일지(배우자 자리)가 상대의 공망(空亡, 기운이 비어 거리감이 생기는 자리)에 드는지, 두 사람 지지의 합(合, 부드럽게 붙는 관계)·충(衝, 정면으로 부딪히는 관계)·형(刑, 서로 견제하는 관계)으로 그 빈자리가 풀리는지(해공 解空)를 <span class="cite">『자평진전(子平眞詮)』</span>·<span class="cite">『적천수(滴天髓)』</span>·<span class="cite">『궁통보감(窮通寶鑑)』</span> 기준으로 교차 계산해 나눠 정리</span></li>
         <li><b>4. 원진·귀문 주의 <small>怨嗔 · 鬼門</small></b><span>지지가 서로 서운하게 부딪히는 자리(원진 怨嗔), 같은 기둥끼리(년↔년·월↔월·일↔일·시↔시) 정면으로 부딪히는 직방살(直方殺), 생각이 꼬이기 쉬운 귀문(鬼門)을 짚고 피해 가는 법을 안내</span></li>
         <li><b>5. 10년 대세운 흐름표 <small>大運·歲運 · 해마다 겹치는 큰 흐름</small></b><span>해마다의 애정도·속궁합 점수, 피크의 해와 주의할 해, 대운·세운의 용신·기신·합충 가감 근거</span></li>
-        <li><b>6. 서로에게 채워 주는 기운 <small>用神 · 忌神</small></b><span>용신·기신 보완으로 본 서로에게 필요한 기운, 부부 침실 개운그림 처방, 두 원국 대조 근거 표, 고객용 PDF(4주·6주)</span></li>
+        <li><b>6. 서로에게 채워 주는 기운 <small>用神 · 忌神</small></b><span>용신·기신 보완으로 본 서로에게 필요한 기운, 부부 침실 사주 개운그림 처방, 두 원국 대조 근거 표, 고객용 PDF(4주·6주)</span></li>
       </ol>
       <div class="biz-note">
         <b>사업·동업 모드는 따로 채점합니다</b>
@@ -461,25 +462,26 @@ footer .links a:hover{color:var(--gold)}
     </div>
 
     <section class="lock" aria-labelledby="sampleCta">
-      <div class="k">FIM MATCH · 정식 궁합</div>
+      <div class="k">궁합 · 정식 궁합</div>
       <h3 id="sampleCta">우리 두 사람의 10년 흐름도 이렇게 계산합니다</h3>
       <p>신청서에 두 분의 생년월일시와 태어난 곳을 적어 주시면, 위 구성 그대로 계산한 고객용 PDF 리포트를 드립니다.</p>
       <div class="price">
-        <span class="p"><span class="was">44,000원</span><b data-p="match">34,000원</b><small>정식 궁합 · 정가 44,000원</small></span>
+        <span class="p"><span class="was">48,600원</span><b data-p="match">34,000원</b><small>정식 궁합 · 정가 48,600원</small></span>
+        <span class="opt">사주 개운그림 3종 추가 <span class="was">28,400원</span> <b>+19,900원</b> · 액자 별도</span>
         <span class="deal-line">오픈 특가 · 2027.01.31까지 (정가는 특가보다 30% 높은 금액)</span>
       </div>
       <div class="cta">
         <a class="primary" href="/order/?item=match">정식 궁합 신청하기</a>
         <a class="secondary" href="https://fim.kr/#pricing">가격·포함 내용 보기</a>
       </div>
-      <p class="fine">위 샘플은 가상의 예시 커플로 계산한 것입니다. 사주 풀이는 자기 이해와 생활 방향을 돕는 참고 자료이며, 질병·법률·재무 등 중요한 결정은 해당 분야 전문가와 상의하시기 바랍니다.</p>
+      <p class="fine">위 샘플은 가상의 예시 커플로 계산한 것입니다. 사주 풀이는 자기 이해와 생활 방향을 돕는 참고 자료이며, 질병·법률·재무 등 중요한 결정은 해당 분야 전문가와 상의하시기 바랍니다.<br>※ <b>사주 개운그림 3종 추가</b>(19,900원 · 정가 28,400원 · 액자 별도)는 <b>사주 풀이·궁합·시간 세트·이름 짓기(개명·작명)·아호 짓기·출산 좋은 날 고르기·출산 날 + 아기 이름 세트</b> 7가지 상품을 신청하실 때 신청서에서 함께 고를 수 있습니다. 부부 세트·새출발 세트는 사주 개운그림 3종이 이미 포함되어 있고, 일반 좋은 날 고르기에는 추가하실 수 없습니다.</p>
     </section>
   </section>
 
   <nav class="next" aria-label="이어서 보기">
-    <a href="/saju/">내 사주부터 보기 <span>FIM SAJU →</span></a>
-    <a href="/naming/">내 이름 진단 <span>FIM NAMING →</span></a>
-    <a href="/pick/">좋은 날 고르기 <span>FIM PICK →</span></a>
+    <a href="/saju/">내 사주부터 보기 <span>사주 풀이 →</span></a>
+    <a href="/naming/">내 이름 진단 <span>이름 짓기 →</span></a>
+    <a href="/pick/">좋은 날 고르기 <span>좋은 날 고르기 →</span></a>
   </nav>
 
   <footer>

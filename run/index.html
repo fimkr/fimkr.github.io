@@ -291,7 +291,7 @@ input[type=range]{accent-color:var(--lime)}
 </style>
 
 <style>
-/* ===== FIM RUN v1.6.1 =====
+/* ===== FIM RUN v1.6 =====
    · 다크 그린 + 네온 라임(v1.5 색감 복원) — 기능 UI는 라임 포인트, 골드는 시작 버튼·완주 카드·FIM CTA에만
    · LIVE SESSION: 현재 페이스만 크게, 거리·평균 페이스는 보조(고정폭 숫자)
    · 터치 영역 48px 이상 · 종료는 1.2초 길게 누르기
@@ -431,12 +431,12 @@ html.is-web .web-only-notice{display:block;margin-top:10px;padding:10px 12px;bor
 .fim-home:hover{opacity:1}
 main{padding-top:34px}
 
-/* ---------- v1.6.1 상단 히어로(사주는 방향을 보고, 러닝은 하루를 바꿉니다) ---------- */
+/* ---------- v1.6 상단 히어로(사주는 방향을 보고, 러닝은 하루를 바꿉니다) ---------- */
 .run-hero{margin:2px 0 0;padding:16px 17px 15px;border:1px solid #4A6030;border-radius:18px;background:linear-gradient(150deg,#24391F 0%,#111813 68%);min-width:0}
 .run-hero h1{margin:0;font:900 clamp(21px,5.6vw,27px)/1.32 "IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:-.035em;color:#EAF7C9;word-break:keep-all}
 .run-hero-sub{margin:9px 0 0;font-size:13px;line-height:1.6;font-weight:600;color:#C5D3B8;word-break:keep-all}
 
-/* ---------- FIM RUN v1.6.1 업데이트 내역 (골드 카드) ---------- */
+/* ---------- FIM RUN v1.6 업데이트 내역 (골드 카드) ---------- */
 .upd-card{border-color:#6B5A28;background:linear-gradient(150deg,#262112,#111A14 70%)}
 .upd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;min-width:0}
 .upd-head h2{font:900 11px Inter,"IBM Plex Sans KR",system-ui,sans-serif!important;letter-spacing:.14em!important;color:#e8b84b!important;margin:0!important}
@@ -459,7 +459,7 @@ main{padding-top:34px}
 <a class="fim-home" href="https://fim.kr/">← fim.kr</a>
 <main>
 <header class="app-head">
-  <div class="brand"><span class="brand-mark">F</span><div><strong>FIM RUN</strong><small>RUN YOUR RHYTHM · v1.6.1</small></div></div>
+  <div class="brand"><span class="brand-mark">F</span><div><strong>FIM RUN</strong><small>RUN YOUR RHYTHM</small></div></div>
   <span class="live-pill"><i></i> READY</span>
 </header>
 
@@ -471,14 +471,14 @@ main{padding-top:34px}
 </div>
 
 <div class="card upd-card" role="region" aria-labelledby="updTitle">
-<div class="upd-head"><h2 id="updTitle">업데이트 내역</h2><span class="upd-ver">v1.6.1</span></div>
+<div class="upd-head"><h2 id="updTitle">업데이트 내역</h2></div>
 <div class="upd-list" role="list">
  <div class="upd-item" role="listitem"><span class="upd-n" aria-hidden="true">1</span><b>다크 그린 · 네온 라임 색감 복원</b><span class="upd-t">FIM RUN 원래의 어두운 초록 배경과 선명한 라임 포인트 색감으로 되돌렸습니다. 현재 페이스만 크게 보여 주는 배치, 숫자 폭이 흔들리지 않는 고정폭 숫자, 48px 이상 큰 버튼, 1.2초 길게 눌러 종료, 원탭 시작, 1km 음성 코칭 기능은 그대로 유지합니다.</span></div>
  <div class="upd-item" role="listitem"><span class="upd-n" aria-hidden="true">2</span><b>상태 표시 · 문구를 한 곳에서 맞췄습니다</b><span class="upd-t">위쪽 GPS 상태와 아래쪽 안내 줄이 서로 어긋나지 않게 한 곳에서 함께 바꿉니다. 현재 페이스가 비어 있을 때는 —:—로 표시하고, 00:00 옆 숫자는 메트로놈 170 BPM처럼 구분해 적었습니다. ⚡ 원탭 바로 시작 버튼은 더 선명하게 보이도록 대비와 테두리를 높였습니다.</span></div>
  <div class="upd-item" role="listitem"><span class="upd-n" aria-hidden="true">3</span><b>완주 요약 카드 정리</b><span class="upd-t">0.00km로 시작하기 전에는 완주 요약 카드가 뜨지 않고, 실제로 달린 기록(0.05km 이상)이 있을 때만 보여 줍니다. 카드 아래 세 버튼의 긴 문구가 잘리지 않게 웹 화면과 같은 표현으로 다듬었습니다.</span></div>
  <div class="upd-item" role="listitem"><span class="upd-n" aria-hidden="true">4</span><b>읽기 쉽게 다듬은 문구 · 볼륨 라벨</b><span class="upd-t">업데이트 번호와 볼륨 이름이 두 번 읽히지 않게 정리했고, 1km 구간 코칭과 500m/1km 안내 간격이 어떻게 함께 동작하는지 한 줄로 설명했습니다. 어려운 개발 용어는 쉬운 말로 바꾸고, 이어폰 분리 자동 일시정지는 안드로이드 앱에서 일어나는 일이라고 밝혔습니다. 인터넷 라디오 방송국이 없을 때도 빈 목록 대신 안내 문구가 보입니다.</span></div>
 </div>
-<a class="upd-dl" href="https://fim.kr/run/FIM_RUN.apk" download>안드로이드 APK 다운로드 · v1.6.1 (약 1.00MB)</a>
+<a class="upd-dl" href="https://fim.kr/run/FIM_RUN.apk" download>안드로이드 APK 다운로드 (약 1.00MB)</a>
 </div>
 
 <section class="card">
@@ -508,7 +508,7 @@ main{padding-top:34px}
  <div class="rs-links">
   <a href="https://fim.kr/saju/">사주 무료 진단</a>
   <a href="https://fim.kr/match/">이성·동업 궁합</a>
-  <a href="https://fim.kr/pick/">택일 리포트 미리보기</a>
+  <a href="https://fim.kr/pick/">좋은 날 고르기 리포트 미리보기</a>
  </div>
  <div class="rs-quote" id="rsQuote"><p class="rs-quote-main">운은 기다리는 게 아니라, 달려서 여는 겁니다.</p><p class="rs-quote-sub">오늘도 한 걸음 여셨네요 — FIM_RUN</p></div>
 </div>
@@ -600,13 +600,13 @@ main{padding-top:34px}
 <section class="card fim-promo" aria-labelledby="fimPromoTitle">
 <div class="fim-promo-brand">FIM<span>FORTUNE IMPROVEMENT METHOD</span></div>
 <h2 id="fimPromoTitle">내 사주 · 이름 · 궁합 무료로 확인하기</h2>
-<p class="fim-promo-line">챗GPT 소설이 아닌 정량 명리 분석. 사주·이름·궁합은 결제 없이 무료로, 택일은 리포트 미리보기로 먼저 확인해 보세요.</p>
+<p class="fim-promo-line">챗GPT 소설이 아닌 정량 명리 분석. 사주·이름·궁합은 결제 없이 무료로, 좋은 날 고르기는 리포트 미리보기로 먼저 확인해 보세요.</p>
 <div class="fim-promo-links">
 <a class="fim-promo-main" href="https://fim.kr/">fim.kr 홈</a>
 <a href="https://fim.kr/saju/">사주 무료 진단</a>
 <a href="https://fim.kr/naming/">이름·개명 진단</a>
 <a href="https://fim.kr/match/">이성·동업 궁합</a>
-<a href="https://fim.kr/pick/">택일 리포트 미리보기</a>
+<a href="https://fim.kr/pick/">좋은 날 고르기 리포트 미리보기</a>
 </div>
 <p class="hint fim-promo-fine">노래·메트로놈·기록은 이 기기에서만 쓰는 무료 기능입니다.</p>
 </section>
@@ -644,7 +644,7 @@ let runStartedAt=null,runRecords=[],gpsFix=false,nextAnn=500,gpsN=0,anchor=null;
 let laps=[],nextLapM=1000,lastLapEl=0,goalHit=false;
 let ttsBusy=false,ttsAt=0,pendingPauseMsg='';
 const GPS_MAX_ACC=30;
-/* v1.6.1: GPS 상태는 이 한 곳(setGps)에서만 바꿔 상단 배지와 하단 진단줄이 어긋나지 않게 합니다. */
+/* v1.6: GPS 상태는 이 한 곳(setGps)에서만 바꿔 상단 배지와 하단 진단줄이 어긋나지 않게 합니다. */
 const GPS_BADGE={idle:'● GPS 대기 중',searching:'● GPS 수신 중',connected:'● GPS 연결됨',weak:'● GPS 정밀도 대기',error:'● GPS 연결 실패'};
 let gpsState='idle';
 function setGps(state,detail){
@@ -978,7 +978,7 @@ function saveRunRecord(){
 }
 function paintRunSummary(){
  const box=$('runSummary');if(!box)return;
- // v1.6.1: 완주 요약 카드는 실제로 달린 기록(0.05km 이상·GPS 확인)이 있을 때만 보여 줍니다.
+ // v1.6: 완주 요약 카드는 실제로 달린 기록(0.05km 이상·GPS 확인)이 있을 때만 보여 줍니다.
  if(!(gpsFix&&dist>=50)){box.hidden=true;return}
  const sec=Math.max(0,Math.round(el));
  $('rsDist').textContent=(dist/1000).toFixed(2);
