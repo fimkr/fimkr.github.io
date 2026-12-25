@@ -179,6 +179,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,136,90,.35);o
 .sum .r .v{color:var(--ink);font-weight:600;min-width:0;overflow-wrap:anywhere}
 .sum .r.total{background:#fbf7ee}
 .sum .r.total .v{font-size:17px;font-weight:800}
+.sum .r.disc{background:#fcf8f1}
+.sum .r.disc .k{color:#8a6b40}
+.sum .r.disc .v{color:#8a5a1e;font-weight:800}
 .pay{background:linear-gradient(160deg,#141c18 0%,#0f1613 60%,#161f1a 100%);color:#f2efe7;border:1px solid rgba(201,172,127,.35);border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:var(--shadow-2)}
 .pay .k{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--gold-2)}
 .pay h3{margin:6px 0 10px;font-size:19px;font-family:var(--serif);letter-spacing:-.02em}
@@ -187,6 +190,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,136,90,.35);o
 .bank .line span{color:rgba(242,239,231,.62);font-size:12.5px;font-weight:700}
 .bank .line b{font-weight:800;letter-spacing:.02em;overflow-wrap:anywhere}
 .bank .acct{font-size:19px;letter-spacing:.04em}
+.bank .line.disc{display:none;padding-top:9px;border-top:1px dashed rgba(242,239,231,.22)}
+.bank .line.disc.on{display:flex}
+.bank .line.disc b{color:#ffd9a0;text-align:right}
 .copy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1px solid rgba(242,239,231,.32);background:rgba(255,255,255,.06);color:#f2efe7;font:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:0 14px}
 .copy:hover{background:rgba(255,255,255,.12)}
 .copy.done{background:#2f4a37;border-color:#4c7259}
@@ -266,10 +272,10 @@ footer a{color:var(--ink-2)}
         <div class="item"><label class="item-main"><input type="radio" name="item" value="art"><span class="dot"></span><span class="body"><span class="nm">사주 맞춤 그림 · 스마트폰·PC·인쇄용 3종 (액자 미포함 · 액자 선택 가능) <span class="sale">30% 할인</span></span><span class="sub">스마트폰·PC·인쇄용 디지털 3종 · 액자 미포함 · 최근 3개월 이내 잘 나온 사진 1장(정면 또는 원하는 각도) · 대표실·사무실·매장(개업·사업 선물) 가능</span></span><span class="pr">29,000원<small>41,400원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>사진 속 인물은 작게 녹이고 내 사주 기운에 맞춘 풍경을 그린 디지털 그림 3종(스마트폰·PC·인쇄용)입니다. 액자는 포함되지 않습니다.</dd><dt>누구에게 맞나요?</dt><dd>사주에 맞는 그림을 스마트폰·PC 배경으로 쓰거나 인쇄해 두고 싶은 분에게 맞습니다. 액자는 포함되지 않습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청 후 최근 3개월 이내 사진 1장을 보내 주시면 제작을 시작해 디지털 파일로 보내 드립니다. 화풍·구도·도장은 신청서에서 직접 고르실 수 있습니다. 액자를 함께 고르시면 그림·출력·액자·배송이 포함된 완제품(무료배송)으로 평균 4~5일(주말·공휴일 제외) 뒤 받으실 수 있습니다.</dd></dl></div></details></div>
         <div class="item"><label class="item-main"><input type="radio" name="item" value="original"><span class="dot"></span><span class="body"><span class="nm">작가가 직접 그린 원화 <span class="pm">프리미엄</span></span><span class="sub">내 사주 기운에 맞춰 작가가 직접 붓으로 그린 한 점뿐인 실물 작품 · 크기·화풍 상담 후 제작 기간·금액 별도 안내</span></span><span class="pr consult">가격 별도 문의<small>상담 후 결제</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>내 사주 기운에 맞춰 작가가 직접 붓으로 그린 한 점뿐인 실물 작품입니다.</dd><dt>누구에게 맞나요?</dt><dd>사무실·매장·대표실에 걸어 둘 특별한 실물 작품을 찾는 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서를 보내 주시거나 카카오톡 1:1 문의로 상담해 주시면 크기·화풍에 따른 제작 기간과 금액을 안내해 드린 뒤 결제를 진행합니다.</dd></dl></div></details></div>
         <div class="item"><label class="item-main"><input type="radio" name="item" value="couple"><span class="dot"></span><span class="body"><span class="nm">부부 사주 + 궁합 + 침실 그림 세트 (디지털) <span class="sale">30% 할인</span></span><span class="sub">부부 2인 사주 풀이 + 궁합 + 침실에 둘 그림(액자 미포함)</span></span><span class="pr">87,000원<small>124,300원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>부부 2인의 내 사주 풀이 리포트, 두 사람의 궁합 리포트, 부부 침실 사주 맞춤 그림 디지털 3종을 한 번에 받습니다.</dd><dt>누구에게 맞나요?</dt><dd>부부가 서로의 사주와 궁합을 함께 보고 싶은 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>두 분의 정보를 넣어 주시면 세 가지를 함께 제작해 남겨 주신 이메일로 보내 드립니다. 액자를 함께 고르시면 그림·출력·액자·배송이 포함된 완제품(무료배송)으로 평균 4~5일(주말·공휴일 제외) 뒤 받으실 수 있습니다.</dd></dl></div></details></div>
-        <div class="grp"><b>리포트에 그림 추가 <span class="new">선택</span></b><span class="gnote">내 사주 풀이·궁합 리포트를 함께 신청하실 때만 고를 수 있습니다.</span></div>
+        <div class="grp"><b>리포트·이름·아호·출산택일에 그림 추가 <span class="new">선택</span></b><span class="gnote">내 사주 풀이·궁합 리포트, 이름 짓기(개명·작명), 아호 짓기, 출산 택일을 함께 신청하실 때만 고를 수 있습니다.</span></div>
         <div class="item addon-item" id="addonArtBox">
-          <label class="item-main"><input type="checkbox" id="addonArt"><span class="box"></span><span class="body"><span class="nm">사주 맞춤 그림 3종 추가 (리포트 신청 시 · 액자 별도) <span class="sale">30% 할인</span></span><span class="sub" id="addonSub">내 사주 풀이 리포트 · 두 사람 궁합 리포트 · 태어난 시간 찾기 + 사주 풀이 세트를 고르시면 함께 선택하실 수 있습니다.</span></span><span class="pr">+19,900원<small>28,400원</small></span></label>
-          <details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>사주·궁합 리포트에 어울리는 사주 맞춤 그림 디지털 3종(스마트폰·PC·인쇄용)을 리포트와 함께 받습니다. 액자는 포함되지 않으며, 원하시면 액자를 선택해 붙일 수 있습니다.</dd><dt>누구에게 맞나요?</dt><dd>사주·궁합 리포트를 신청하면서 그림까지 같이 받고 싶은 분에게 맞습니다. 내 사주 풀이 리포트 · 두 사람 궁합 리포트 · 태어난 시간 찾기 + 사주 풀이 세트를 신청하실 때만 고를 수 있습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>리포트 제작 일정에 맞춰 그림을 함께 제작해 같은 이메일로 보내 드립니다. 액자를 함께 고르시면 그림·출력·액자·배송이 포함된 완제품(무료배송)으로 평균 4~5일(주말·공휴일 제외) 뒤 받으실 수 있습니다.</dd></dl></div></details>
+          <label class="item-main"><input type="checkbox" id="addonArt"><span class="box"></span><span class="body"><span class="nm">사주 맞춤 그림 3종 추가 (리포트·작명·개명·아호·출산택일 신청 시 · 액자 별도) <span class="sale">30% 할인</span></span><span class="sub" id="addonSub">내 사주 풀이·궁합 리포트, 이름 짓기(개명·작명), 아호 짓기, 출산 택일을 고르시면 함께 선택하실 수 있습니다.</span></span><span class="pr">+19,900원<small>28,400원</small></span></label>
+          <details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>리포트·이름·아호·출산 택일 상품에 어울리는 사주 맞춤 그림 디지털 3종(스마트폰·PC·인쇄용)을 함께 받습니다. 액자는 포함되지 않으며, 원하시면 액자를 선택해 붙일 수 있습니다.</dd><dt>누구에게 맞나요?</dt><dd>리포트·이름·아호·출산 택일 상품을 신청하면서 그림까지 같이 받고 싶은 분에게 맞습니다. 내 사주 풀이·궁합 리포트, 이름 짓기(개명·작명), 아호 짓기, 출산 택일을 신청하실 때만 고를 수 있습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>상품 제작 일정에 맞춰 그림을 함께 제작해 같은 이메일로 보내 드립니다. 액자를 함께 고르시면 그림·출력·액자·배송이 포함된 완제품(무료배송)으로 평균 4~5일(주말·공휴일 제외) 뒤 받으실 수 있습니다.</dd></dl></div></details>
         </div>
         <div class="item"><label class="item-main"><input type="radio" name="item" value="newname"><span class="dot"></span><span class="body"><span class="nm">새 이름으로 새출발 세트 <span class="sale">30% 할인</span></span><span class="sub">사주 풀이 + 이름 짓기 + 그림 3종(액자 미포함)</span></span><span class="pr">99,000원<small>141,400원</small></span></label><details class="more"><summary><span class="s-open">자세히 보기</span><span class="s-close">접어 두기</span></summary><div class="more-body"><dl><dt>무엇을 받나요?</dt><dd>내 사주 풀이 리포트, 이름 짓기 리포트, 사주 맞춤 그림 디지털 3종을 한 번에 받습니다.</dd><dt>누구에게 맞나요?</dt><dd>새 이름으로 새 출발을 준비하는 분에게 맞습니다.</dd><dt>언제/어떻게 받나요?</dt><dd>신청서와 입금이 확인되면 접수 순서대로 제작해 남겨 주신 이메일로 보내 드립니다. 액자를 함께 고르시면 그림·출력·액자·배송이 포함된 완제품(무료배송)으로 평균 4~5일(주말·공휴일 제외) 뒤 받으실 수 있습니다.</dd></dl></div></details></div>
       </div>
@@ -563,6 +569,7 @@ footer a{color:var(--ink-2)}
         <div class="line"><span>계좌번호</span><b class="acct" id="acct">325-044-41006</b></div>
         <div class="line"><span>예금주</span><b>김만</b></div>
         <div class="line"><span>입금 금액</span><b id="payAmount">—</b></div>
+        <div class="line disc" id="payDisc"><span>차감 사유</span><b id="payDiscVal"></b></div>
         <button class="copy" type="button" id="copyAcct">계좌번호 복사</button>
       </div>
       <div class="warnbox">주의사항: 반드시 <b>주문자(신청자) 성함과 동일한 이름</b>으로 송금해 주세요. 입금자명이 다르면 입금 확인이 지연될 수 있습니다.</div>
@@ -629,7 +636,7 @@ footer a{color:var(--ink-2)}
     still:'인물 사진 없이 성함 도장 + 소품 이니셜 각인으로 제작하는 정물화입니다. 사진을 보내지 않으셔도 됩니다.'
   };
   var NEEDS_ART=['art','couple','newname'];          /* 그림 옵션(화풍·구도·도장·액자)을 여는 상품. artwith는 리포트 동반 체크박스 추가옵션으로 분리 */
-  var ADDON_OK=['saju','match','timeset'];           /* '사주 맞춤 그림 3종 추가(19,900원)'를 함께 고를 수 있는 리포트 상품(사주 풀이·궁합 리포트) */
+  var ADDON_OK=['saju','match','timeset','naming','alias','birth','birthset']; /* '사주 맞춤 그림 3종 추가(19,900원)'를 함께 고를 수 있는 상품(리포트·작명·개명·아호·출산택일). couple·newname 세트(그림 포함)·art 단독·pick 등은 제외 */
   var ADDON_PRICE=19900;                             /* 추가 그림 가격(정가 28,400) */
   var ART_VALUE=29000;                               /* 액자 완제품 총액에 포함된 그림 값 — 이중 합산 제거용 */
   var NEEDS_SHIP=['calbasic','calall'];
@@ -641,6 +648,7 @@ footer a{color:var(--ink-2)}
   var SHIP_DIGITAL='디지털 파일·리포트는 이메일 발송(택배 없음)';
   var $=function(id){return document.getElementById(id);};
   function won(n){return n.toLocaleString('ko-KR')+'원';}
+  function setDiscText(d){return '세트 포함 디지털 그림값 −'+won(d.artValue);}
 
   function picked(){var r=document.querySelector('input[name=item]:checked');return r?r.value:'';}
   function frame(){var r=document.querySelector('input[name=frame]:checked');return r?r.value:'none';}
@@ -678,8 +686,8 @@ footer a{color:var(--ink-2)}
     var add=$('addonArt');
     if(add){add.disabled=!ok; if(!ok) add.checked=false;}
     $('addonSub').textContent = ok
-      ? '리포트에 어울리는 사주 맞춤 그림 디지털 3종을 같은 이메일로 보내 드립니다 · 액자를 함께 고르시면 완제품(무료배송 · 평균 4~5일)'
-      : '내 사주 풀이 리포트 · 두 사람 궁합 리포트 · 태어난 시간 찾기 + 사주 풀이 세트를 고르시면 함께 선택하실 수 있습니다.';
+      ? '고르신 상품에 어울리는 사주 맞춤 그림 디지털 3종을 같은 이메일로 보내 드립니다 · 액자를 함께 고르시면 완제품(무료배송 · 평균 4~5일)'
+      : '내 사주 풀이·궁합 리포트, 이름 짓기(개명·작명), 아호 짓기, 출산 택일을 고르시면 함께 선택하실 수 있습니다.';
     var art=artOn();
     $('optArt').classList.toggle('on',art);
     $('optOrig').classList.toggle('on',it==='original');
@@ -784,7 +792,7 @@ footer a{color:var(--ink-2)}
     var it=picked();
     if(!it) throw new Error('상품을 하나 골라 주세요.');
     var addChecked=!!$('addonArt').checked;
-    if(addChecked && ADDON_OK.indexOf(it)<0) throw new Error('사주 맞춤 그림 3종 추가는 내 사주 풀이·궁합 리포트와 함께 신청하실 때만 고를 수 있습니다. 먼저 리포트 상품을 골라 주세요.');
+    if(addChecked && ADDON_OK.indexOf(it)<0) throw new Error('사주 맞춤 그림 3종 추가는 리포트·작명·개명·아호·출산택일 상품과 함께 신청하실 때만 고를 수 있습니다. 먼저 해당 상품을 골라 주세요.');
     var name=$('name').value.trim();
     if(!name) throw new Error('성함을 넣어 주세요.');
     var dob=$('dob').value;
@@ -869,7 +877,8 @@ footer a{color:var(--ink-2)}
       out.push('도장·이니셜: '+sealSummary(d));
     }
     if(d.frame){
-      out.push('액자: '+d.frameName+' — 완제품 총액 '+won(d.framePrice)+' (그림·출력·액자·배송 포함 · 무료배송)'+(d.item!=='art'?(d.addon?' / 추가 그림 '+won(d.artValue)+' 제외':' / 세트에 포함된 디지털 그림 '+won(d.artValue)+' 제외'):''));
+      out.push('액자: '+d.frameName+' — 완제품 총액 '+won(d.framePrice)+' (그림·출력·액자·배송 포함 · 무료배송)'+((d.item!=='art'&&d.addon)?' / 추가 그림 '+won(d.artValue)+' 제외':''));
+      if(d.item==='couple'||d.item==='newname') out.push('차감: '+setDiscText(d)+' (액자 완제품 총액에 그림 포함)');
     }
     if(!d.consult) out.push('발송: '+deliveryText(d));
     out.push('입금 금액: '+(d.consult?'가격 별도 문의 (상담 후 결제)':won(d.total)));
@@ -923,7 +932,8 @@ footer a{color:var(--ink-2)}
       rows.push(['인물 구도',d.poseName]);
       rows.push(['도장·이니셜',sealSummary(d)]);
     }
-    if(d.frame) rows.push(['액자',d.frameName+' · '+won(d.framePrice)+' (그림·출력·액자·배송 포함 완제품 · 무료배송)'+(d.item!=='art'?(d.addon?' · 추가 그림 '+won(d.artValue)+' 제외':' · 세트 포함 디지털 그림 '+won(d.artValue)+' 제외'):'')]);
+    if(d.frame) rows.push(['액자',d.frameName+' · '+won(d.framePrice)+' (그림·출력·액자·배송 포함 완제품 · 무료배송)'+((d.item!=='art'&&d.addon)?' · 추가 그림 '+won(d.artValue)+' 제외':'')]);
+    if(d.frame && (d.item==='couple'||d.item==='newname')) rows.push(['차감',setDiscText(d)]);
     if(!d.consult) rows.push(['발송',deliveryText(d)]);
     rows.push(['성함',d.name+(d.gender?' · '+d.gender:'')]);
     rows.push(['생년월일',d.dob+' · '+(d.time==='시간 모름'?'시간 모름':d.time)]);
@@ -947,11 +957,14 @@ footer a{color:var(--ink-2)}
     rows.push(['동의',(d.agreePrivacy?'개인정보 수집·이용':'개인정보 미동의')+' · '+(d.agreeRefund?'맞춤제작 취소·환불 안내 확인':'환불 안내 미확인')]);
     var html='';
     rows.forEach(function(r){
-      html+='<div class="r"><span class="k">'+r[0]+'</span><span class="v">'+String(r[1]).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'</span></div>';
+      html+='<div class="r'+(r[0]==='차감'?' disc':'')+'"><span class="k">'+r[0]+'</span><span class="v">'+String(r[1]).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'</span></div>';
     });
     html+='<div class="r total"><span class="k">'+(d.consult?'입금 금액 (상담 후)':'입금 금액')+'</span><span class="v">'+(d.consult?'가격 별도 문의 · 상담 후 결제':won(d.total))+'</span></div>';
     $('summary').innerHTML=html;
     $('payAmount').textContent=d.consult?'상담 후 별도 안내':won(d.total);
+    var hasDisc=!!(d.frame && (d.item==='couple'||d.item==='newname'));
+    $('payDiscVal').textContent=hasDisc?setDiscText(d):'';
+    $('payDisc').classList.toggle('on',hasDisc);
     $('paySection').classList.toggle('consult',!!d.consult);
     $('step2').textContent=d.consult?'카카오톡 1:1 상담으로 크기·화풍을 정하고, 안내받은 금액을 입금해 주세요.':'위 계좌로 신청자 성함과 같은 이름으로 입금해 주세요.';
     var body=encodeURIComponent(lines(d).join('\n'));
