@@ -3592,10 +3592,10 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
     var natal = row.yong.natalHit.map(function (c) { return c + '(' + STEM_HAN[c] + ')'; });
     var added = row.yong.newHit.map(function (c) { return c + '(' + STEM_HAN[c] + ')'; });
     return { cands: cands, natal: natal, added: added,
-      text: '조후 용신 후보 ' + cands + ' 중 원국 3주에 이미 있는 글자는 ' + (natal.length ? natal.join('·') : '없음') + '이고, ' + (added.length ? '이 시주가 새로 보태는 글자는 ' + added.join('·') + '입니다.' : '이 시주가 새로 보태는 글자는 없습니다.') };
+      text: '조후 용신 후보 ' + cands + ' 중 타고난 세 기둥에 이미 있는 글자는 ' + (natal.length ? natal.join('·') : '없음') + '이고, ' + (added.length ? '이 시주가 새로 보태는 글자는 ' + added.join('·') + '입니다.' : '이 시주가 새로 보태는 글자는 없습니다.') };
   }
   function relationSummary(row) {
-    if (!row.rels.length) return '원국 3주와 충·합·형·파·해·원진·귀문 없이 무난하게 놓입니다';
+    if (!row.rels.length) return '타고난 세 기둥과 충·합·형·파·해·원진·귀문 없이 무난하게 놓입니다';
     var parts = row.rels.slice(0, 5).map(function (x) { return x.pos + ' ' + x.b + josa(x.b, '과', '와') + ' ' + x.t + '(' + x.name + ')'; });
     var more = row.rels.length > 5 ? ' 외 ' + (row.rels.length - 5) + '건' : '';
     return parts.join(', ') + more + '로 걸립니다';
@@ -3634,7 +3634,7 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
         var gs = x.gisinHitEls.length ? '세운이 기신 오행 ' + x.gisinHitEls.join('·') + josa(x.gisinHitEls.join('·'), '을', '를') + ' 보태는 해입니다' : '세운 글자는 기신 오행(' + gisinText(model) + ')에 들지 않습니다';
         return x.year + '년 ' + quote(x.label) + ' 세운 ' + x.seunHan + '(' + x.seunKo + '): ' + relTxt + '.' + stemTxt + '. ' + gs + '. 이 해 반응 ' + x.score.toFixed(1) + '점';
       });
-      out.push('3층 사건 연도 — ' + lines.join(' / ') + '. 3층 점수 ' + t.s3.toFixed(1) + '점. 기신 오행 기준: 원국 3주 오행 비중 32% 이상 과다 오행 = ' + gisinText(model) + '.');
+      out.push('3층 사건 연도 — ' + lines.join(' / ') + '. 3층 점수 ' + t.s3.toFixed(1) + '점. 기신 오행 기준: 타고난 세 기둥 오행 비중 32% 이상 과다 오행 = ' + gisinText(model) + '.');
     }
 
     /* 3줄 — 4층 체질·온도 */
@@ -3659,7 +3659,7 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
 
     /* 4줄 — 원국 관계·용신 보탬 */
     var yt = yongNewText(r);
-    var relTxt = '원국 관계 — 시지 ' + r.hour.b + ', 시간 ' + r.hp[0] + josa(r.hp[0], '이', '가') + ' ' + relationSummary(r) + '.' + (r.fullTriads.length ? ' 4주 지지에 ' + r.fullTriads.join('·') + '이 완성됩니다.' : '') + ' ' + yt.text;
+    var relTxt = '세 기둥과의 관계 — 시지 ' + r.hour.b + ', 시간 ' + r.hp[0] + josa(r.hp[0], '이', '가') + ' ' + relationSummary(r) + '.' + (r.fullTriads.length ? ' 4주 지지에 ' + r.fullTriads.join('·') + '이 완성됩니다.' : '') + ' ' + yt.text;
     out.push(relTxt);
     return out.slice(0, 4);
   }
@@ -3843,7 +3843,7 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
       + '3층 사건 연도 = 그해 세운 간지(천간·지지)가 시지·시간과 복음·충·형·합·삼합·원진·귀문 등으로 반응한 정도를 0~100으로 평균. '
       + '4층 체질·온도 = 온도 0.45 · 습도 0.30 · 생활 리듬 0.25. '
       + '1층 시간대 기억은 점수가 아니라 사전확률(기억 구간 1.00 · 이웃 시진 0.72 · 나머지 0.35)입니다.<br>'
-      + '<b>조후 변화</b> = 시지를 더한 4주 온도·습도 총점과 원국 3주 대비 변화(Δ). <b>용신 보탬</b>은 조후 용신 후보 중 <u>이 시주가 새로 보태는 글자</u>만 표시합니다(원국 3주에 이미 있는 글자는 제외).<br>'
+      + '<b>조후 변화</b> = 시지를 더한 4주 온도·습도 총점과 타고난 세 기둥 대비 변화(Δ). <b>용신 보탬</b>은 조후 용신 후보 중 <u>이 시주가 새로 보태는 글자</u>만 표시합니다(타고난 세 기둥에 이미 있는 글자는 제외).<br>'
       + timeBasisText(model.base) + ' 한국 표준시 23:00부터는 익일 일주(환일)로 계산하고, 자시는 00:30(조자시, 早子時, Early Rat Hour) 기준입니다. 23:00~24:00은 야자시(夜子時, Late Rat Hour)로 일주가 바뀝니다.';
   }
   function cardHtml(model, rank, o) {
@@ -3907,7 +3907,7 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
     var natalStrip = pillars.map(function (p) { return '<span class="ns"><em>' + p[1] + '</em><b>' + STEM_HAN[p[0][0]] + BRANCH_HAN[p[0][1]] + '</b> ' + p[0][0] + p[0][1] + '</span>'; }).join('');
     host.innerHTML = '<div class="card result-card">'
       + '<div class="result-head"><div><h2>12시진(十二時辰) 비교 결과</h2>'
-      + '<div class="result-sub">확인된 원국 3주 ' + natalStrip + '</div></div>'
+      + '<div class="result-sub">확인된 타고난 세 기둥 ' + natalStrip + '</div></div>'
       + '<div class="result-clues">사용한 단서: ' + esc(usedClueText(model)) + ' · 반영 층 ' + wi.n + '개<br>기존 FIM 만세력·정량·조후·세운 엔진을 12시진 각각에 실행해 0~100 동일 스케일로 채점했습니다.</div></div>'
       + gradeLine + warn
       + '<div class="cards">' + cards + '</div>'
@@ -4047,19 +4047,19 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
     var relTable3 = relRows3.length
       ? '<table class="pdf-tbl"><thead><tr><th>자리</th><th>자리</th><th>관계</th><th>명칭</th></tr></thead><tbody>'
         + relRows3.map(function (x) { return '<tr><td>' + esc(x.a) + '</td><td>' + esc(x.b) + '</td><td>' + esc(x.t) + '</td><td>' + esc(x.name) + '</td></tr>'; }).join('') + '</tbody></table>'
-      : '<p class="pdf-empty">원국 3주 안에서 충·합·형·파·해·원진·귀문이 확인되지 않습니다.</p>';
+      : '<p class="pdf-empty">타고난 세 기둥 안에서 충·합·형·파·해·원진·귀문이 확인되지 않습니다.</p>';
     var p3 = '<section class="pdf-page">'
-      + '<header class="pdf-h"><span class="pdf-secno">02</span><div><h2>확인된 원국 3주(原局 三柱, Three Pillars)</h2>'
+      + '<header class="pdf-h"><span class="pdf-secno">02</span><div><h2>확인된 타고난 세 기둥(三柱, Three Pillars · 년주·월주·일주)</h2>'
       + '<p class="pdf-lead">출생시간 없이도 확정되는 년주(年柱, Year Pillar · 태어난 해의 기둥)·월주(月柱, Month Pillar · 태어난 달의 기둥)·일주(日柱, Day Pillar · 태어난 날의 기둥)입니다. 시주(時柱, Hour Pillar · 태어난 시각의 기둥)는 12시진(十二時辰, Twelve Double Hours)으로 추적합니다.</p></div></header>'
       + '<div class="pdf-pcs">' + pillarCard('년주', '年柱', 'Year Pillar', base.y) + pillarCard('월주', '月柱', 'Month Pillar', base.m) + pillarCard('일주', '日柱', 'Day Pillar', base.d) + pillarCard('시주', '時柱', 'Hour Pillar', null, true) + '</div>'
-      + '<h3 class="pdf-h3">원국 3주 조후(調候, Climate Balance · 차고 더운 기운의 균형) 요약</h3>'
+      + '<h3 class="pdf-h3">타고난 세 기둥 조후(調候, Climate Balance · 차고 더운 기운의 균형) 요약</h3>'
       + '<div class="pdf-kv"><div><b>월지(月支, Month Branch)</b><span>' + base.m[1] + '(' + BRANCH_HAN[base.m[1]] + ') · ' + esc(meta.season || '') + ' ' + esc(meta.climate || '') + '</span></div>'
       + '<div><b>일간(日干, Day Master · 나를 나타내는 글자)</b><span>' + base.d[0] + '(' + STEM_HAN[base.d[0]] + ') · ' + SE[base.d[0]] + ' 기운</span></div>'
-      + '<div><b>조후 — 온도 총점 / 습도 총점</b><span>' + t3 + ' / ' + h3 + ' <small>(원국 3주 기준 · 시주를 더하면 값이 달라집니다)</small></span></div>'
+      + '<div><b>조후 — 온도 총점 / 습도 총점</b><span>' + t3 + ' / ' + h3 + ' <small>(타고난 세 기둥 기준 · 시주를 더하면 값이 달라집니다)</small></span></div>'
       + '<div><b>조후 용신(用神, Useful God · 나에게 이로운 기운) 후보</b><span>' + esc(yongText) + ' <small>— 궁통보감(窮通寶鑑, Classic on Climate) 조후 후보표 기준, 월지와 일간으로 정해짐</small></span></div>'
-      + '<div><b>원국 3주에 이미 있는 용신 후보</b><span>' + esc(natalYong.length ? natalYong.map(function (c) { return c + '(' + STEM_HAN[c] + ')'; }).join(' · ') : '없음') + ' <small>— 4쪽 ‘용신 보탬’은 여기에 없는 글자 중 시주가 새로 보태는 글자만 표시합니다</small></span></div>'
-      + '<div><b>기신 오행(과다 오행) 기준</b><span>' + esc(gisinText(model)) + ' <small>— 원국 3주 오행 비중이 32% 이상으로 과다한 오행. 3층 사건 연도에서 세운이 이 글자를 보태는지 함께 봅니다</small></span></div></div>'
-      + '<h3 class="pdf-h3">원국 3주 합·충·형·파·해·원진·귀문</h3>' + relTable3
+      + '<div><b>타고난 세 기둥에 이미 있는 용신 후보</b><span>' + esc(natalYong.length ? natalYong.map(function (c) { return c + '(' + STEM_HAN[c] + ')'; }).join(' · ') : '없음') + ' <small>— 4쪽 ‘용신 보탬’은 여기에 없는 글자 중 시주가 새로 보태는 글자만 표시합니다</small></span></div>'
+      + '<div><b>기신 오행(과다 오행) 기준</b><span>' + esc(gisinText(model)) + ' <small>— 타고난 세 기둥 오행 비중이 32% 이상으로 과다한 오행. 3층 사건 연도에서 세운이 이 글자를 보태는지 함께 봅니다</small></span></div></div>'
+      + '<h3 class="pdf-h3">타고난 세 기둥 합·충·형·파·해·원진·귀문</h3>' + relTable3
       + '<p class="pdf-small">합(合, Combination · 서로 묶이는 관계) · 충(沖, Clash · 부딪히는 관계) · 형(刑, Punishment · 서로 닦아 세우는 관계) · 파(破, Destruction · 흠이 나는 관계) · 해(害, Harm · 걸리는 관계) · 원진(怨嗔, Wonjin · 서운함이 쌓이는 관계) · 귀문(鬼門, Gwimun · 예민해지는 관계). 이름은 글자 순서를 정경(자축인묘…·갑을병정…)으로 통일했습니다.</p>'
       + '<div class="pdf-engine"><b>시간 기준</b> — ' + timeBasisText(model.base) + ' 표준시 연혁(1954~1961년 UTC+8:30)과 서머타임도 계산에 반영합니다.</div>'
       + pdfFooter(3, totalPages) + '</section>';
@@ -4093,7 +4093,7 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
       }).join('') + '</tbody></table>';
     var p4 = '<section class="pdf-page">'
       + '<header class="pdf-h"><span class="pdf-secno">03</span><div><h2>12시진(十二時辰, Twelve Double Hours) 비교 요약</h2>'
-      + '<p class="pdf-lead">확인된 원국 3주에 시지(時支) 12개를 하나씩 더해 기존 FIM 만세력·정량·조후·세운 엔진으로 계산하고, 2층·3층·4층을 모두 0~100으로 채점한 결과입니다.</p></div></header>'
+      + '<p class="pdf-lead">확인된 타고난 세 기둥에 시지(時支) 12개를 하나씩 더해 기존 FIM 만세력·정량·조후·세운 엔진으로 계산하고, 2층·3층·4층을 모두 0~100으로 채점한 결과입니다.</p></div></header>'
       + '<div class="pdf-top3"><b>유력 후보</b> ' + esc(top3Line) + '</div>'
       + gradeBox + warn3
       + '<table class="pdf-tbl pdf-cmp"><thead><tr>'
@@ -4101,7 +4101,7 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
       + '</tr></thead><tbody>' + rows3 + '</tbody></table>'
       + '<div class="pdf-legend"><b>읽는 법</b> — 적합도 = <b>(2층 시주 본능×0.40 + 3층 사건 연도×0.40 + 4층 체질·온도×0.20) × 1층 시간대 사전확률</b>. 세 층 점수는 모두 0~100 같은 스케일이고, 입력하지 않은 2·3·4층은 중립 50점으로 두었습니다. '
       + '2층 = 20문항(십성 5쌍 각 2문항 1:1 대칭 + 시주 고유 질문)과 시주 십성·지지 축의 일치도. 3층 = 그해 세운 간지가 시지·시간과 복음·충·형·합·삼합·원진·귀문으로 반응한 정도. 4층 = 체질 온도 0.45 · 습도 0.30 · 생활 리듬 0.25. '
-      + '<b>용신 보탬</b>은 조후 용신 후보 중 이 시주가 새로 보태는 글자만 표시합니다. <b>조후 변화</b>는 시지를 더한 4주 온도·습도 총점과 원국 3주 대비 변화(Δ)입니다. '
+      + '<b>용신 보탬</b>은 조후 용신 후보 중 이 시주가 새로 보태는 글자만 표시합니다. <b>조후 변화</b>는 시지를 더한 4주 온도·습도 총점과 타고난 세 기둥 대비 변화(Δ)입니다. '
       + timeBasisText(model.base) + ' 자시는 00:30(조자시, 早子時, Early Rat Hour) 기준이고, 23:00~24:00은 야자시(夜子時, Late Rat Hour)로 일주가 바뀝니다.</div>'
       + '<h3 class="pdf-h3">판정 등급 기준 — 1·2순위 적합도 차이</h3>' + gradeTbl
       + '<p class="pdf-small">※ ‘확정’ 등급은 12시진 추정 안에서 1순위가 뚜렷하게 앞선다는 뜻이며, 출생시간을 공식적으로 확정하지는 않습니다. 공식 출생기록이 있으면 그것이 항상 우선합니다.</p>'
@@ -4171,13 +4171,13 @@ function fimLunarYearData(y){const i=y-FIM_LUNAR_BASE_YEAR;return(i>=0&&i<FIM_LU
     /* ── 7쪽: 참고 및 출생기록 안내 ── */
     var glossaryRows = [
       ['시진(時辰)', 'Twelve Double Hours', '두 시간 단위로 나눈 태어난 때 — 子時부터 亥時까지 12개'],
-      ['원국(原局)', 'Natal Chart', '태어난 순간의 기둥들 — 년·월·일 세 기둥으로 확인'],
+      ['원국(原局)', 'Natal Chart', '타고난 사주 — 태어난 순간의 기둥들(년·월·일 세 기둥)'],
       ['시주(時柱)', 'Hour Pillar', '태어난 시각의 기둥 — 이 리포트에서 찾으려는 자리'],
       ['천간(天干)·지지(地支)', 'Heavenly Stem / Earthly Branch', '기둥을 이루는 하늘 글자와 땅 글자'],
       ['십성(十星)', 'Ten Gods', '일간(나)과 다른 글자의 관계를 열 가지로 나눈 이름'],
       ['조후(調候)', 'Climate Balance', '차고 더운 기운의 균형 — 체질의 온·습'],
       ['용신(用神)', 'Useful God', '나에게 이로운 기운 — 조후 후보 글자'],
-      ['기신(忌神)', 'Unfavorable God', '부담이 되는 기운 — 원국 오행 비중 32% 이상 과다 오행'],
+      ['기신(忌神)', 'Unfavorable God', '부담이 되는 기운 — 타고난 세 기둥 오행 비중 32% 이상 과다 오행'],
       ['합(合)·충(沖)', 'Combination / Clash', '서로 묶이는 관계 / 부딪히는 관계'],
       ['복음(伏吟)', 'Double', '세운 지지가 시지와 같은 자리로 들어오는 관계'],
       ['원진(怨嗔)·귀문(鬼門)', 'Wonjin / Gwimun', '서운함이 쌓이는 관계 / 예민해지는 관계'],
