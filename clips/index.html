@@ -129,6 +129,9 @@ button{font:inherit;letter-spacing:inherit}
 }
 .thumb:hover .play{background:rgba(201,42,42,.92);transform:scale(1.06)}
 .play svg{width:12px;height:12px;margin-left:2px;fill:#fff}
+/* 개운연구소 표지는 제목이 정중앙에 있어 ▶를 우상단 모서리로 작게 옮김 */
+.card[data-cat="gaeun"] .play{left:auto;top:6px;right:6px;width:26px;height:26px;margin:0;background:rgba(16,18,22,.55)}
+.card[data-cat="gaeun"] .play svg{width:10px;height:10px;margin-left:1.5px}
 .body{flex:1;min-width:0;display:flex;flex-direction:column}
 .meta{margin:1px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 .num{
