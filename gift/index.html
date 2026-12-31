@@ -99,13 +99,6 @@
     <div class="topline">4쪽 미니 리포트를 이메일로 보내 드려요 · 무료 · 1인 1회 · 2027년 12월 31일까지</div>
   </section>
 
-  <!-- 오픈 전 안내: Apps Script 웹앱 URL·계산 엔진 연결 전에는 신청 폼을 숨기고 안내만 표시 (2026-12-31 배포본 전용 · 패키지 원본 site/gift/index.html 에는 없음) -->
-  <section class="card" id="preopen" style="border:1.5px solid var(--gold);background:#fffaf0">
-    <h2 style="color:#7a5a00">2027년 1월 1일 오픈 준비 중이에요</h2>
-    <p style="font-size:15px;word-break:keep-all">지금은 무료 미니 리포트를 보내 드릴 접수·발송 연결을 마무리하고 있어요. 창구가 열리면 이 페이지에서 바로 신청하실 수 있어요.</p>
-    <p style="font-size:14px;color:var(--muted);margin-top:8px;word-break:keep-all">문의: 010-9936-0479 (문자 우선) · <a href="mailto:imdkimmann@gmail.com" style="color:#1f4634;font-weight:700">imdkimmann@gmail.com</a></p>
-  </section>
-
   <section class="card">
     <h2>무료로 받는 것</h2>
     <div class="gets">
@@ -117,7 +110,7 @@
   </section>
 
   <!-- ══════════════ 신청 폼 ══════════════ -->
-  <form class="card" id="giftForm" novalidate autocomplete="on" style="display:none">
+  <form class="card" id="giftForm" novalidate autocomplete="on">
     <h2>무료 미니 리포트 신청</h2>
 
     <div class="field">
@@ -250,7 +243,7 @@
    FIM 무료 4대 기질 진단 — 웹폼 스크립트 (정적 · 외부 전송은 Apps Script 하나만)
    배포 전에 아래 두 값만 채우면 됩니다.
    ═══════════════════════════════════════════════════════════════ */
-var APPS_SCRIPT_URL = 'APPS_SCRIPT_WEB_APP_URL_확인_칸';   /* Apps Script 웹앱 /exec 주소 */
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKXTFinwPbJ9UtKXJG-oq1pVNjdLk9u7NLjDaiGw940YlCQsAxWPB8qst7FY7EQK43/exec';   /* Apps Script 웹앱 /exec 주소 (2027-01-01 07:18 GET 200 실측) */
 var TURNSTILE_SITE_KEY = '';                               /* Cloudflare Turnstile sitekey (비우면 허니팟만) */
 var CONSENT_VERSION = 'v1.0';
 
