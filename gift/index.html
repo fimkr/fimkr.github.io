@@ -38,9 +38,26 @@
   .row{display:flex;gap:8px;align-items:center}
   .row > *{flex:1}
   .radios{display:flex;gap:8px}
-  .radio{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border:1.5px solid #c9d8d0;border-radius:10px;font-size:14.5px;cursor:pointer;background:#fff;user-select:none}
-  .radio input{accent-color:var(--green);width:16px;height:16px}
+  .radio{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border:1.5px solid #c9d8d0;border-radius:10px;font-size:14.5px;cursor:pointer;background:#fff;user-select:none;white-space:nowrap;padding:0 4px;min-width:0}
+  .radio input{accent-color:var(--green);width:16px;height:16px;flex:0 0 auto}
   .radio:has(input:checked){border-color:var(--green);background:#eef6f1;font-weight:700;color:#1f4634}
+  /* 태어난 시각 — 오전/오후 세그먼트 + 시(1~12) · 분(00~59) */
+  .lbrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .lbrow label.lb{margin-bottom:0}
+  .checkrow.nowrap{margin-top:0;white-space:nowrap;font-weight:700;color:#22405a;font-size:14px}
+  .timegrid{display:flex;gap:6px;align-items:center}
+  .seg{display:flex;flex:1.15 1 96px;height:48px;border:1.5px solid #c9d8d0;border-radius:10px;overflow:hidden;background:#fff}
+  .seg label{flex:1;display:flex;align-items:center;justify-content:center;font-size:14.5px;cursor:pointer;position:relative;user-select:none;white-space:nowrap}
+  .seg label + label{border-left:1.5px solid #c9d8d0}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .seg label:has(input:checked){background:var(--green);color:#fff;font-weight:800}
+  .seg label:has(input:focus-visible){outline:2px solid #2d6a4b;outline-offset:-2px}
+  .timegrid select{flex:1 1 0;min-width:0;width:auto;padding:0 6px;text-align:center;text-align-last:center}
+  .timegrid .colon{font-weight:800;color:#22405a;flex:0 0 auto;font-size:17px}
+  .seg:has(input:disabled){background:#f0f3f1;opacity:.55}
+  .seg:has(input:disabled) label{cursor:not-allowed;color:#8a9991}
+  .timegrid select:disabled,select:disabled{background:#f0f3f1;color:#8a9991}
+  .step2info{font-size:13.5px;color:#1f4634;background:#fff;border:1px solid #cfe3d6;border-radius:8px;padding:6px 10px;margin-top:8px;font-weight:700;word-break:keep-all}
   .checkrow{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px;color:#3d4c44}
   .checkrow input{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}
   .help{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.55}
@@ -82,7 +99,15 @@
   .foot a{color:#1f4634;font-weight:700}
   .foot .ph{display:inline-block;background:#fff3c4;border-bottom:1px dashed var(--gold);padding:0 3px;color:#7a5a00;font-weight:700}
   .co{margin-top:12px;font-size:11.5px;color:#7b8a82;line-height:1.7;word-break:keep-all}
-  @media (max-width:420px){h1{font-size:26px}.gets{grid-template-columns:1fr}}
+  @media (max-width:420px){
+    h1{font-size:26px}.gets{grid-template-columns:1fr}
+    .radios{gap:6px}
+    .radio{font-size:13.5px;gap:4px;padding:0 2px}
+    .radio input{width:15px;height:15px}
+    .timegrid{gap:5px}
+    .seg label{font-size:13.5px}
+    .timegrid select{font-size:15px;padding:0 4px}
+  }
 </style>
 </head>
 <body>
@@ -136,13 +161,37 @@
     </div>
 
     <div class="field">
-      <label class="lb" for="hour"><span class="opt">선택</span>태어난 시각</label>
-      <div class="row">
-        <input type="text" id="hour" name="hour" maxlength="5" inputmode="numeric" placeholder="예: 10:30 (24시간)" aria-describedby="hourHelp hourErr" style="flex:2">
-        <label class="checkrow" style="flex:0 0 auto;margin-top:0"><input type="checkbox" id="hourUnknown" name="hourUnknown">모름</label>
+      <div class="lbrow">
+        <label class="lb" id="hourLb"><span class="opt">선택</span>태어난 시각</label>
+        <label class="checkrow nowrap"><input type="checkbox" id="hourUnknown" name="hourUnknown">모름</label>
       </div>
-      <div class="help" id="hourHelp">태어난 시각을 모르면 일부 축이 달라질 수 있어요. 모르시면 ‘모름’을 골라 주세요.</div>
-      <div class="err" id="hourErr">시각은 0~23시 사이로 적어 주세요. 예: 10:30</div>
+      <div class="timegrid" role="radiogroup" aria-labelledby="hourLb">
+        <div class="seg" role="presentation">
+          <label><input type="radio" name="ampm" value="am">오전</label>
+          <label><input type="radio" name="ampm" value="pm">오후</label>
+        </div>
+        <select id="hourSel" name="hour12" aria-label="시 (1~12시)" aria-describedby="hourHelp hourErr"></select>
+        <span class="colon" aria-hidden="true">:</span>
+        <select id="minSel" name="min" aria-label="분 (00~59분)" aria-describedby="hourHelp hourErr"></select>
+      </div>
+      <div class="help" id="hourHelp">태어난 시각을 모르면 일부 축이 달라질 수 있어요. 모르시면 ‘모름’을 체크해 주세요. 정각이면 분에서 00을 골라 주세요.</div>
+      <div class="err" id="hourErr">오전/오후 · 시 · 분을 모두 골라 주세요. 태어난 시각을 모르면 ‘모름’을 체크해 주세요.</div>
+    </div>
+
+    <div class="field">
+      <label class="lb" for="region"><span class="opt">선택</span>태어난 지역(고향)</label>
+      <select id="region" name="region" aria-describedby="regionHelp regionNote">
+        <option value="seoul" data-lon="126.98" selected>서울·경기·인천 (-32분)</option>
+        <option value="gangwon" data-lon="128.40">강원 (-26분)</option>
+        <option value="chungcheong" data-lon="127.38">충청·대전·세종 (-30분)</option>
+        <option value="jeolla" data-lon="126.85">전라·광주 (-33분)</option>
+        <option value="gyeongbuk" data-lon="128.60">경북·대구 (-26분)</option>
+        <option value="busan" data-lon="129.04">경남·부산·울산 (-24분)</option>
+        <option value="jeju" data-lon="126.53">제주 (-34분)</option>
+        <option value="unknown" data-lon="126.98">잘 모름 (서울 기준)</option>
+      </select>
+      <div class="help" id="regionHelp">태어난 곳에 따라 해가 뜨는 시각이 조금 달라서, 고른 지역의 경도만큼 태어난 시각을 보정해요. 모르시면 ‘잘 모름 (서울 기준)’을 골라 주세요.</div>
+      <div class="help" id="regionNote" style="display:none;color:#8a6a12;font-weight:700">태어난 시각을 모르면 지역은 서울 기준으로 계산해요.</div>
     </div>
 
     <div class="field">
@@ -205,6 +254,7 @@
   <section class="step2" id="step2" aria-live="polite">
     <div class="q">이 주소로 보내 드릴게요. 맞나요?</div>
     <div class="addr" id="step2Addr">h***@gmail.com</div>
+    <div class="step2info" id="step2Info"></div>
     <div class="help">「<span id="step2Type">내 유형</span>」 미니 리포트(PDF 4쪽)를 이 주소로 보내 드려요.</div>
     <button type="button" class="primary" id="confirmSend">이 주소로 보내기</button>
     <button type="button" class="ghost" id="editAgain">다시 적기</button>
@@ -280,10 +330,15 @@ var CONSENT_VERSION = 'v1.0';
     });
   });
 
-  /* ── 모름 체크 시 시각 입력 잠금 ── */
+  /* ── 모름 체크 시 오전/오후 · 시 · 분 · 지역 잠금 ── */
   $('hourUnknown').addEventListener('change', function(){
-    $('hour').disabled = this.checked;
-    if (this.checked) { $('hour').value = ''; hideErr('hourErr'); }
+    var dis = this.checked;
+    document.querySelectorAll('input[name=ampm]').forEach(function(r){ r.disabled = dis; });
+    $('hourSel').disabled = dis;
+    $('minSel').disabled = dis;
+    $('region').disabled = dis;
+    $('regionNote').style.display = dis ? 'block' : 'none';
+    if (dis) hideErr('hourErr');
   });
 
   /* ── 필수 동의 체크해야 버튼 활성 ── */
@@ -322,17 +377,41 @@ var CONSENT_VERSION = 'v1.0';
     else hint.style.display='none';
   });
 
-  /* ── 시각 정규화 (1030 / 10:30 / 10시30분 → 10:30) ── */
-  function normHour(s){
-    s = (s||'').trim();
-    if (!s) return '';
-    s = s.replace(/[^0-9:]/g, '');
-    var m = s.match(/^(\d{1,2}):?(\d{2})$/);
-    if (!m) return 'INVALID';
-    var hh = Number(m[1]), mm = Number(m[2]);
-    if (hh > 23 || mm > 59) return 'INVALID';
-    return ('0'+hh).slice(-2) + ':' + ('0'+mm).slice(-2);
+  /* ── 오전/오후 · 시(1~12) · 분(00~59) 선택지 채우기 ── */
+  (function(){
+    var hs = $('hourSel'), ms = $('minSel');
+    hs.add(new Option('시', ''));
+    for (var h = 1; h <= 12; h++) hs.add(new Option(h + '시', String(h)));
+    ms.add(new Option('분', ''));
+    for (var m = 0; m < 60; m++) { var mm = ('0' + m).slice(-2); ms.add(new Option(mm + '분', mm)); }
+  })();
+  ['hourSel', 'minSel'].forEach(function(id){ $(id).addEventListener('change', function(){ hideErr('hourErr'); }); });
+  document.querySelectorAll('input[name=ampm]').forEach(function(r){ r.addEventListener('change', function(){ hideErr('hourErr'); }); });
+
+  /* ── 오전/오후 + 시(1~12) + 분(00~59) → 24시간 'HH:MM' (Code.gs 로 보내는 기존 형식 그대로) ──
+     오전 12:15 → 00:15 · 오후 12:15 → 12:15 · 오후 5:30 → 17:30 · 오전 9:05 → 09:05 */
+  function to24(ampm, h12, mm){
+    if (ampm !== 'am' && ampm !== 'pm') return 'INVALID';
+    if (h12 === '' || h12 == null || mm === '' || mm == null) return 'INVALID';
+    var h = Number(h12), m = Number(mm);
+    if (Math.floor(h) !== h || Math.floor(m) !== m || !(h >= 1 && h <= 12) || !(m >= 0 && m <= 59)) return 'INVALID';
+    if (ampm === 'am') h = (h === 12) ? 0 : h;
+    else h = (h === 12) ? 12 : h + 12;
+    return ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2);
   }
+  /* 화면용: ('am','12','15') → '오전 12:15' */
+  function fmt12(ampm, h12, mm){
+    if (ampm !== 'am' && ampm !== 'pm') return '';
+    var h = Number(h12), m = Number(mm);
+    if (h12 === '' || h12 == null || !(h >= 1 && h <= 12)) return '';
+    if (mm === '' || mm == null) m = 0;
+    if (!(m >= 0 && m <= 59)) return '';
+    return (ampm === 'am' ? '오전 ' : '오후 ') + h + ':' + ('0' + m).slice(-2);
+  }
+  /* 태어난 지역(고향) 경도 보정표 — Code.gs REGION_TABLE · TypeCalc.gs KR_LON_BY_REGION 과 같은 값 */
+  var REGION_LABEL = { seoul:'서울·경기·인천', gangwon:'강원', chungcheong:'충청·대전·세종', jeolla:'전라·광주', gyeongbuk:'경북·대구', busan:'경남·부산·울산', jeju:'제주', unknown:'잘 모름 (서울 기준)' };
+  var REGION_LON = { seoul:126.98, gangwon:128.40, chungcheong:127.38, jeolla:126.85, gyeongbuk:128.60, busan:129.04, jeju:126.53, unknown:126.98 };
+  window.__giftAmpm = { to24: to24, fmt12: fmt12, REGION_LABEL: REGION_LABEL, REGION_LON: REGION_LON };
 
   /* ── 검증 후 2중 확인 단계로 ── */
   $('giftForm').addEventListener('submit', function(ev){
@@ -346,11 +425,17 @@ var CONSENT_VERSION = 'v1.0';
     if (!birth || new Date(birth + 'T00:00:00') >= today) { showErr('birthErr'); ok = false; }
     else if (ageOf(birth) < 14) { showErr('ageErr'); ok = false; }
     var hourUnknown = $('hourUnknown').checked;
+    var ampm = (document.querySelector('input[name=ampm]:checked') || {}).value || '';
+    var h12 = $('hourSel').value, mm = $('minSel').value;
     var hour = '';
-    if (!hourUnknown && $('hour').value.trim()) {
-      hour = normHour($('hour').value);
-      if (hour === 'INVALID') { showErr('hourErr'); ok = false; }
-    } else { hourUnknown = true; }
+    if (!hourUnknown && !ampm && !h12 && !mm) { hourUnknown = true; }   /* 아무것도 안 골랐으면 시각 모름(기존 빈칸과 동일) */
+    if (!hourUnknown) {
+      if (!ampm || !h12 || !mm) { showErr('hourErr'); ok = false; }
+      else {
+        hour = to24(ampm, h12, mm);
+        if (hour === 'INVALID') { showErr('hourErr'); ok = false; }
+      }
+    }
     var e1 = normEmail($('email').value), e2 = normEmail($('email2').value);
     if (!EMAIL_RE.test(e1)) { showErr('emailErr'); ok = false; }
     if (e1 !== e2) { showErr('email2Err'); ok = false; }
@@ -359,6 +444,9 @@ var CONSENT_VERSION = 'v1.0';
 
     var cal = document.querySelector('input[name=cal]:checked').value;
     var genderEl = document.querySelector('input[name=gender]:checked');
+    var regEl = $('region');
+    var regionCode = hourUnknown ? '' : regEl.value;               /* 시각 모름이면 지역 미입력(서울 기준) */
+    var regionLon = (regionCode && REGION_LON[regionCode] !== undefined) ? REGION_LON[regionCode] : null;
     lastPayload = {
       action: 'request',
       code: code,
@@ -368,6 +456,8 @@ var CONSENT_VERSION = 'v1.0';
       hour: hourUnknown ? '모름' : hour,
       hourUnknown: hourUnknown,
       hourExact: (!hourUnknown && !!hour),
+      region: regionCode,          /* 지역 코드(예: busan) — 구버전 Code.gs 는 이 필드를 무시해도 오류 0 */
+      lon: regionLon,              /* 경도(예: 129.04) — TypeCalc.gs 진태양시 보정용 */
       gender: genderEl ? genderEl.value : '',
       email: e1,
       agreeRequired: true,
@@ -379,6 +469,14 @@ var CONSENT_VERSION = 'v1.0';
       clientTime: new Date().toISOString()
     };
     $('step2Addr').textContent = maskEmail(e1);
+    var calTxt = cal === 'lunar' ? ($('leap').checked ? '음력 윤달' : '음력') : '양력';
+    var infoParts = [birth + ' (' + calTxt + ')'];
+    if (hourUnknown) { infoParts.push('태어난 시각 모름'); }
+    else {
+      infoParts.push(fmt12(ampm, h12, mm) + ' (' + hour + ')');
+      infoParts.push(REGION_LABEL[regionCode] || REGION_LABEL.seoul);
+    }
+    $('step2Info').textContent = infoParts.join(' · ');
     $('step2').classList.add('show');
     $('step2').scrollIntoView({behavior:'smooth', block:'center'});
   });
@@ -448,7 +546,7 @@ var CONSENT_VERSION = 'v1.0';
       TOO_MANY: '같은 주소로는 30일에 3번까지 보내 드려요. 잠시 후 다시 신청해 주세요.',
       INVALID_EMAIL: '이메일 주소를 다시 확인해 주세요.',
       INVALID_BIRTH: '태어난 날짜를 다시 확인해 주세요.',
-      INVALID_HOUR: '시각은 0~23시 사이로 적어 주세요. 예: 10:30',
+      INVALID_HOUR: '태어난 시각을 다시 확인해 주세요.',
       CONSENT: 'PDF를 보내 드리려면 위 동의가 필요해요.',
       NOT_FOUND: '신청 기록을 찾을 수 없어요. 처음부터 다시 신청해 주세요.',
       SEND_FAIL: '메일을 보내는 데 문제가 생겼어요. 잠시 후 다시 시도해 주세요.',
