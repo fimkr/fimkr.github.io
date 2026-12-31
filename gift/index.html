@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 4대 기질 유형 진단 · 4쪽 미니 리포트 · FIM 개운연구소</title>
+<meta name="description" content="태어난 날과 시간으로 보는 4대 기질 유형(출원중). 4쪽 미니 리포트를 이메일로 무료로 보내 드려요. 무료 · 1인 1회 · 2027년 12월 31일까지.">
+<style>
+  :root{--ink:#1f2d27;--deep:#17362a;--green:#2d6a4b;--blue:#2d5f86;--red:#b3433a;--gold:#b98a1e;--line:#d7e2dc;--soft:#f4f8f5;--muted:#5d6e64;--err:#b3433a;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;color:var(--ink);background:#f6f8f6;line-height:1.65;letter-spacing:-.01em;font-size:16px}
+  .ribbon{display:flex;height:6px;position:sticky;top:0;z-index:9}.ribbon i{flex:1}
+  .ribbon i:nth-child(1){background:var(--blue)}.ribbon i:nth-child(2){background:var(--green)}.ribbon i:nth-child(3){background:var(--red)}.ribbon i:nth-child(4){background:var(--gold)}.ribbon i:nth-child(5){background:#22352c}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 6px}
+  .brand{font-weight:800;color:var(--deep);text-decoration:none;font-size:16px}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:0}
+  .hero{padding:14px 0 6px}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--green);border-radius:999px;padding:4px 12px}
+  h1{font-family:'Noto Serif CJK KR','Noto Serif KR',serif;font-weight:400;font-size:31px;line-height:1.3;color:var(--deep);margin:12px 0 8px;letter-spacing:-.02em;word-break:keep-all}
+  .sub{font-size:15.5px;color:#2b3c33;word-break:keep-all}
+  .topline{margin-top:12px;background:#eaf3ee;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;color:#1f4634;text-align:center;word-break:keep-all}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:16px;box-shadow:0 2px 10px rgba(31,70,52,.04)}
+  .card h2{font-size:17px;color:var(--deep);margin-bottom:10px;letter-spacing:-.02em}
+  .gets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .get{border:1px solid #e3ece7;border-radius:12px;padding:10px 12px;background:#fbfdfc}
+  .get b{display:block;font-size:10.5px;color:var(--green);letter-spacing:.04em;margin-bottom:2px}
+  .get span{font-size:14.5px;word-break:keep-all}
+  /* form */
+  .field{margin-top:14px}
+  .field:first-child{margin-top:0}
+  label.lb{display:block;font-size:14.5px;font-weight:700;color:#22405a;margin-bottom:5px}
+  .req{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--green);border-radius:4px;padding:0 5px;margin-right:5px;vertical-align:1px}
+  .opt{display:inline-block;font-size:11px;font-weight:700;color:#22405a;background:#e8eef4;border-radius:4px;padding:0 5px;margin-right:5px;vertical-align:1px}
+  input[type=text],input[type=date],input[type=email],input[type=tel],select{width:100%;height:48px;border:1.5px solid #c9d8d0;border-radius:10px;padding:0 12px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+  input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(45,106,75,.14)}
+  .row{display:flex;gap:8px;align-items:center}
+  .row > *{flex:1}
+  .radios{display:flex;gap:8px}
+  .radio{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border:1.5px solid #c9d8d0;border-radius:10px;font-size:14.5px;cursor:pointer;background:#fff;user-select:none}
+  .radio input{accent-color:var(--green);width:16px;height:16px}
+  .radio:has(input:checked){border-color:var(--green);background:#eef6f1;font-weight:700;color:#1f4634}
+  .checkrow{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px;color:#3d4c44}
+  .checkrow input{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}
+  .help{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+  .err{font-size:13px;color:var(--err);margin-top:4px;font-weight:700;display:none}
+  .err.show{display:block}
+  .codebadge{font-size:12.5px;color:#1f4634;background:#eaf3ee;border-radius:8px;padding:4px 9px;display:none;margin-top:4px;font-weight:700}
+  .codebadge.show{display:inline-block}
+  .codehead{display:flex;justify-content:space-between;align-items:center}
+  /* consent */
+  .consent{border:1px solid var(--line);border-radius:12px;padding:12px 12px;margin-top:14px;background:#fbfdfc}
+  .consent label{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.55;cursor:pointer;word-break:keep-all}
+  .consent input{width:19px;height:19px;accent-color:var(--green);flex:0 0 auto;margin-top:2px}
+  .consent .ct{font-weight:700;color:#17362a}
+  .consent .cd{font-size:12.5px;color:var(--muted);display:block;margin-top:2px;line-height:1.55}
+  .consent + .consent{margin-top:8px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+  .turnstile{margin-top:12px;min-height:0}
+  button.primary{width:100%;height:56px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:18px;font-weight:800;font-family:inherit;letter-spacing:-.01em;cursor:pointer;margin-top:16px}
+  button.primary:disabled{background:#b9c9c0;cursor:not-allowed}
+  button.ghost{width:100%;height:48px;border:1.5px solid var(--green);border-radius:10px;background:#fff;color:#1f4634;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:10px}
+  .sendl{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+  .step2{display:none;border:1.5px solid var(--green);background:#f3faf6;border-radius:14px;padding:16px;margin-top:14px}
+  .step2.show{display:block}
+  .step2 .q{font-size:15.5px;font-weight:700;color:#17362a;word-break:keep-all}
+  .step2 .addr{font-size:20px;font-weight:800;color:#1f4634;margin:6px 0 2px;word-break:break-all}
+  .done{display:none;background:#fff;border:1.5px solid var(--green);border-radius:16px;padding:22px 18px;margin-top:16px}
+  .done.show{display:block}
+  .done h2{font-family:'Noto Serif CJK KR','Noto Serif KR',serif;font-weight:400;font-size:26px;color:var(--deep);margin-bottom:8px}
+  .done .tname{font-size:22px;font-weight:800;color:var(--green)}
+  .done p{font-size:15px;margin-top:8px;word-break:keep-all}
+  .done .spam{background:#f4f8f5;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14px;margin-top:12px}
+  /* teaser */
+  .teaser{background:#22352c;color:#fff;border-radius:16px;padding:20px 18px;margin-top:16px}
+  .teaser .tk{font-size:13px;font-weight:700;color:#f0d48a;letter-spacing:.02em}
+  .teaser h2{font-family:'Noto Serif CJK KR','Noto Serif KR',serif;font-weight:400;font-size:24px;line-height:1.35;margin-top:6px;word-break:keep-all}
+  .teaser p{font-size:14.5px;opacity:.92;margin-top:8px;word-break:keep-all}
+  .teaser .go{display:inline-block;margin-top:12px;background:#f0d48a;color:#22352c;font-weight:800;border-radius:10px;padding:10px 16px;text-decoration:none;font-size:15px}
+  .foot{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.75}
+  .foot a{color:#1f4634;font-weight:700}
+  .foot .ph{display:inline-block;background:#fff3c4;border-bottom:1px dashed var(--gold);padding:0 3px;color:#7a5a00;font-weight:700}
+  .co{margin-top:12px;font-size:11.5px;color:#7b8a82;line-height:1.7;word-break:keep-all}
+  @media (max-width:420px){h1{font-size:26px}.gets{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ribbon"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://fim.kr/">FIM 개운연구소<small>fim.kr</small></a>
+  </header>
+
+  <section class="hero">
+    <span class="badge">FIM 4대 기질 유형(출원중) · 무료 미니 리포트</span>
+    <h1>타고난 나는 어떤 사람일까요?</h1>
+    <p class="sub">태어난 날과 시간으로 보는 ‘4대 기질 유형’이에요. 질문에 답하는 설문이 아니라, 태어난 날짜와 시간으로 계산하는 참고 틀이에요. 결과는 4쪽 미니 리포트로 이메일로 보내 드려요.</p>
+    <div class="topline">4쪽 미니 리포트를 이메일로 보내 드려요 · 무료 · 1인 1회 · 2027년 12월 31일까지</div>
+  </section>
+
+  <section class="card">
+    <h2>무료로 받는 것</h2>
+    <div class="gets">
+      <div class="get"><b>1쪽</b><span>타고난 나의 유형 이름과 네 가지 축</span></div>
+      <div class="get"><b>2쪽</b><span>잘 맞는 자리 · 지치기 쉬운 순간 · 공유용 카드</span></div>
+      <div class="get"><b>3쪽</b><span>왜 설문 대신 태어난 날짜와 시간인지, 네 가지 축 설명</span></div>
+      <div class="get"><b>4쪽</b><span>‘2027년의 나’는 어떻게 다른지 미리 보기</span></div>
+    </div>
+  </section>
+
+  <!-- 오픈 전 안내: Apps Script 웹앱 URL·계산 엔진 연결 전에는 신청 폼을 숨기고 안내만 표시 (2026-12-31 배포본 전용 · 패키지 원본 site/gift/index.html 에는 없음) -->
+  <section class="card" id="preopen" style="border:1.5px solid var(--gold);background:#fffaf0">
+    <h2 style="color:#7a5a00">2027년 1월 1일 오픈 준비 중이에요</h2>
+    <p style="font-size:15px;word-break:keep-all">지금은 무료 미니 리포트를 보내 드릴 접수·발송 연결을 마무리하고 있어요. 창구가 열리면 이 페이지에서 바로 신청하실 수 있어요.</p>
+    <p style="font-size:14px;color:var(--muted);margin-top:8px;word-break:keep-all">문의: 010-9936-0479 (문자 우선) · <a href="mailto:imdkimmann@gmail.com" style="color:#1f4634;font-weight:700">imdkimmann@gmail.com</a></p>
+  </section>
+
+  <!-- ══════════════ 신청 폼 ══════════════ -->
+  <form class="card" id="giftForm" novalidate autocomplete="on" style="display:none">
+    <h2>무료 미니 리포트 신청</h2>
+
+    <div class="field">
+      <label class="lb" for="code"><span class="req">필수</span>무료 진단 코드</label>
+      <div class="codehead">
+        <input type="text" id="code" name="code" maxlength="12" inputmode="text" autocapitalize="characters" placeholder="예: 안내받은 코드" aria-describedby="codeHelp codeErr">
+      </div>
+      <div class="help" id="codeHelp">링크로 들어오시면 코드가 저절로 채워져요. 직접 입력하셔도 돼요.</div>
+      <span class="codebadge" id="codeBadge"></span>
+      <div class="err" id="codeErr">이 코드는 지금 쓸 수 없어요. 코드를 확인해 주세요.</div>
+    </div>
+
+    <div class="field">
+      <label class="lb" for="birth"><span class="req">필수</span>태어난 날</label>
+      <input type="date" id="birth" name="birth" min="1900-01-01" aria-describedby="birthErr">
+      <div class="radios" style="margin-top:8px" role="radiogroup" aria-label="양력 음력">
+        <label class="radio"><input type="radio" name="cal" value="solar" checked>양력</label>
+        <label class="radio"><input type="radio" name="cal" value="lunar">음력</label>
+      </div>
+      <label class="checkrow" id="leapRow" style="display:none"><input type="checkbox" id="leap" name="leap">음력 윤달이에요</label>
+      <div class="err" id="birthErr">태어난 날짜를 다시 확인해 주세요.</div>
+      <div class="err" id="ageErr">만 14세 미만은 받지 않아요. 법정대리인의 동의가 필요해 이 화면에서는 접수할 수 없어요.</div>
+    </div>
+
+    <div class="field">
+      <label class="lb" for="hour"><span class="opt">선택</span>태어난 시각</label>
+      <div class="row">
+        <input type="text" id="hour" name="hour" maxlength="5" inputmode="numeric" placeholder="예: 10:30 (24시간)" aria-describedby="hourHelp hourErr" style="flex:2">
+        <label class="checkrow" style="flex:0 0 auto;margin-top:0"><input type="checkbox" id="hourUnknown" name="hourUnknown">모름</label>
+      </div>
+      <div class="help" id="hourHelp">태어난 시각을 모르면 일부 축이 달라질 수 있어요. 모르시면 ‘모름’을 골라 주세요.</div>
+      <div class="err" id="hourErr">시각은 0~23시 사이로 적어 주세요. 예: 10:30</div>
+    </div>
+
+    <div class="field">
+      <label class="lb"><span class="opt">선택</span>성별</label>
+      <div class="radios" role="radiogroup" aria-label="성별">
+        <label class="radio"><input type="radio" name="gender" value="남">남</label>
+        <label class="radio"><input type="radio" name="gender" value="여">여</label>
+        <label class="radio"><input type="radio" name="gender" value="" checked>선택 안 함</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lb" for="email"><span class="req">필수</span>이메일 (리포트를 받을 주소)</label>
+      <input type="email" id="email" name="email" inputmode="email" autocomplete="email" placeholder="example@fim.kr" aria-describedby="emailErr">
+      <div class="err" id="emailErr">이메일 주소를 다시 확인해 주세요.</div>
+      <div class="help" id="emailHint" style="display:none;color:#8a6a12;font-weight:700"></div>
+    </div>
+
+    <div class="field">
+      <label class="lb" for="email2"><span class="req">필수</span>이메일 한 번 더</label>
+      <input type="email" id="email2" name="email2" inputmode="email" autocomplete="email" placeholder="한 번 더 적어 주세요">
+      <div class="err" id="email2Err">두 이메일 주소가 서로 달라요. 다시 확인해 주세요.</div>
+    </div>
+
+    <!-- 숨은 허니팟 (사람에게는 보이지 않아요) -->
+    <div class="hp" aria-hidden="true">
+      <label for="website">웹사이트</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="consent">
+      <label>
+        <input type="checkbox" id="agreeRequired" name="agreeRequired">
+        <span><span class="ct">[필수] 개인정보 수집·이용에 동의합니다</span>
+        <span class="cd">목적: 미니 리포트 이메일 발송 및 기질 통계 작성 · 항목: 이메일 주소, 태어난 날·태어난 시각, 성별(선택), 무료 진단 코드 · 보관: 발송 후 1년(통계 3년) · 동의를 거부하실 수 있으며, 거부하시면 무료 리포트를 보내 드릴 수 없어요.</span></span>
+      </label>
+    </div>
+    <div class="consent">
+      <label>
+        <input type="checkbox" id="agreeMarketing" name="agreeMarketing">
+        <span><span class="ct">[선택] 올해 달라진 성향·이벤트·할인 소식 받기</span>
+        <span class="cd">선택 항목이에요 — 체크 안 하셔도 리포트는 그대로 보내 드려요.</span></span>
+      </label>
+    </div>
+
+    <!-- Cloudflare Turnstile 슬롯 (배포 시 sitekey 를 넣고 아래 주석의 스크립트를 켭니다) -->
+    <div class="turnstile" id="turnstile-slot" data-sitekey="TURNSTILE_SITE_KEY_확인_칸">
+      <!-- 배포 시:
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <div class="cf-turnstile" data-sitekey="TURNSTILE_SITE_KEY_확인_칸" data-language="ko"></div>
+      -->
+    </div>
+
+    <button type="submit" class="primary" id="submitBtn" disabled>무료 미니 리포트 받기</button>
+    <div class="err" id="agreeErr" style="text-align:center">PDF를 보내 드리려면 위 동의가 필요해요.</div>
+    <div class="sendl">보내 드리는 데 1~2분 정도 걸려요 · 하루 발송 수가 정해져 있어요</div>
+  </form>
+
+  <!-- 이메일 2중 확인 단계 -->
+  <section class="step2" id="step2" aria-live="polite">
+    <div class="q">이 주소로 보내 드릴게요. 맞나요?</div>
+    <div class="addr" id="step2Addr">h***@gmail.com</div>
+    <div class="help">「<span id="step2Type">내 유형</span>」 미니 리포트(PDF 4쪽)를 이 주소로 보내 드려요.</div>
+    <button type="button" class="primary" id="confirmSend">이 주소로 보내기</button>
+    <button type="button" class="ghost" id="editAgain">다시 적기</button>
+  </section>
+
+  <!-- 완료 화면 -->
+  <section class="done" id="done" aria-live="polite">
+    <h2 id="doneTitle">보내 드릴게요!</h2>
+    <p>「<span class="tname" id="doneType">내 유형</span>」 미니 리포트를 <b id="doneMasked">h***@gmail.com</b> 으로 보내는 중이에요.</p>
+    <p>1~2분 안에 받은편지함을 확인해 주세요.</p>
+    <div class="spam">받은편지함에 없으면 <b>스팸함</b>도 한 번 확인해 주세요. 첨부 파일은 4쪽 PDF(2MB 이하)예요.</div>
+    <button type="button" class="ghost" id="resendBtn">다시 보내 주세요</button>
+    <div class="sendl" id="resendMsg"></div>
+  </section>
+
+  <!-- 2027년의 나 티저 -->
+  <section class="teaser">
+    <div class="tk">타고난 나는 여기까지.</div>
+    <h2>‘2027년의 나’는<br>따로 있어요!</h2>
+    <p>지금 흐르는 10년 흐름과 2027년 기운을 함께 얹으면, 겉으로 드러나는 모습은 달라지기 쉬워요. 타고난 성향과 ‘2027년의 나’가 어디서 얼마나 달라지는지가 유료 리포트의 핵심이에요.</p>
+    <a class="go" href="https://fim.kr/order/">‘2027년의 나’ 전체 리포트 보기 →</a>
+  </section>
+
+  <div class="foot">
+    <p>· 받는 것: 이메일 주소, 태어난 날·태어난 시각·성별 · 보관: PDF를 보낸 뒤 1년(그 뒤에는 지워요)</p>
+    <p>· 만 14세 미만은 받지 않아요 · <a href="/privacy/">개인정보 처리방침</a> · <a href="/terms/">이용약관</a></p>
+    <p>· 무료 기간: 2027년 12월 31일까지 (기간이 바뀌면 이 페이지에 다시 안내해요)</p>
+    <p>· 이 결과는 태어난 날 그대로의 성향을 보는 참고 틀이며, 의학·법률·투자 판단을 대신하지 않습니다.</p>
+    <p class="co">휨 · 대표 김만 · 사업자등록번호 412-27-02120 · 경기도 고양시 덕양구 은빛로29번길 47-7, 비02호(화정동) · 문의 010-9936-0479 (문자 우선) · 특허출원(심사중) 제10-2026-0279119호</p>
+    <p class="co">문의 이메일: <a href="mailto:imdkimmann@gmail.com">imdkimmann@gmail.com</a></p>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   FIM 무료 4대 기질 진단 — 웹폼 스크립트 (정적 · 외부 전송은 Apps Script 하나만)
+   배포 전에 아래 두 값만 채우면 됩니다.
+   ═══════════════════════════════════════════════════════════════ */
+var APPS_SCRIPT_URL = 'APPS_SCRIPT_WEB_APP_URL_확인_칸';   /* Apps Script 웹앱 /exec 주소 */
+var TURNSTILE_SITE_KEY = '';                               /* Cloudflare Turnstile sitekey (비우면 허니팟만) */
+var CONSENT_VERSION = 'v1.0';
+
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var openedAt = Date.now();
+  var lastPayload = null;      /* 2중 확인 단계에서 보낼 내용 */
+  var lastResponseId = null;   /* 재발송에 쓰는 응답ID */
+
+  /* ── ?c= 쿠폰 코드 자동 입력 ── */
+  try {
+    var q = new URLSearchParams(location.search);
+    var c = (q.get('c') || '').trim().toUpperCase();
+    if (c) {
+      $('code').value = c;
+      $('codeBadge').textContent = '이 코드로 신청돼요: ' + c;
+      $('codeBadge').classList.add('show');
+    }
+  } catch (e) {}
+
+  /* ── 어제 날짜(KST)를 최대값으로 ── */
+  (function(){
+    var now = new Date(Date.now() + 9*3600*1000);  /* KST 벽시계 */
+    now.setUTCDate(now.getUTCDate() - 1);
+    var y = now.getUTCFullYear(), m = ('0'+(now.getUTCMonth()+1)).slice(-2), d = ('0'+now.getUTCDate()).slice(-2);
+    $('birth').max = y + '-' + m + '-' + d;
+  })();
+
+  /* ── 음력 선택 시 윤달 체크 표시 ── */
+  document.querySelectorAll('input[name=cal]').forEach(function(r){
+    r.addEventListener('change', function(){
+      $('leapRow').style.display = (document.querySelector('input[name=cal]:checked').value === 'lunar') ? 'flex' : 'none';
+    });
+  });
+
+  /* ── 모름 체크 시 시각 입력 잠금 ── */
+  $('hourUnknown').addEventListener('change', function(){
+    $('hour').disabled = this.checked;
+    if (this.checked) { $('hour').value = ''; hideErr('hourErr'); }
+  });
+
+  /* ── 필수 동의 체크해야 버튼 활성 ── */
+  function syncBtn(){ $('submitBtn').disabled = !$('agreeRequired').checked; }
+  $('agreeRequired').addEventListener('change', function(){ syncBtn(); if (this.checked) hideErr('agreeErr'); });
+  syncBtn();
+
+  /* ── 오류 표시 helpers ── */
+  function showErr(id){ $(id).classList.add('show'); }
+  function hideErr(id){ $(id).classList.remove('show'); }
+  function clearErrs(){ ['codeErr','birthErr','ageErr','hourErr','emailErr','email2Err'].forEach(hideErr); }
+
+  /* ── 이메일 검증 ── */
+  var EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+  var TYPO = {'gmial.com':'gmail.com','gamil.com':'gmail.com','gmai.com':'gmail.com','naver.con':'naver.com','nvaer.com':'naver.com','daum.con':'daum.net','kakao.con':'kakao.com','hanmail.con':'hanmail.net'};
+  function normEmail(e){ return (e||'').trim().toLowerCase(); }
+  function maskEmail(e){
+    var p = normEmail(e).split('@');
+    if (p.length !== 2) return '';
+    var name = p[0]; var head = name.slice(0, 1);
+    return head + '***@' + p[1];
+  }
+  function ageOf(birthStr){
+    var b = new Date(birthStr + 'T00:00:00'); var t = new Date();
+    var a = t.getFullYear() - b.getFullYear();
+    var m = t.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+    return a;
+  }
+
+  $('email').addEventListener('input', function(){
+    var v = normEmail(this.value); var hint = $('emailHint');
+    if (!v) { hint.style.display='none'; return; }
+    var dom = v.split('@')[1] || '';
+    if (TYPO[dom]) { hint.textContent = '혹시 ' + TYPO[dom] + '을 잘못 적으셨나요?'; hint.style.display='block'; }
+    else hint.style.display='none';
+  });
+
+  /* ── 시각 정규화 (1030 / 10:30 / 10시30분 → 10:30) ── */
+  function normHour(s){
+    s = (s||'').trim();
+    if (!s) return '';
+    s = s.replace(/[^0-9:]/g, '');
+    var m = s.match(/^(\d{1,2}):?(\d{2})$/);
+    if (!m) return 'INVALID';
+    var hh = Number(m[1]), mm = Number(m[2]);
+    if (hh > 23 || mm > 59) return 'INVALID';
+    return ('0'+hh).slice(-2) + ':' + ('0'+mm).slice(-2);
+  }
+
+  /* ── 검증 후 2중 확인 단계로 ── */
+  $('giftForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    clearErrs();
+    var ok = true;
+    var code = ($('code').value || '').trim().toUpperCase();
+    if (code.length < 3) { showErr('codeErr'); ok = false; }
+    var birth = $('birth').value;
+    var today = new Date(); today.setHours(0,0,0,0);
+    if (!birth || new Date(birth + 'T00:00:00') >= today) { showErr('birthErr'); ok = false; }
+    else if (ageOf(birth) < 14) { showErr('ageErr'); ok = false; }
+    var hourUnknown = $('hourUnknown').checked;
+    var hour = '';
+    if (!hourUnknown && $('hour').value.trim()) {
+      hour = normHour($('hour').value);
+      if (hour === 'INVALID') { showErr('hourErr'); ok = false; }
+    } else { hourUnknown = true; }
+    var e1 = normEmail($('email').value), e2 = normEmail($('email2').value);
+    if (!EMAIL_RE.test(e1)) { showErr('emailErr'); ok = false; }
+    if (e1 !== e2) { showErr('email2Err'); ok = false; }
+    if (!$('agreeRequired').checked) { showErr('agreeErr'); ok = false; }
+    if (!ok) { return; }
+
+    var cal = document.querySelector('input[name=cal]:checked').value;
+    var genderEl = document.querySelector('input[name=gender]:checked');
+    lastPayload = {
+      action: 'request',
+      code: code,
+      birth: birth,
+      cal: cal,
+      leap: cal === 'lunar' ? !!$('leap').checked : false,
+      hour: hourUnknown ? '모름' : hour,
+      hourUnknown: hourUnknown,
+      hourExact: (!hourUnknown && !!hour),
+      gender: genderEl ? genderEl.value : '',
+      email: e1,
+      agreeRequired: true,
+      agreeMarketing: !!$('agreeMarketing').checked,
+      consentVersion: CONSENT_VERSION,
+      website: $('website').value,
+      elapsedMs: Date.now() - openedAt,
+      turnstileToken: (window.turnstile && document.querySelector('[name=cf-turnstile-response]')) ? document.querySelector('[name=cf-turnstile-response]').value : '',
+      clientTime: new Date().toISOString()
+    };
+    $('step2Addr').textContent = maskEmail(e1);
+    $('step2').classList.add('show');
+    $('step2').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  $('editAgain').addEventListener('click', function(){ $('step2').classList.remove('show'); });
+
+  /* ── 실제 전송 ── */
+  $('confirmSend').addEventListener('click', function(){
+    if (!lastPayload) return;
+    var btn = this; btn.disabled = true; btn.textContent = '보내는 중…';
+    post(lastPayload).then(function(res){
+      btn.disabled = false; btn.textContent = '이 주소로 보내기';
+      if (!res || !res.ok) { alertUserError(res); return; }
+      $('step2').classList.remove('show');
+      $('giftForm').style.display = 'none';
+      showDone(res);
+    });
+  });
+
+  function post(payload){
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('확인_칸') >= 0) {
+      return Promise.resolve({ok:false, error:'NOT_CONFIGURED'});
+    }
+    return fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      /* text/plain → CORS preflight 없이 전송 (Apps Script doPost 가 e.postData.contents 로 받음) */
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    }).then(function(r){ return r.json(); }).catch(function(){ return {ok:false, error:'NETWORK'}; });
+  }
+
+  function showDone(res){
+    $('doneType').textContent = res.typeName || '내 유형';
+    $('doneMasked').textContent = res.maskedEmail || '적어 주신 이메일';
+    if (res.status === 'queued') {
+      $('doneTitle').textContent = '오늘 접수 완료!';
+      $('done').querySelector('p').innerHTML = '오늘 보내 드릴 수 있는 양이 다 찼어요. <b>오늘 접수분은 내일 아침에 순서대로</b> 보내 드릴게요.';
+      $('done').querySelectorAll('p')[1].style.display = 'none';
+      $('resendBtn').style.display = 'none';
+    } else {
+      $('doneTitle').textContent = '보내 드릴게요!';
+    }
+    lastResponseId = res.responseId || null;
+    $('done').classList.add('show');
+    $('done').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  $('resendBtn').addEventListener('click', function(){
+    if (!lastResponseId) return;
+    var btn = this; btn.disabled = true;
+    post({action:'resend', responseId: lastResponseId, email: normEmail($('email').value), elapsedMs: Date.now()-openedAt}).then(function(res){
+      btn.disabled = false;
+      $('resendMsg').textContent = (res && res.ok) ? '방금 다시 보내 드렸어요. 1~2분 안에 받은편지함을 확인해 주세요. (스팸함도 한 번 봐 주세요.)' : '다시 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+      $('resendMsg').style.color = (res && res.ok) ? '#1f4634' : '#b3433a';
+    });
+  });
+
+  function alertUserError(res){
+    var code = res && res.error ? res.error : 'UNKNOWN';
+    var msg = ({
+      NOT_CONFIGURED: '지금은 접수 창구가 열려 있지 않아요. 잠시 후 다시 시도해 주세요.',
+      INVALID_CODE: '이 코드는 지금 쓸 수 없어요. 코드를 확인해 주세요.',
+      CODE_EXPIRED: '이 코드는 기간이 끝났어요. 새 코드를 안내받아 주세요.',
+      CODE_LIMIT: '이 코드는 오늘 접수가 다 찼어요. 내일 다시 신청해 주세요.',
+      DAILY_EMAIL: '오늘은 이미 받으셨어요. 내일 다시 신청해 주세요.',
+      TOO_MANY: '같은 주소로는 30일에 3번까지 보내 드려요. 잠시 후 다시 신청해 주세요.',
+      INVALID_EMAIL: '이메일 주소를 다시 확인해 주세요.',
+      INVALID_BIRTH: '태어난 날짜를 다시 확인해 주세요.',
+      INVALID_HOUR: '시각은 0~23시 사이로 적어 주세요. 예: 10:30',
+      CONSENT: 'PDF를 보내 드리려면 위 동의가 필요해요.',
+      NOT_FOUND: '신청 기록을 찾을 수 없어요. 처음부터 다시 신청해 주세요.',
+      SEND_FAIL: '메일을 보내는 데 문제가 생겼어요. 잠시 후 다시 시도해 주세요.',
+      SERVER: '잠시 후 다시 시도해 주세요.',
+      BAD_REQUEST: '다시 시도해 주세요.',
+      UNDER_14: '만 14세 미만은 받지 않아요.',
+      BOT: '잠시 후 다시 시도해 주세요.',
+      RATE: '요청이 너무 잦아요. 잠시 후 다시 시도해 주세요.',
+      ENGINE: '지금은 유형을 계산할 수 없어요. 잠시 후 다시 시도해 주세요.',
+      NETWORK: '연결이 불안정해요. 잠시 후 다시 시도해 주세요.'
+    })[code] || '잠시 후 다시 시도해 주세요.';
+    alert(msg);
+  }
+})();
+</script>
+</body>
+</html>
