@@ -237,6 +237,8 @@ footer a{color:var(--ink-2)}
 .seg span b{font-weight:800}
 .seg span s{font-weight:600;color:var(--muted);text-decoration:line-through;font-size:11.5px;margin-left:4px}
 .foot-lines{margin-top:8px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:#1c232b;color:#f3efe4;font-size:13.5px;line-height:1.55;font-weight:600;text-align:center;box-shadow:0 14px 34px -14px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:9999}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 <link rel="stylesheet" href="/assets/glossary/glossary-popup.css">
 </head>
@@ -354,7 +356,7 @@ footer a{color:var(--ink-2)}
         <div class="field"><label for="name">성함</label><input id="name" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="20"></div>
         <div class="field"><label for="gender">성별</label>
           <div class="seg" role="radiogroup" aria-label="성별">
-            <label><input type="radio" name="gender" value="남" checked><span>남</span></label>
+            <label><input type="radio" name="gender" value="남"><span>남</span></label>
             <label><input type="radio" name="gender" value="여"><span>여</span></label>
           </div>
         </div>
@@ -443,7 +445,7 @@ footer a{color:var(--ink-2)}
         <div class="field"><label for="genderB">성별</label>
           <div class="seg" role="radiogroup" aria-label="상대방 성별">
             <label><input type="radio" name="genderB" value="남"><span>남</span></label>
-            <label><input type="radio" name="genderB" value="여" checked><span>여</span></label>
+            <label><input type="radio" name="genderB" value="여"><span>여</span></label>
           </div>
         </div>
       </div>
@@ -560,9 +562,9 @@ footer a{color:var(--ink-2)}
       <div class="actions">
         <button class="btn ghost" type="button" id="copyAll">신청서 복사</button>
         <a class="btn ghost" id="mailAll" href="mailto:imdkimmann@gmail.com">이메일로 보내기</a>
-        <a class="btn ghost" id="kakaoAll" href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener" style="grid-column:1/-1">카카오톡 채널로 보내기 · FIM 개운연구소</a>
+        <a class="btn ghost" id="kakaoAll" href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener" style="grid-column:1/-1">신청서 복사하고 카카오톡 열기</a>
       </div>
-      <p class="notice">복사한 내용을 <a href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener"><b>카카오톡 채널 ‘FIM 개운연구소’</b></a>나 문자로 보내셔도 됩니다. 문자는 <b>010-9936-0479 (문자 우선)</b>, 이메일은 <b>imdkimmann@gmail.com</b> 으로 접수됩니다.</p>
+      <p class="notice">‘신청서 복사하고 카카오톡 열기’를 누르면 신청서가 먼저 복사된 뒤 <a href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener"><b>카카오톡 채널 ‘FIM 개운연구소’</b></a> 창이 열립니다. 열린 창에 붙여넣어 보내 주세요. 문자는 <b>010-9936-0479 (문자 우선)</b>, 이메일은 <b>imdkimmann@gmail.com</b> 으로도 접수됩니다.</p>
     </section>
 
     <section class="pay" id="paySection">
@@ -579,7 +581,7 @@ footer a{color:var(--ink-2)}
         <div class="line"><span>계좌번호</span><b class="acct" id="acct">325-044-41006</b></div>
         <div class="line"><span>예금주</span><b>김만</b></div>
         <div class="line"><span>입금 금액</span><b id="payAmount">—</b></div>
-        <div class="line disc" id="payDisc"><span>세트에 이미 포함된 그림값 빼기</span><b id="payDiscVal"></b></div>
+        <div class="line disc" id="payDisc"><span id="payDiscLabel">세트에 이미 포함된 그림값 빼기</span><b id="payDiscVal"></b></div>
         <button class="copy" type="button" id="copyAcct">계좌번호 복사</button>
       </div>
       <div class="warnbox">주의사항: 반드시 <b>주문자(신청자) 성함과 동일한 이름</b>으로 송금해 주세요. 입금자명이 다르면 입금 확인이 지연될 수 있습니다.</div>
@@ -610,6 +612,7 @@ footer a{color:var(--ink-2)}
     © 2026 FIM. All rights reserved.
   </footer>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -805,6 +808,7 @@ footer a{color:var(--ink-2)}
     if(addChecked && ADDON_OK.indexOf(it)<0) throw new Error('사주 개운그림 3종 추가는 리포트·작명·개명·아호·아기 낳을 좋은 날 고르기 상품과 함께 신청하실 때만 고를 수 있습니다. 먼저 해당 상품을 골라 주세요.');
     var name=$('name').value.trim();
     if(!name) throw new Error('성함을 넣어 주세요.');
+    if(!(document.querySelector('input[name=gender]:checked')||{}).value) throw new Error('성별을 골라 주세요.');
     var dob=$('dob').value;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(dob)) throw new Error('생년월일을 넣어 주세요.');
     if(!$('unknown').checked&&!$('time').value) throw new Error('태어난 시간을 넣거나 ‘시간 모름’을 체크해 주세요.');
@@ -847,11 +851,13 @@ footer a{color:var(--ink-2)}
     if(NEEDS_B.indexOf(it)>=0){
       var nb=$('nameB').value.trim();
       if(!nb) throw new Error('상대방 성함을 넣어 주세요.');
+      var gB=(document.querySelector('input[name=genderB]:checked')||{}).value||'';
+      if(!gB) throw new Error('상대방 성별을 골라 주세요.');
       var db=$('dobB').value;
       if(!/^\d{4}-\d{2}-\d{2}$/.test(db)) throw new Error('상대방 생년월일을 넣어 주세요.');
       if(!$('unknownB').checked&&!$('timeB').value) throw new Error('상대방 태어난 시간을 넣거나 ‘시간 모름’을 체크해 주세요.');
       d.nameB=nb;d.dobB=db;d.timeB=$('unknownB').checked?'시간 모름':$('timeB').value;
-      d.genderB=(document.querySelector('input[name=genderB]:checked')||{}).value||'';
+      d.genderB=gB;
       d.birthplaceB=$('birthplaceB').value||'미입력';
     }
     if(NEEDS_BABY.indexOf(it)>=0){
@@ -887,8 +893,9 @@ footer a{color:var(--ink-2)}
       out.push('도장·이니셜: '+sealSummary(d));
     }
     if(d.frame){
-      out.push('액자: '+d.frameName+' — 완제품 총액 '+won(d.framePrice)+' (그림·출력·액자·배송 포함 · 무료배송)'+((d.item!=='art'&&d.addon)?' / 추가 그림 '+won(d.artValue)+' 제외':''));
+      out.push('액자: '+d.frameName+' — 완제품 총액 '+won(d.framePrice)+' (그림·출력·액자·배송 포함 · 무료배송)');
       if(d.item==='couple'||d.item==='newname') out.push('세트에 든 그림값 빼기: '+setDiscText(d)+' (액자 완제품 총액에 그림 포함)');
+      else if(d.item!=='art'&&d.addon) out.push('추가 그림값 빼기: '+setDiscText(d)+' (액자 완제품 총액에 그림 포함)');
     }
     if(!d.consult) out.push('발송: '+deliveryText(d));
     out.push('입금 금액: '+(d.consult?'가격 별도 문의 (상담 전용 · 지금 결제 아님)':won(d.total)));
@@ -942,8 +949,9 @@ footer a{color:var(--ink-2)}
       rows.push(['인물 구도',d.poseName]);
       rows.push(['도장·이니셜',sealSummary(d)]);
     }
-    if(d.frame) rows.push(['액자',d.frameName+' · '+won(d.framePrice)+' (그림·출력·액자·배송 포함 완제품 · 무료배송)'+((d.item!=='art'&&d.addon)?' · 추가 그림 '+won(d.artValue)+' 제외':'')]);
+    if(d.frame) rows.push(['액자',d.frameName+' · '+won(d.framePrice)+' (그림·출력·액자·배송 포함 완제품 · 무료배송)']);
     if(d.frame && (d.item==='couple'||d.item==='newname')) rows.push(['세트에 든 그림값 빼기',setDiscText(d)]);
+    if(d.frame && d.item!=='art' && d.addon) rows.push(['추가 그림값 빼기',setDiscText(d)]);
     if(!d.consult) rows.push(['발송',deliveryText(d)]);
     rows.push(['성함',d.name+(d.gender?' · '+d.gender:'')]);
     rows.push(['생년월일',d.dob+' · '+(d.time==='시간 모름'?'시간 모름':d.time)]);
@@ -967,12 +975,16 @@ footer a{color:var(--ink-2)}
     rows.push(['동의',(d.agreePrivacy?'개인정보 수집·이용':'개인정보 미동의')+' · '+(d.agreeRefund?'맞춤제작 취소·환불 안내 확인':'환불 안내 미확인')]);
     var html='';
     rows.forEach(function(r){
-      html+='<div class="r'+(r[0]==='세트에 든 그림값 빼기'?' disc':'')+'"><span class="k">'+r[0]+'</span><span class="v">'+String(r[1]).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'</span></div>';
+      var isDisc=(r[0]==='세트에 든 그림값 빼기'||r[0]==='추가 그림값 빼기');
+      html+='<div class="r'+(isDisc?' disc':'')+'"><span class="k">'+r[0]+'</span><span class="v">'+String(r[1]).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'</span></div>';
     });
     html+='<div class="r total"><span class="k">'+(d.consult?'입금 예정 금액 (상담 뒤 안내)':'입금 금액')+'</span><span class="v">'+(d.consult?'가격 별도 문의 · 상담 전용(지금 결제 아님)':won(d.total))+'</span></div>';
     $('summary').innerHTML=html;
     $('payAmount').textContent=d.consult?'지금 결제 아님 · 상담 뒤 안내':won(d.total);
-    var hasDisc=!!(d.frame && (d.item==='couple'||d.item==='newname'));
+    var hasSetDisc=!!(d.frame && (d.item==='couple'||d.item==='newname'));
+    var hasAddDisc=!!(d.frame && d.item!=='art' && d.addon);
+    var hasDisc=hasSetDisc||hasAddDisc;
+    $('payDiscLabel').textContent=hasSetDisc?'세트에 이미 포함된 그림값 빼기':'추가 그림값 빼기';
     $('payDiscVal').textContent=hasDisc?setDiscText(d):'';
     $('payDisc').classList.toggle('on',hasDisc);
     $('paySection').classList.toggle('consult',!!d.consult);
@@ -997,21 +1009,76 @@ footer a{color:var(--ink-2)}
     }
   });
 
-  function copyText(text,btn){
-    var done=function(){btn.classList.add('done');var old=btn.textContent;btn.textContent='복사됨';setTimeout(function(){btn.classList.remove('done');btn.textContent=old;},1600);};
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done,function(){fallback(text,done);});
-    }else{fallback(text,done);}
+  var toastTimer=null;
+  function toast(msg){
+    var t=$('toast'); if(!t) return;
+    t.textContent=msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove('on');},3200);
   }
-  function fallback(text,done){
+  /* 복사·발송 직전에 현재 입력값으로 다시 검증한다 (성별 미선택 등이면 그 자리에서 멈춤) */
+  function revalidate(){
+    hideErr();
+    try{
+      var d=collect();
+      renderResult(d);
+      return d;
+    }catch(e){
+      var msg=e.message||'입력한 내용을 다시 확인해 주세요.';
+      showErr(msg); toast(msg);
+      return null;
+    }
+  }
+  function fallbackCopy(text){
     var ta=document.createElement('textarea');
-    ta.value=text;ta.style.position='fixed';ta.style.top='-1000px';
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';
     document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');done();}catch(e){}
+    var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){ok=false;}
     document.body.removeChild(ta);
+    return ok;
+  }
+  function writeClipboard(text,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){cb(true);},function(){cb(fallbackCopy(text));});
+    }else{cb(fallbackCopy(text));}
+  }
+  function copyText(text,btn){
+    writeClipboard(text,function(ok){
+      if(!ok){toast('복사가 잘 되지 않았어요. 신청 내역을 길게 눌러 직접 복사해 주세요.');return;}
+      var old=btn.dataset.label||btn.textContent;
+      btn.dataset.label=old;
+      btn.classList.add('done');btn.textContent='복사됨';
+      setTimeout(function(){btn.classList.remove('done');btn.textContent=old;},1600);
+    });
   }
   $('copyAcct').addEventListener('click',function(){copyText('신한은행 325-044-41006 (예금주 김만)',$('copyAcct'));});
-  $('copyAll').addEventListener('click',function(){copyText($('result').dataset.text||'',$('copyAll'));});
+  $('copyAll').addEventListener('click',function(){
+    if(!revalidate()) return;
+    copyText($('result').dataset.text||'',$('copyAll'));
+  });
+  $('mailAll').addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(!revalidate()) return;
+    window.location.href=$('mailAll').href;
+  });
+  $('kakaoAll').addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(!revalidate()) return;
+    var url=$('kakaoAll').href;
+    var text=$('result').dataset.text||'';
+    writeClipboard(text,function(ok){
+      if(!ok){
+        toast('복사가 잘 되지 않았어요. ‘신청서 복사’를 먼저 누른 뒤 카카오톡 채널에 붙여넣어 주세요.');
+        return;
+      }
+      toast('신청서를 복사했어요. 열리는 카카오톡 채널 창에 붙여넣어 보내 주세요.');
+      var w=null;
+      try{w=window.open(url,'_blank');}catch(e){w=null;}
+      if(w){try{w.opener=null;}catch(e){}}
+      else{location.href=url;}
+    });
+  });
 })();
 </script>
 <script defer src="/assets/glossary/glossary-popup.js"></script>

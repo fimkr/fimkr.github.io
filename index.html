@@ -758,6 +758,53 @@
     .birth-foot a{width:100%;justify-content:center}
     .deal{padding:13px 14px}
   }
+  /* ── 2027 신년 이벤트 배너 (2027.01.01~01.10) ───────────────── */
+  .ny-event{margin-top:calc(clamp(44px,6vw,80px) * -.45);padding:0 0 clamp(36px,5vw,56px);position:relative;z-index:1}
+  .ny-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 36px;align-items:center;padding:30px 34px 28px;border-radius:24px;border:1px solid rgba(201,172,127,.5);background:linear-gradient(140deg,#1c232b 0%,#14181e 52%,#0f1216 100%);color:#f3efe4;box-shadow:var(--shadow-2);overflow:hidden}
+  .ny-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-2) 28%,var(--gold-2) 72%,transparent);pointer-events:none}
+  .ny-card::after{content:"";position:absolute;right:-80px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,172,127,.24),transparent);pointer-events:none}
+  .ny-card>*{position:relative;z-index:1}
+  .ny-copy{min-width:0}
+  .ny-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--gold-2);line-height:1.5}
+  .ny-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#1b1408;background:var(--gold-2);border-radius:100px;padding:4px 11px;white-space:nowrap}
+  .ny-period{white-space:nowrap}
+  .ny-card h2{font-family:var(--serif);font-size:clamp(23px,3vw,34px);font-weight:700;line-height:1.38;letter-spacing:-.03em;color:#fff;margin:0 0 10px;word-break:keep-all}
+  .ny-br-m{display:none}
+  .ny-sub{margin:0 0 8px;font-size:14.5px;line-height:1.7;color:#cfd6c8}
+  .ny-sub b{color:#f3efe4;font-weight:600}
+  .ny-limit{margin:0 0 14px;font-size:12.5px;line-height:1.6;color:#b9c2b2}
+  .ny-limit b{color:var(--gold-2);font-weight:700}
+  .ny-gifts-h{margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#b9c2b2}
+  .ny-gifts-h b{color:var(--gold-2);font-weight:800}
+  .ny-gifts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ny-gifts li{display:flex;align-items:baseline;gap:9px;padding:10px 13px;border-radius:12px;background:rgba(201,172,127,.1);border:1px solid rgba(201,172,127,.28);font-size:13.5px;line-height:1.55;color:#f3efe4;min-width:0}
+  .ny-gifts .ny-pick{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#1b1408;background:var(--gold-2);border-radius:100px;padding:2px 8px;white-space:nowrap}
+  .ny-gifts .ny-note{font-size:12px;color:#b9c2b2;white-space:nowrap}
+  .ny-actions{display:flex;flex-direction:column;gap:10px;min-width:236px}
+  .ny-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:100px;font-size:15px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .25s ease;text-align:center}
+  .ny-btn-primary{background:var(--gold-2);color:#1b1408;box-shadow:0 12px 26px -18px rgba(201,172,127,.9)}
+  .ny-btn-primary:hover{background:#d8bc90;transform:translateY(-2px)}
+  .ny-btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.3)}
+  .ny-btn-ghost:hover{background:rgba(255,255,255,.13);border-color:rgba(201,172,127,.7);transform:translateY(-2px)}
+  .ny-btn .arw{transition:transform .25s}
+  .ny-btn:hover .arw{transform:translateX(3px)}
+  @media (max-width:900px){
+    .ny-card{grid-template-columns:1fr;gap:18px;padding:26px 24px 24px}
+    .ny-actions{flex-direction:row;flex-wrap:wrap;min-width:0}
+    .ny-btn{flex:1 1 200px}
+  }
+  @media (max-width:640px){
+    .ny-event{padding-bottom:32px}
+    .ny-card{padding:22px 18px 20px;border-radius:20px}
+    .ny-br-m{display:inline}
+    .ny-eyebrow{font-size:11.5px}
+    .ny-period{white-space:normal}
+    .ny-gifts{grid-template-columns:1fr}
+    .ny-gifts li{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px 13px}
+    .ny-gifts .ny-pick{margin:0}
+    .ny-actions{flex-direction:column}
+    .ny-btn{width:100%;flex:none;min-height:52px;padding:0 18px;font-size:14.5px}
+  }
 </style>
 <link rel="stylesheet" href="/assets/glossary/glossary-popup.css">
 </head>
@@ -845,6 +892,28 @@
       </div>
     </div>
   </section>
+
+  <section class="ny-event" aria-labelledby="ny-event-title">
+  <div class="wrap">
+    <article class="ny-card">
+      <div class="ny-copy">
+        <p class="ny-eyebrow"><span class="ny-badge">2027 신년 이벤트</span><span class="ny-period">2027년 1월 1일(금) ~ 1월 10일(일)</span></p>
+        <h2 id="ny-event-title">2027 새해, 내 이름·<br class="ny-br-m">내 시간부터 확인하세요.</h2>
+        <p class="ny-sub">하루 10명 선착순 · 진단 결과는 근거 PDF로 보내 드립니다.</p>
+        <p class="ny-limit"><b>매일 선착순 10명</b> (10일간 총 100명 한정)</p>
+        <p class="ny-gifts-h">혜택 <b>택 1</b> · 근거 PDF 이메일 발송</p>
+        <ul class="ny-gifts">
+          <li><span class="ny-pick">택 1</span><span>기존 이름 무료 진단 <span class="ny-note">(자원오행 기준)</span></span></li>
+          <li><span class="ny-pick">택 1</span><span>내 태어난 시간 찾기 20문항 무료 진단</span></li>
+        </ul>
+      </div>
+      <div class="ny-actions">
+        <a class="ny-btn ny-btn-primary" href="https://pf.kakao.com/_iLXDX/chat" target="_blank" rel="noopener">카카오톡 채널로 신청 <svg class="arw" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="ny-btn ny-btn-ghost" href="/order/">신청서로 접수 <svg class="arw" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
 
   <!-- FOUR PILLARS (strip) -->
   <div class="trust">
@@ -1650,7 +1719,7 @@
             </tr>
             <tr>
               <td class="name"><em>탁상달력</em>2027 정미년 사주 운세 탁상달력<small class="nm-note">실물 달력 + PDF · 무료배송 · 평균 3~4일</small></td>
-              <td class="comp">내 사주에 맞춰 계산한 2027년 한 해 운세 탁상달력 28쪽(264×169mm · 랑데뷰 240g 양면 칼라 · 트윈링 제본) + 같은 내용의 디지털 PDF. <b>기본 58,800원</b>, <b>기본 + 휴대폰 하루운세 세트 78,400원</b>(AI 하루운세 365일 변환 팩 포함). 2027년 1월 첫 장은 입춘(2월 4일) 전이라 병오년, 입춘부터 정미년으로 넘어갑니다.</td>
+              <td class="comp">내 사주에 맞춰 계산한 2027년 한 해 운세 탁상달력 28쪽(264×169mm · 랑데뷰 240g 양면 칼라 · 트윈링 제본) + 같은 내용의 디지털 PDF. <b>기본 58,800원</b>, <b>기본 + 휴대폰 하루운세 세트 78,400원</b>(AI 하루운세 365일 데이터팩 포함). 2027년 1월 첫 장은 입춘(2월 4일) 전이라 병오년, 입춘부터 정미년으로 넘어갑니다.</td>
               <td class="free none">—</td>
               <td class="amt"><span class="wasline"><span class="cap">정가</span><s class="was">84,000원</s></span><span class="now">58,800원</span><small>기본+하루운세 <s class="was">112,000원</s> 78,400원 · 무료배송</small></td>
             </tr>
@@ -1716,7 +1785,7 @@
             <div class="cal-plan-txt">
               <span class="cal-tag">기본 + 하루운세</span>
               <p class="cal-plan-name">탁상달력 + 휴대폰 하루운세 세트</p>
-              <p class="cal-plan-sub">실물 달력 28쪽 + 디지털 PDF + 휴대폰 하루운세(AI 하루운세 365일 변환 팩)</p>
+              <p class="cal-plan-sub">실물 달력 28쪽 + 디지털 PDF + 휴대폰 하루운세(AI 하루운세 365일 데이터팩)</p>
             </div>
             <p class="cal-price"><span class="cal-was">정가 112,000원</span><b>78,400원</b></p>
             <a class="cal-link" href="/order/?item=calall">세트 신청하기 →</a>
